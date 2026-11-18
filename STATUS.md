@@ -4,8 +4,21 @@ Goal: public score > 90 (RMSE < 0.438). User authorized autonomous iteration and
 Stay well under the user's weekly usage limit (they set a max of 80%).
 
 ## Best so far
-Public **78.42** (`submissions/best_78.42_A_hyb_T07.csv`): committee posteriors at T=0.7, `models/matrix_ens_abd.npy`, pair mask.
-Held RMSE of that pipeline is 0.930 (`cd src && python evaluate_held.py`).
+Public **79.40** (`submissions/mask_excl90_T07.csv`): `python make_submission.py OUT --pseudo pseudo_cc.npz --excl 0.9`.
+(Needs `out/pseudo_cc.npz`: `python pseudo.py --prior cnn+committee --out ../out/pseudo_cc.npz`, takes ~7 s.)
+Held 0.894 (`python excl_held.py`). The previous 78.42 pipeline had held 0.930.
+
+## 2026-11-18 session 2 findings
+- **Class pairs never repeat anywhere in train, unlabeled battles included**: only 0.007% of confident pseudo pairs hit a labeled pair, and 0.05% repeat among themselves.
+  So `known_mask(pseudo, 0.99)` also removes pseudo-labeled unlabeled pairs.
+  Held 0.930 → 0.901 (`mask_held.py`, held rows excluded, leak-free via `pseudo.py --exclude_held 1`). Public 78.42 → **79.39**.
+- `predict_excl`: also excludes confident pairs of the *other* test rows (each test image appears exactly once).
+  Held 0.901 → 0.894. Public only 79.39 → 79.40.
+- **Test is probably NOT class-balanced.** Per-class counts of committee argmax on test have std 11.6.
+  That is about what multinomial sampling gives (√156 ≈ 12.5); exact 156/157 balance plus 2–3% errors would give about 3–8.
+  That explains the Sinkhorn failure on public (75.44). Sinkhorn on held with pseudo-count targets looks great (0.87), but that is target leakage. Don't use Sinkhorn on test.
+- Matrix + pseudo-labeled battles (`hyb.py --pseudo ...`, +58.5k rows): true-ID val RMSE 0.212 → 0.184. End-to-end held for a single model goes 0.897 → 0.891.
+- The Kaggle API was blocked by the network policy at session start but works now. The `kaggle` CLI (2.x) is pip-installed with KAGGLE_API_TOKEN, and torch CPU is pip-installed.
 
 ## Done / learned (see README for more)
 - Matchup matrix given true IDs: RMSE 0.21. Recognition is the bottleneck.

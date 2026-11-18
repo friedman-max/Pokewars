@@ -7,7 +7,7 @@ ap.add_argument('--wd',type=float,default=1e-4); ap.add_argument('--emb',type=in
 ap.add_argument('--feat',type=int,default=1); ap.add_argument('--seed',type=int,default=0)
 ap.add_argument('--full',type=int,default=0); ap.add_argument('--out',default='')
 ap.add_argument('--l2e',type=float,default=1e-3); ap.add_argument('--bs',type=int,default=2048)
-ap.add_argument('--threads',type=int,default=2); ap.add_argument('--loss',default='bce')
+ap.add_argument('--threads',type=int,default=2); ap.add_argument('--pseudo',default=''); ap.add_argument('--pconf',type=float,default=0.99); ap.add_argument('--keep_held',type=int,default=0); ap.add_argument('--loss',default='bce')
 g=ap.parse_args(); torch.set_num_threads(g.threads)
 torch.manual_seed(g.seed); np.random.seed(0)
 dex,S,t1,t2,hw=species_table(); N=1025
@@ -28,6 +28,16 @@ tr=pd.read_csv(os.path.join(ROOT,'data','train.csv')).dropna(subset=['pokemon_id
 a=tr.pokemon_id1.values.astype(int)-1; b=tr.pokemon_id2.values.astype(int)-1; y=tr.result.values/10
 idx=np.random.permutation(len(a)); va,trn=idx[:15000],idx[15000:]
 if g.full: trn=idx
+if g.pseudo:  # add confidently pseudo-labeled unlabeled battles (held rows always dropped -> held eval stays clean)
+    from pipeline import held
+    t0_=pd.read_csv(os.path.join(ROOT,'data','train.csv')); u=t0_[t0_.pokemon_id1.isna()]
+    if not g.keep_held: u=u.drop(index=held()[2])
+    z=np.load(g.pseudo,allow_pickle=True); pos={n:i for i,n in enumerate(z['names'])}
+    ia=np.array([pos[x] for x in u.noisy_image1]); ib=np.array([pos[x] for x in u.noisy_image2])
+    ok=np.minimum(z['conf'][ia],z['conf'][ib])>g.pconf
+    pa,pb=z['label'][ia][ok],z['label'][ib][ok]; n0=len(a)
+    a=np.r_[a,pa]; b=np.r_[b,pb]; y=np.r_[y,u.result.values[ok]/10]
+    trn=np.r_[trn,np.arange(n0,len(a))]; print('pseudo rows added',ok.sum(),flush=True)
 SF=torch.tensor(sf)
 class M(torch.nn.Module):
     def __init__(s):

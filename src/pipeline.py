@@ -70,3 +70,13 @@ def predict(M, mask, I, L, pairs, T=0.7, chunk=4000):
     return np.clip(out, 0, 10)
 
 rmse = lambda p, y: float(np.sqrt(np.mean((p - y) ** 2)))
+
+def predict_excl(M, mask, I, L, pairs, T=0.7, conf=0.99):
+    """Pairs never repeat, so confidently identified pairs of OTHER rows in the same set are excluded too.
+    Rows that are themselves confident keep the plain mask (their own pair must stay allowed)."""
+    c = np.exp(L[:, 0]); a, b = pairs[:, 0], pairs[:, 1]
+    sure = (c[a] > conf) & (c[b] > conf) & (I[a, 0] < I[b, 0])
+    m2 = mask.copy(); m2[I[a[sure], 0], I[b[sure], 0]] = False
+    out = predict(M, m2, I, L, pairs, T)
+    out[sure] = predict(M, mask, I, L, pairs[sure], T)
+    return out, int(sure.sum())
