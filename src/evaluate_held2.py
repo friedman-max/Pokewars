@@ -3,7 +3,7 @@ Usage: python evaluate_held2.py TAG [TAG ...]   (TAG -> probs/TAG_unl_top32.npz 
 Pools committee + all TAGs (equal weight among CNNs) at several committee weights."""
 import sys, numpy as np, pandas as pd
 from pipeline import *
-M = np.load(P('out', 'hyb', 'fnh_ens_M.npy')); pl, y, rows = held()
+import os; M = np.load(P('out', 'hyb', os.environ.get('HM', 'fnh_ens_M.npy'))); pl, y, rows = held()
 m = known_mask(P('out', 'pseudo_cc_noheld.npz'), 0.99, rows)
 CI, CL = load_topk(P('probs', 'committee_held_top32.npz'))
 ev = lambda I, L, T: rmse(predict_excl(M, m, I, L, pl, T, 0.9)[0], y)
