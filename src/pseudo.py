@@ -9,9 +9,9 @@ import argparse, numpy as np, pandas as pd
 from pipeline import *
 ap = argparse.ArgumentParser(); ap.add_argument('--prior', default='cnn'); ap.add_argument('--sigma', type=float, default=0.4)
 ap.add_argument('--out', default=P('out', 'pseudo.npz')); ap.add_argument('--T', type=float, default=1.0)
-ap.add_argument('--exclude_held', type=int, default=0)
+ap.add_argument('--exclude_held', type=int, default=0); ap.add_argument('--matrix', default='matrix_ens_abd.npy')
 g = ap.parse_args()
-M = np.load(P('models', 'matrix_ens_abd.npy')); mask = known_mask()
+M = np.load(P('models', g.matrix)) if not g.matrix.startswith('..') else np.load(g.matrix); mask = known_mask()
 names = pd.read_csv(P('probs', 'cnn1_unl_names.csv')).iloc[:, 0].values
 pos = {n: i for i, n in enumerate(names)}
 I, L = load_topk(P('probs', 'cnn1_unl_top32.npz'))
