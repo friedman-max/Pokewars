@@ -3,9 +3,9 @@ import argparse, numpy as np, pandas as pd
 from pipeline import *
 ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('--T', type=float, default=0.7)
 ap.add_argument('--cnn', default=''); ap.add_argument('--wc', type=float, default=1.0)
-ap.add_argument('--excl', type=float, default=0); ap.add_argument('--pseudo', default=''); ap.add_argument('--pconf', type=float, default=0.99)
+ap.add_argument('--excl', type=float, default=0); ap.add_argument('--matrix', default='matrix_ens_abd.npy'); ap.add_argument('--pseudo', default=''); ap.add_argument('--pconf', type=float, default=0.99)
 g = ap.parse_args()
-M = np.load(P('models', 'matrix_ens_abd.npy')); mask = known_mask(P('out', g.pseudo), g.pconf) if g.pseudo else known_mask()
+M = np.load(P('models', g.matrix)); mask = known_mask(P('out', g.pseudo), g.pconf) if g.pseudo else known_mask()
 pairs, _ = test_pairs()
 I, L = load_topk(P('probs', 'committee_test_top32.npz'))
 if g.cnn:

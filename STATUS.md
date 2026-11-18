@@ -4,7 +4,8 @@ Goal: public score > 90 (RMSE < 0.438). User authorized autonomous iteration and
 Stay well under the user's weekly usage limit (they set a max of 80%).
 
 ## Best so far
-Public **79.40** (`submissions/mask_excl90_T07.csv`): `python make_submission.py OUT --pseudo pseudo_cc.npz --excl 0.9`.
+Public **79.83** (`submissions/ps_mat_excl90_T08.csv`): `python make_submission.py OUT --pseudo pseudo_cc.npz --excl 0.9 --matrix matrix_ens_ps.npy --T 0.8`.
+`models/matrix_ens_ps.npy` = mean of 3 `hyb.py --full 1 --pseudo ../out/pseudo_cc.npz --keep_held 1` seeds (held-clean version: held 0.885, `matrix_held.py`). Earlier: 79.40 with the old matrix.
 (Needs `out/pseudo_cc.npz`: `python pseudo.py --prior cnn+committee --out ../out/pseudo_cc.npz`, takes ~7 s.)
 Held 0.894 (`python excl_held.py`). The previous 78.42 pipeline had held 0.930.
 
