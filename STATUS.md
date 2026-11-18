@@ -4,6 +4,12 @@ Goal: public score > 90 (RMSE < 0.438). User authorized autonomous iteration and
 Stay well under the user's weekly usage limit (they set a max of 80%).
 
 ## Best so far
+Public **81.46** (`submissions/pool2_all4_T18.csv`): NLL-fit log-linear pool (`src/pool2.py`, subagent) of committee+cnn1+cnn2a+cnn2b.
+Weights are 1.05 / −0.255 / 0.112 / 0.403, plus missing-class penalties.
+`cd src && python pool2_submit.py OUT --tags cnn1,cnn2a,cnn2b --model loglin --params ../submissions/pool2_all4_T10.csv.pool2.npz --T 1.8` (fitting from scratch takes ~10 min).
+Public by T: 1.0 → 80.66, 1.5 → 81.38, 1.8 → 81.46. Try 2.2 next. Held (soft, crossT) 0.8564 vs 0.8647 for the old recipe.
+- Caveat: cnn3a and cnn4a trained on confident TEST pseudo-labels, so their test posteriors will be over-confident relative to held. Don't fit their pool weights on held naively.
+
 Public **81.12** (`submissions/soft_cnn2b_wc85_T12_as05.csv`): `cd src && python softmask_submit.py OUT --cnn cnn2b --wc 0.85 --T 1.2 --a_s 0.5 --T_s 0`.
 **Test wants a much higher temperature than held.** Public score by T: 0.7 → 80.15, 0.8 → 80.40, 0.9 → 80.64, 1.0 → 80.85, 1.2 → 81.12, 1.5 → 80.97. On held the best T is 0.7–0.8.
 - The committee's test posteriors are overconfident compared with held (10th-percentile top-1 confidence 0.975 vs 0.90), even though its agreement with cnn2b is the same (95.5%).
