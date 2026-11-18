@@ -4,10 +4,18 @@ Goal: public score > 90 (RMSE < 0.438). User authorized autonomous iteration and
 Stay well under the user's weekly usage limit (they set a max of 80%).
 
 ## Best so far
-Public **79.83** (`submissions/ps_mat_excl90_T08.csv`): `python make_submission.py OUT --pseudo pseudo_cc.npz --excl 0.9 --matrix matrix_ens_ps.npy --T 0.8`.
-`models/matrix_ens_ps.npy` = mean of 3 `hyb.py --full 1 --pseudo ../out/pseudo_cc.npz --keep_held 1` seeds (held-clean version: held 0.885, `matrix_held.py`). Earlier: 79.40 with the old matrix.
-(Needs `out/pseudo_cc.npz`: `python pseudo.py --prior cnn+committee --out ../out/pseudo_cc.npz`, takes ~7 s.)
-Held 0.894 (`python excl_held.py`). The previous 78.42 pipeline had held 0.930.
+Public **80.31** (`submissions/cnn2a_wc80_T075.csv`):
+`python make_submission.py OUT --pseudo pseudo_cc.npz --excl 0.9 --matrix matrix_ens_ps.npy --T 0.75 --cnn cnn2a --wc 0.8`.
+Held 0.875 (`python evaluate_held2.py cnn2a`, which uses the held-clean matrix `out/hyb/fnh_ens_M.npy`). History: 78.42 → 79.39 (mask) → 79.40 (excl) → 79.83 (matrix) → 80.31 (cnn2a pool).
+Leaderboard on 2026-11-18: 1st place 85.83; we are ~5th.
+
+## In flight (session 2)
+- `pokewars-v2-cnn2b` (w96, 120 ep), expected to finish ~23:30 UTC. Collect it like cnn2a: `out/cnn2b`, then topk → `probs/cnn2b_*`, copying both `unl_names.csv` and `test_names.csv`.
+- `pokewars-v3-cnn3a` (`kaggle/cnn3a`, pushed ~21:45 UTC, expected ~3.5 h). Trains on labeled data + dataset `pokewars-v3-pseudo-labels`:
+  46k unlabeled-train labels (`pseudo.py --tags cnn2a`, held images excluded) plus 150k confident test labels (committee+cnn2a pool > 0.9; about 99.9% accurate by the held proxy).
+  It uses 10-view TTA and writes `test_top32.npz` / `unl_top32.npz` directly, so no topk step is needed.
+- Images are now local: `data/images/{train,test}_u8.npy` (+ `_names.txt`, git-ignored), built by `src/pack_images.py` from the competition zip.
+  They are 32×32 grayscale silhouettes under heavy noise (affine transforms, flips, contrast, salt-and-pepper). There are no duplicates between test and train.
 
 ## 2026-11-18 session 2 findings
 - **Class pairs never repeat anywhere in train, unlabeled battles included**: only 0.007% of confident pseudo pairs hit a labeled pair, and 0.05% repeat among themselves.
@@ -50,6 +58,8 @@ Kaggle credentials are NOT in the repo. A cloud session needs `KAGGLE_USERNAME` 
 Keep memory low: never load dense 160000×1025 arrays; use the top-32 files.
 
 ## Session 2: tried, no gain
+- Mask built from cnn2a-prior pseudo-labels: no gain. Mask conf 0.99 is the sweet spot; 0.95, 0.999 and 0.9999 are all worse.
+- Per-class battle counts fit a random pair graph (total std 15.4 vs binomial 15.2), so there is no counting constraint to exploit.
 - Re-running pseudo.py with the new matrix (`--matrix`) gave a slightly worse mask: held 0.8866 vs 0.8851. Keep `pseudo_cc.npz` (old matrix, sigma 0.4).
 - CPU-side levers are now worth only ~0.01 held RMSE each. Score 90 needs ~99%+ recognition, so the GPU CNNs (cnn2a/b, still RUNNING at 20:22 UTC) are the main hope.
   Plan: pool them with the committee as the prior for pseudo.py, train a stronger next-gen CNN on more pseudo-labels, and use the new matrix in evaluate_held.py.

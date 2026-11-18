@@ -64,6 +64,11 @@ def aug(x):
     x=F.grid_sample(x-bgv,g,align_corners=False,padding_mode='zeros')+bgv
     x=x+torch.randn_like(x)*0.03*torch.rand(B,1,1,1,device=dev)
     return (x-0.7)/0.25
+def tta(x,ang,sc):
+    B=x.shape[0]; th=torch.zeros(B,2,3,device=dev,dtype=x.dtype); c,sn=np.cos(ang)/sc,np.sin(ang)/sc
+    th[:,0,0]=c; th[:,0,1]=-sn; th[:,1,0]=sn; th[:,1,1]=c
+    g=F.affine_grid(th,x.shape,align_corners=False); bgv=x.flatten(1).median(1).values[:,None,None,None]
+    return (F.grid_sample(x-bgv,g,align_corners=False,padding_mode='zeros')+bgv).contiguous(memory_format=torch.channels_last)
 def prep(x): return (x.float()[:,None]/255.-0.7)/0.25
 BS=256; steps=EP*(len(trn)//BS)
 opt=torch.optim.SGD(net.parameters(),lr=0.1,momentum=0.9,weight_decay=5e-4,nesterov=True)
@@ -72,10 +77,13 @@ scaler=torch.cuda.amp.GradScaler()
 def predict(X):
     net.eval(); out=[]
     with torch.no_grad(), torch.autocast('cuda',dtype=torch.float16):
-        for k in range(0,len(X),2048):
-            x=prep(torch.tensor(X[k:k+2048]).to(dev)).contiguous(memory_format=torch.channels_last)
-            lo=net(x).float().log_softmax(1)+net(torch.flip(x,[3])).float().log_softmax(1)
-            out.append((lo/2).log_softmax(1).cpu())
+        for k in range(0,len(X),1024):
+            x=prep(torch.tensor(X[k:k+1024]).to(dev)).contiguous(memory_format=torch.channels_last)
+            lo=0; nv=0
+            for ang,sc in [(0,1),(0.12,1),(-0.12,1),(0,0.9),(0,1.1)]:
+                xv=x if (ang==0 and sc==1) else tta(x,ang,sc)
+                for v in (xv,torch.flip(xv,[3])): lo=lo+net(v).float().log_softmax(1); nv+=1
+            out.append((lo/nv).log_softmax(1).cpu())
     net.train(); return torch.cat(out).numpy()
 step=0
 for ep in range(EP):
