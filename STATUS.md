@@ -65,3 +65,4 @@ Keep memory low: never load dense 160000×1025 arrays; use the top-32 files.
 - Re-running pseudo.py with the new matrix (`--matrix`) gave a slightly worse mask: held 0.8866 vs 0.8851. Keep `pseudo_cc.npz` (old matrix, sigma 0.4).
 - CPU-side levers are now worth only ~0.01 held RMSE each. Score 90 needs ~99%+ recognition, so the GPU CNNs (cnn2a/b, still RUNNING at 20:22 UTC) are the main hope.
   Plan: pool them with the committee as the prior for pseudo.py, train a stronger next-gen CNN on more pseudo-labels, and use the new matrix in evaluate_held.py.
+- Matrix retrained with cnn2a-prior pseudo battles (out/hyb/gnh_ens_M / gall_ens_M): held 0.8762 → 0.8755, negligible.

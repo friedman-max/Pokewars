@@ -208,6 +208,7 @@ def main():
         torch.set_num_threads(int(E('THREADS', '2'))); out_dir = E('OUT', 'out/cnn4dev/smoke'); os.makedirs(out_dir, exist_ok=True); os.chdir(out_dir)
     dev = 'cuda' if (torch.cuda.is_available() and not SMOKE) else 'cpu'
     ngpu = torch.cuda.device_count() if dev == 'cuda' else 0
+    torch.backends.cudnn.benchmark = True
     print('device', dev, ngpu, [torch.cuda.get_device_name(i) for i in range(ngpu)], 'arch', ARCH, 'bs', BS, 'lr', LR, 'aug', AUG, flush=True)
     im, unl, tst, ps, XL, XU, XT = load_data(t0)
     yL = im.c.values
