@@ -4,9 +4,11 @@ Goal: public score > 90 (RMSE < 0.438). User authorized autonomous iteration and
 Stay well under the user's weekly usage limit (they set a max of 80%).
 
 ## Best so far
-Public **80.31** (`submissions/cnn2a_wc80_T075.csv`):
-`python make_submission.py OUT --pseudo pseudo_cc.npz --excl 0.9 --matrix matrix_ens_ps.npy --T 0.75 --cnn cnn2a --wc 0.8`.
-Held 0.875 (`python evaluate_held2.py cnn2a`, which uses the held-clean matrix `out/hyb/fnh_ens_M.npy`). History: 78.42 → 79.39 (mask) → 79.40 (excl) → 79.83 (matrix) → 80.31 (cnn2a pool).
+Public **80.36** (`submissions/softmask_wc80_T075_as05.csv`): soft pair mask (subagent, `src/softmask*.py`, `src/softpseudo.py`):
+`cd src && python softmask_submit.py OUT --wc 0.8 --T 0.75 --a_s 0.5 --T_s 0` (needs `out/softmask/pseudo_cc_top.npz` from `python softpseudo.py --out ../out/softmask/pseudo_cc_top.npz`).
+Soft-mask variants on public: a_s 1 → 80.33; tuned (wc .85, T .65, a_s 2, T_s 1.5) → 79.92. The same-set term is over-strong on the 80k-row test set, so keep a_s ≤ 1.
+Previous: 80.31 hard mask + cnn2a pool (`make_submission.py OUT --pseudo pseudo_cc.npz --excl 0.9 --matrix matrix_ens_ps.npy --T 0.75 --cnn cnn2a --wc 0.8`, held 0.875).
+History: 78.42 → 79.39 (mask) → 79.40 (excl) → 79.83 (matrix) → 80.31 (cnn2a pool).
 Leaderboard on 2026-11-18: 1st place 85.83; we are ~5th.
 
 ## In flight (session 2)
