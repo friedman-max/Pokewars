@@ -7,10 +7,21 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 P = lambda *a: os.path.join(ROOT, *a)
 N = 1025
 
-def known_mask():
-    tr = pd.read_csv(P('data', 'train.csv'), usecols=['pokemon_id1', 'pokemon_id2']).dropna()
-    a = tr.pokemon_id1.values.astype(int) - 1; b = tr.pokemon_id2.values.astype(int) - 1
-    m = np.triu(np.ones((N, N), bool), 1); m[a, b] = False   # allowed: i<j and pair not already seen
+def known_mask(pseudo=None, conf=0.99, drop_rows=None):
+    """Allowed pairs: i<j and not already seen in train. Class pairs never repeat anywhere in train
+    (unlabeled battles included), so with `pseudo` (npz from pseudo.py) the confidently pseudo-labeled
+    pairs of unlabeled battles are excluded too. `drop_rows`: train row indices to skip (held eval)."""
+    tr = pd.read_csv(P('data', 'train.csv'), usecols=['noisy_image1', 'noisy_image2', 'pokemon_id1', 'pokemon_id2'])
+    lab = tr.dropna(subset=['pokemon_id1'])
+    a = lab.pokemon_id1.values.astype(int) - 1; b = lab.pokemon_id2.values.astype(int) - 1
+    m = np.triu(np.ones((N, N), bool), 1); m[a, b] = False
+    if pseudo is not None:
+        z = np.load(pseudo, allow_pickle=True); pos = {n: i for i, n in enumerate(z['names'])}
+        u = tr[tr.pokemon_id1.isna()]
+        if drop_rows is not None: u = u.drop(index=drop_rows)
+        ia = np.array([pos[x] for x in u.noisy_image1]); ib = np.array([pos[x] for x in u.noisy_image2])
+        ok = np.minimum(z['conf'][ia], z['conf'][ib]) > conf
+        m[z['label'][ia][ok], z['label'][ib][ok]] = False
     return m
 
 def load_topk(path):

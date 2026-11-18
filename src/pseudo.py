@@ -9,6 +9,7 @@ import argparse, numpy as np, pandas as pd
 from pipeline import *
 ap = argparse.ArgumentParser(); ap.add_argument('--prior', default='cnn'); ap.add_argument('--sigma', type=float, default=0.4)
 ap.add_argument('--out', default=P('out', 'pseudo.npz')); ap.add_argument('--T', type=float, default=1.0)
+ap.add_argument('--exclude_held', type=int, default=0)
 g = ap.parse_args()
 M = np.load(P('models', 'matrix_ens_abd.npy')); mask = known_mask()
 names = pd.read_csv(P('probs', 'cnn1_unl_names.csv')).iloc[:, 0].values
@@ -20,6 +21,7 @@ if g.prior == 'cnn+committee':
     PI, PL = pool([(CI, CL), (I[sel], L[sel])], [0.85, 0.15]); I[sel], L[sel] = PI, PL
 tr = pd.read_csv(P('data', 'train.csv'))
 u = tr[tr.pokemon_id1.isna()]
+if g.exclude_held: u = u.drop(index=held()[2])   # leak-free labels for held evaluation
 a = np.array([pos[x] for x in u.noisy_image1]); b = np.array([pos[x] for x in u.noisy_image2]); y = u.result.values
 lp_prior = (L - L.max(1, keepdims=True)) / g.T
 def norm(lq): lq = lq - lq.max(1, keepdims=True); q = np.exp(lq); return q / q.sum(1, keepdims=True)
