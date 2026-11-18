@@ -4,6 +4,7 @@
  --loss bce|mse
  --drop p     dropout in MLP
  --rank R     add low-rank bilinear antisymmetric pair term e_i^T (U V^T - V U^T) e_j
+ --clip C     grad-norm clipping
  --savev F    save val predictions (non-full) to F.npy for ensemble/blend measurement
 Note: the model logit is f(i,j)-f(j,i), so M[i,j]+M[j,i]=10 holds exactly by construction."""
 import pandas as pd, numpy as np, torch, sys, time, json, argparse, os
@@ -19,7 +20,7 @@ ap.add_argument('--threads',type=int,default=2); ap.add_argument('--pseudo',defa
 ap.add_argument('--keep_held',type=int,default=0); ap.add_argument('--loss',default='bce')
 ap.add_argument('--pw',type=float,default=1.0); ap.add_argument('--wconf',type=int,default=0)
 ap.add_argument('--drop',type=float,default=0.0); ap.add_argument('--rank',type=int,default=0)
-ap.add_argument('--layers',type=int,default=2); ap.add_argument('--savev',default='')
+ap.add_argument('--layers',type=int,default=2); ap.add_argument('--savev',default=''); ap.add_argument('--clip',type=float,default=0)
 g=ap.parse_args(); torch.set_num_threads(g.threads)
 torch.manual_seed(g.seed); np.random.seed(0)
 dex,S,t1,t2,hw=species_table(); N=1025
@@ -89,7 +90,9 @@ for ep in range(g.ep):
         else: l=(torch.sigmoid(zq)-Y[q])**2
         wq=W[q]; loss=(l*wq).sum()/wq.sum()
         loss=loss+g.l2e*m.E(torch.cat([A[q],B[q]])).pow(2).sum(1).mean()
-        opt.zero_grad(); loss.backward(); opt.step(); sched.step()
+        opt.zero_grad(); loss.backward()
+        if g.clip: torch.nn.utils.clip_grad_norm_(m.parameters(),g.clip)
+        opt.step(); sched.step()
     if ep%10==9 or ep==g.ep-1: print(ep,'val',evalv(),round(time.time()-t0),flush=True)
 if g.savev and not g.full: np.save(g.savev+'.npy',predv()*10)
 if g.out:
