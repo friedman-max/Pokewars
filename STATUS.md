@@ -4,7 +4,10 @@ Goal: public score > 90 (RMSE < 0.438). User authorized autonomous iteration and
 Stay well under the user's weekly usage limit (they set a max of 80%).
 
 ## Best so far
-Public **80.36** (`submissions/softmask_wc80_T075_as05.csv`): soft pair mask (subagent, `src/softmask*.py`, `src/softpseudo.py`):
+Public **80.40** (`submissions/soft_cnn2b_wc85_T08_as05.csv`): `cd src && python softmask_submit.py OUT --cnn cnn2b --wc 0.85 --T 0.8 --a_s 0.5 --T_s 0`.
+cnn2b (w96) val 95.5%. Held with the hard mask: committee+cnn2b wc .85 T .8 = 0.8699. Adding cnn2a to the pool does not help (0.8743).
+
+Earlier best: Public **80.36** (`submissions/softmask_wc80_T075_as05.csv`): soft pair mask (subagent, `src/softmask*.py`, `src/softpseudo.py`):
 `cd src && python softmask_submit.py OUT --wc 0.8 --T 0.75 --a_s 0.5 --T_s 0` (needs `out/softmask/pseudo_cc_top.npz` from `python softpseudo.py --out ../out/softmask/pseudo_cc_top.npz`).
 Soft-mask variants on public: a_s 1 → 80.33; tuned (wc .85, T .65, a_s 2, T_s 1.5) → 79.92. The same-set term is over-strong on the 80k-row test set, so keep a_s ≤ 1.
 Previous: 80.31 hard mask + cnn2a pool (`make_submission.py OUT --pseudo pseudo_cc.npz --excl 0.9 --matrix matrix_ens_ps.npy --T 0.75 --cnn cnn2a --wc 0.8`, held 0.875).
@@ -12,6 +15,8 @@ History: 78.42 → 79.39 (mask) → 79.40 (excl) → 79.83 (matrix) → 80.31 (c
 Leaderboard on 2026-11-18: 1st place 85.83; we are ~5th.
 
 ## In flight (session 2)
+- `pokewars-v4-cnn4a` (`kaggle/cnn4a`, WRN-16-8 on T4×2, EMA, noise-matched augmentation, wall-clock schedule) was pushed 23:30 UTC and should finish ~07:00 UTC 11-19.
+  It writes top-32 outputs directly. Kaggle allows only 2 concurrent GPU sessions.
 - `pokewars-v2-cnn2b` (w96, 120 ep), expected to finish ~23:30 UTC. Collect it like cnn2a: `out/cnn2b`, then topk → `probs/cnn2b_*`, copying both `unl_names.csv` and `test_names.csv`.
 - `pokewars-v3-cnn3a` (`kaggle/cnn3a`, pushed ~21:45 UTC, expected ~3.5 h). Trains on labeled data + dataset `pokewars-v3-pseudo-labels`:
   46k unlabeled-train labels (`pseudo.py --tags cnn2a`, held images excluded) plus 150k confident test labels (committee+cnn2a pool > 0.9; about 99.9% accurate by the held proxy).
