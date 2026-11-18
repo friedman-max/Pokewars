@@ -5,6 +5,7 @@
  --drop p     dropout in MLP
  --rank R     add low-rank bilinear antisymmetric pair term e_i^T (U V^T - V U^T) e_j
  --clip C     grad-norm clipping
+ --ls 1       smooth targets (y*2048+.5)/2049 (bounded logits; results are wins/2048)
  --savev F    save val predictions (non-full) to F.npy for ensemble/blend measurement
 Note: the model logit is f(i,j)-f(j,i), so M[i,j]+M[j,i]=10 holds exactly by construction."""
 import pandas as pd, numpy as np, torch, sys, time, json, argparse, os
@@ -20,7 +21,7 @@ ap.add_argument('--threads',type=int,default=2); ap.add_argument('--pseudo',defa
 ap.add_argument('--keep_held',type=int,default=0); ap.add_argument('--loss',default='bce')
 ap.add_argument('--pw',type=float,default=1.0); ap.add_argument('--wconf',type=int,default=0)
 ap.add_argument('--drop',type=float,default=0.0); ap.add_argument('--rank',type=int,default=0)
-ap.add_argument('--layers',type=int,default=2); ap.add_argument('--savev',default=''); ap.add_argument('--clip',type=float,default=0)
+ap.add_argument('--layers',type=int,default=2); ap.add_argument('--savev',default=''); ap.add_argument('--clip',type=float,default=0); ap.add_argument('--ls',type=int,default=0)
 g=ap.parse_args(); torch.set_num_threads(g.threads)
 torch.manual_seed(g.seed); np.random.seed(0)
 dex,S,t1,t2,hw=species_table(); N=1025
@@ -71,7 +72,8 @@ class Mod(torch.nn.Module):
         if g.rank: o=o+((x@s.U)*(z@s.V)).sum(1)-((z@s.U)*(x@s.V)).sum(1)
         return o
 m=Mod(); opt=torch.optim.AdamW(m.parameters(),g.lr,weight_decay=g.wd)
-A,B,Y=torch.tensor(a),torch.tensor(b),torch.tensor(y).float(); W=torch.tensor(w).float()
+yt=(y*2048+0.5)/2049 if g.ls else y
+A,B,Y=torch.tensor(a),torch.tensor(b),torch.tensor(yt).float(); W=torch.tensor(w).float()
 PAB=torch.tensor(pairf(a,b)); PBA=torch.tensor(pairf(b,a))
 steps=g.ep*(len(trn)//g.bs+1)
 sched=torch.optim.lr_scheduler.OneCycleLR(opt,g.lr,total_steps=steps)

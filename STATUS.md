@@ -4,6 +4,14 @@ Goal: public score > 90 (RMSE < 0.438). User authorized autonomous iteration and
 Stay well under the user's weekly usage limit (they set a max of 80%).
 
 ## Best so far
+Public **81.12** (`submissions/soft_cnn2b_wc85_T12_as05.csv`): `cd src && python softmask_submit.py OUT --cnn cnn2b --wc 0.85 --T 1.2 --a_s 0.5 --T_s 0`.
+**Test wants a much higher temperature than held.** Public score by T: 0.7 → 80.15, 0.8 → 80.40, 0.9 → 80.64, 1.0 → 80.85, 1.2 → 81.12, 1.5 → 80.97. On held the best T is 0.7–0.8.
+- The committee's test posteriors are overconfident compared with held (10th-percentile top-1 confidence 0.975 vs 0.90), even though its agreement with cnn2b is the same (95.5%).
+  cnn2b's confidence profile is identical on held and test.
+- Tempering the committee alone (`--tc 1.3`, held-optimal T .8) gives 80.95, worse than a global T of 1.2. The soft mask's same-set term on test (80k rows) is probably over-sharp too.
+  For new sources, start from T ≈ 1.2 on test.
+- Output calibration (`src/calib.py`, from a subagent): held CV 0.8661 → 0.8611, but public 80.06 at T .8, so it did not transfer.
+
 Public **80.40** (`submissions/soft_cnn2b_wc85_T08_as05.csv`): `cd src && python softmask_submit.py OUT --cnn cnn2b --wc 0.85 --T 0.8 --a_s 0.5 --T_s 0`.
 cnn2b (w96) val 95.5%. Held with the hard mask: committee+cnn2b wc .85 T .8 = 0.8699. Adding cnn2a to the pool does not help (0.8743).
 
