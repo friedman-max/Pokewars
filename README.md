@@ -40,6 +40,11 @@ To test pooling it with the committee:
 
     cd src && python evaluate_held.py cnn1
 
+**Result (held RMSE, lower is better):** the committee alone at T=0.7 gets 0.930. The CNN alone gets 1.506.
+Pooled with the committee it gets 0.935 / 0.955 / 1.018 at committee weight 0.85 / 0.7 / 0.5.
+The CNN hurts at every weight, so it was not submitted. A new image model must roughly match the
+committee (~96.5%) on its own before pooling helps.
+
 Ideas, roughly in priority order:
 - Train longer (120+ epochs) and/or wider.
 - Pseudo-label the 68,675 unlabeled train images by combining their battle results with the matrix.
