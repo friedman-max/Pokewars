@@ -9,16 +9,20 @@ import argparse, numpy as np, pandas as pd
 from pipeline import *
 ap = argparse.ArgumentParser(); ap.add_argument('--prior', default='cnn'); ap.add_argument('--sigma', type=float, default=0.4)
 ap.add_argument('--out', default=P('out', 'pseudo.npz')); ap.add_argument('--T', type=float, default=1.0)
-ap.add_argument('--exclude_held', type=int, default=0); ap.add_argument('--matrix', default='matrix_ens_abd.npy')
+ap.add_argument('--exclude_held', type=int, default=0); ap.add_argument('--matrix', default='matrix_ens_abd.npy'); ap.add_argument('--tags', default='cnn1'); ap.add_argument('--wc', type=float, default=0.85)
 g = ap.parse_args()
 M = np.load(P('models', g.matrix)) if not g.matrix.startswith('..') else np.load(g.matrix); mask = known_mask()
 names = pd.read_csv(P('probs', 'cnn1_unl_names.csv')).iloc[:, 0].values
 pos = {n: i for i, n in enumerate(names)}
-I, L = load_topk(P('probs', 'cnn1_unl_top32.npz'))
+def tag_unl(t):
+    I_, L_ = load_topk(P('probs', f'{t}_unl_top32.npz')); nm = pd.read_csv(P('probs', f'{t}_unl_names.csv')).iloc[:, 0].values
+    d = {n: i for i, n in enumerate(nm)}; o = np.array([d[x] for x in names]); return I_[o], L_[o]
+tags = g.tags.split(',')
+I, L = tag_unl(tags[0]) if len(tags) == 1 else pool([tag_unl(t) for t in tags], [1 / len(tags)] * len(tags))
 if g.prior == 'cnn+committee':
     hn = held_names(); CI, CL = load_topk(P('probs', 'committee_held_top32.npz'))
     sel = np.array([pos[n] for n in hn])
-    PI, PL = pool([(CI, CL), (I[sel], L[sel])], [0.85, 0.15]); I[sel], L[sel] = PI, PL
+    PI, PL = pool([(CI, CL), (I[sel], L[sel])], [g.wc, 1 - g.wc]); I[sel], L[sel] = PI, PL
 tr = pd.read_csv(P('data', 'train.csv'))
 u = tr[tr.pokemon_id1.isna()]
 if g.exclude_held: u = u.drop(index=held()[2])   # leak-free labels for held evaluation
