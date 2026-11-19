@@ -39,6 +39,9 @@ History: 78.42 → 79.39 (mask) → 79.40 (excl) → 79.83 (matrix) → 80.31 (c
 Leaderboard on 2026-11-18: 1st place 85.83; we are ~5th.
 
 ## In flight (session 2)
+- cnn3a done: val 95.8% (TTA); held pool wc .7 = 0.8633, the best single CNN. It trained on test pseudo-labels, so its test posteriors need p1 mapping; the tgap subagent is integrating it.
+- `pokewars-v4-cnn4b` (WRN-16-8, seed 1, 6.5 h budget) pushed ~01:30 UTC 11-19 with dataset `pokewars-v4-pseudo-labels` (`kaggle/pseudo_ds3`).
+  Its test labels require committee, cnn2b and cnn3a to agree with pool conf > .9: 148k labels, 99.94% on the held proxy.
 - `pokewars-v4-cnn4a` (`kaggle/cnn4a`, WRN-16-8 on T4×2, EMA, noise-matched augmentation, wall-clock schedule) was pushed 23:30 UTC and should finish ~07:00 UTC 11-19.
   It writes top-32 outputs directly. Kaggle allows only 2 concurrent GPU sessions.
 - `pokewars-v2-cnn2b` (w96, 120 ep), expected to finish ~23:30 UTC. Collect it like cnn2a: `out/cnn2b`, then topk → `probs/cnn2b_*`, copying both `unl_names.csv` and `test_names.csv`.
