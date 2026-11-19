@@ -1,7 +1,8 @@
 # Working status (handoff)
 
 ## RESUME HERE (end of session 2, 2026-11-19)
-- Best public: **82.46** (`submissions/tgap_tmpl2.csv`): `python tgap2.py submit --tags cnn1,cnn2a,cnn3a,knn2b,tmpl2 --T 1.0 --a_s 1.0 --matrix matrix_ens_ps3.npy --pseudo ../out/pseudo3/v3_top.npz`. tmpl2 = template re-ranker with ±90° grid + relaxed priors (src/tmpl2_{score,run,eval}.py; beta 0.03, scope pooled top1<0.99, K8 R4). Held 0.7478 -> 0.7313 (both halves). Embeds pooled posterior of cnn1,cnn2a,cnn3a,knn2b; rescore if tags change (~100 min test on 4 cores).
+- Best public: **84.73** (`submissions/tgap_tmpl3.csv`): `cd src; python tgap2.py submit --tags cnn1,cnn2a,cnn3a,knn2b,tmpl3 --T 1.0 --a_s 1.0 --matrix matrix_ens_ps3.npy --pseudo ../out/pseudo3/v3_top.npz`. Held 0.6423 (0.6917/0.5888) with --hpseudo v3_noheld (vs 0.7205 tmpl2). tmpl3 = tmpl2 + random-erasure marginal (main fix) + capped template add 0.3*max(ll-max,-7) + K16 candidates + 16 diverse starts for close calls (src/tmpl3_*.py, out/tmpl3/chain_test.sh; ~4 h test rescoring on 4 cores). Template-alone acc on held uncertain 0.62 -> 0.74. Embeds pooled posterior of cnn1,cnn2a,cnn3a,knn2b.
+- Prev best 82.46 (tmpl2).
 - HELD PROTOCOL FIX: `tgap2 held` ignored --pseudo (used cached old pseudo_cc_noheld mask). Use `--hpseudo ../out/pseudo3/v3_noheld_top.npz` to match the submit recipe: current best held = **0.7205 (0.7927/0.6403)**. Compare future experiments against that.
 - pseudo5 (v3 + tmpl2 rescoring of non-held unlabeled, src/pseudo5.py, tmpl2_unl.py, out/pseudo5/): no gain (0.7205) — battle results already pin nearly all labels (only 21 changed). Keep v3 + matrix_ens_ps3.
 - cnn6a (synthetic sprites, old generator; val TTA 0.935) collected -> probs/cnn6a_*. No gain: held 0.7213 vs 0.7205 (pool weight -0.32). Not submitted.
