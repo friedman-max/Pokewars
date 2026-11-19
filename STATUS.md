@@ -4,6 +4,11 @@ Goal: public score > 90 (RMSE < 0.438). User authorized autonomous iteration and
 Stay well under the user's weekly usage limit (they set a max of 80%).
 
 ## Best so far
+Public **81.82** (`submissions/tgap_v3pseudo_T105_as1.csv`): the tgap recipe below plus `--pseudo ../out/pseudo3/v3_top.npz`.
+v3 pseudo-labels (`src/pseudo3.py`, subagent): pooled CNN prior at T 2, robust Gaussian+uniform likelihood (sigma .15, eps .02), loopy BP with cavities.
+Held soft-mask RMSE 0.8496 → 0.8353, but public only +0.02: on test the mask is dominated by the 80k test-pair exclusions.
+Build: `cd src && python pseudo3.py --mode full --lik mix --sigma 0.15 --T 2.0 --out ../out/pseudo3/v3_top.npz`.
+
 Public **81.80** (`submissions/tgap_p1_T105_as1_m2.csv`): `cd src && python tgap_submit.py OUT --T 1.05 --a_s 1.0 --map p1` (subagent).
 **Cause of the held/test gap:** committee test posteriors are over-confident in the low-confidence tail (agreement with cnn2b at committee conf 0.5–0.8 is 0.34 on test vs 0.66 on held).
 Fix: quantile-map committee test top-1 probabilities onto the held distribution (`tgap_lib.p1_map`), then use held-tuned T and a_s.
