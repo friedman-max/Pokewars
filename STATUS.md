@@ -50,6 +50,13 @@ Previous: 80.31 hard mask + cnn2a pool (`make_submission.py OUT --pseudo pseudo_
 History: 78.42 → 79.39 (mask) → 79.40 (excl) → 79.83 (matrix) → 80.31 (cnn2a pool).
 Leaderboard on 2026-11-18: 1st place 85.83; we are ~5th.
 
+## External data decision (2026-11-19)
+- The images are silhouettes of PokéAPI official-artwork/HOME renders, including alternate forms (provenance subagent; evidence and scripts in out/provenance/, which is git-ignored).
+- The rules are silent on external data. **The user decided to use the sprites for synthetic training data and will disclose this in the supplement form.**
+- Inferred corruption: flip, rotation ±30° (sometimes 60°), scale 0.65–1.25 (up to ~1.4 with cropping), shift ±5 px, blur 0.3–0.9 px, random erasing ~45%,
+  background 180–230 and silhouette 45–135 gray, Gaussian noise σ 13–37, salt and pepper at exact values 245 and 25 (0.5–2.5%).
+- In progress: full sprite masks, a class_to_dex check, and a synthetic-data GPU kernel (kaggle/cnn6a).
+
 ## Error decomposition (subagent, `src/erran.py`, out/erran/)
 - Held replica 0.757. About 85% of SSE is from 1.4% of rows (flips) caused by one misidentified image. Rows with both images correct have RMSE 0.26; true-ID matrix error is ~0.13–0.15.
 - Oracle: RMSE 0.438 (score 90) needs ~99.6% held top-1 (now ~97.4%); aim for ≥ 99.7%. Optimal T falls from 1.0 to 0.5 as accuracy rises, so re-tune T for each model.
