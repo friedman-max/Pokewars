@@ -7,7 +7,7 @@ Stay well under the user's weekly usage limit (they set a max of 80%).
 Public **81.46** (`submissions/pool2_all4_T18.csv`): NLL-fit log-linear pool (`src/pool2.py`, subagent) of committee+cnn1+cnn2a+cnn2b.
 Weights are 1.05 / −0.255 / 0.112 / 0.403, plus missing-class penalties.
 `cd src && python pool2_submit.py OUT --tags cnn1,cnn2a,cnn2b --model loglin --params ../submissions/pool2_all4_T10.csv.pool2.npz --T 1.8` (fitting from scratch takes ~10 min).
-Public by T: 1.0 → 80.66, 1.5 → 81.38, 1.8 → 81.46. Try 2.2 next. Held (soft, crossT) 0.8564 vs 0.8647 for the old recipe.
+Public by T: 1.0 → 80.66, 1.5 → 81.38, 1.8 → 81.46, 2.2 → 80.79 (optimum ~1.7–1.8). Held (soft, crossT) 0.8564 vs 0.8647 for the old recipe.
 - Caveat: cnn3a and cnn4a trained on confident TEST pseudo-labels, so their test posteriors will be over-confident relative to held. Don't fit their pool weights on held naively.
 
 Public **81.12** (`submissions/soft_cnn2b_wc85_T12_as05.csv`): `cd src && python softmask_submit.py OUT --cnn cnn2b --wc 0.85 --T 1.2 --a_s 0.5 --T_s 0`.
