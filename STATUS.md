@@ -1,5 +1,21 @@
 # Working status (handoff)
 
+## RESUME HERE (end of session 2, 2026-11-19)
+- Best public: **81.97** (`submissions/tgap_cnn3a_v3_m6_T10_as1.csv`, recipe in "Best so far" below).
+- Still running when the session ended; check these first:
+  - Kaggle `pokewars-v4-cnn4a` (WRN-16-8, ~07:00 UTC) and `pokewars-v4-cnn4b` (seed 1, v4 labels, ~08:00 UTC).
+    Collect each into a fresh out/cnn4X dir (it writes top-32 files directly, so no topk step), copy to probs/cnn4X_*.
+    Then run `cd src && python tgap2.py profile/fit/held/submit --tags cnn1,cnn2a,cnn2b,cnn3a,cnn4X` (it maps over-confident sources automatically). Re-tune T on held.
+  - Local background job: out/mat2/v3.sh trains hyb2 matrices on v3 pseudo-labels (v3nh1-3 held-clean, v3all1-3 for test).
+    Compare `v3nh` vs `fin_nh_ens_M` on held, and use the v3all ensemble if it is better.
+- Untested candidate: knn2b (cnn2b-embedding kNN; `probs/knn2b_*`) gives held −0.004 when replacing cnn2b, all of it in one split half.
+  `python tgap2.py submit --tags cnn1,cnn2a,cnn3a,knn2b --T 1.0 --a_s 1.0 --matrix matrix_ens_ps3.npy --pseudo ../out/pseudo3/v3_top.npz --out ...` — not yet submitted.
+- Biggest lever: synthetic training data from PokéAPI sprites (user approved; **disclose in the supplement form**). The provenance subagent was building full masks, a class_to_dex check and the kaggle/cnn6a kernel.
+  Its scripts are in out/provenance/scripts (synth.py v3 generator) and kaggle/cnn6a/ if present. Check what exists, finish it, upload kaggle/sprite_masks_ds as a private dataset, and push cnn6a when a GPU slot is free (max 2 concurrent).
+- kaggle/cnn5a (noise-robust kernel by a subagent) may be unfinished; check that its SMOKE run passes before pushing.
+- Target: ~99.7% held top-1 (now ~97.4%). Error is concentrated in low-SNR images (see "Error decomposition").
+- research/recognition_plan.md has the prioritized techniques. Its citations are unverified.
+
 Goal: public score > 90 (RMSE < 0.438). User authorized autonomous iteration and up to 20 Kaggle submissions/day.
 Stay well under the user's weekly usage limit (they set a max of 80%).
 
