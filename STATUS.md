@@ -4,6 +4,12 @@ Goal: public score > 90 (RMSE < 0.438). User authorized autonomous iteration and
 Stay well under the user's weekly usage limit (they set a max of 80%).
 
 ## Best so far
+Public **81.80** (`submissions/tgap_p1_T105_as1_m2.csv`): `cd src && python tgap_submit.py OUT --T 1.05 --a_s 1.0 --map p1` (subagent).
+**Cause of the held/test gap:** committee test posteriors are over-confident in the low-confidence tail (agreement with cnn2b at committee conf 0.5–0.8 is 0.34 on test vs 0.66 on held).
+Fix: quantile-map committee test top-1 probabilities onto the held distribution (`tgap_lib.p1_map`), then use held-tuned T and a_s.
+Tune on held with the test battles added as extra exclusion rows (`tgap_held.py`). This replaces LB probing of T. The variant with a_s .5 and T 1.0 scored 81.78.
+Transfer rule for new models: map any source whose held and test confidence profiles differ (cnn3a/cnn4a trained on test pseudo-labels) before pooling.
+
 Public **81.57** (`submissions/pool2_all4_T18_m2.csv`): the pool2 recipe below plus `--matrix matrix_ens_ps2.npy`.
 That matrix comes from `src/hyb2.py` (matrix subagent): ep120, lr 6e-3, clip 1, 3 seeds. True-ID val 0.116 vs 0.161; held −0.006.
 Commands are in out/mat2/fin.sh. The held-clean twin is `out/mat2/fin_nh_ens_M.npy`.
