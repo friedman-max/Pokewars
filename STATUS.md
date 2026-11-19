@@ -4,6 +4,10 @@ Goal: public score > 90 (RMSE < 0.438). User authorized autonomous iteration and
 Stay well under the user's weekly usage limit (they set a max of 80%).
 
 ## Best so far
+Public **81.57** (`submissions/pool2_all4_T18_m2.csv`): the pool2 recipe below plus `--matrix matrix_ens_ps2.npy`.
+That matrix comes from `src/hyb2.py` (matrix subagent): ep120, lr 6e-3, clip 1, 3 seeds. True-ID val 0.116 vs 0.161; held −0.006.
+Commands are in out/mat2/fin.sh. The held-clean twin is `out/mat2/fin_nh_ens_M.npy`.
+
 Public **81.46** (`submissions/pool2_all4_T18.csv`): NLL-fit log-linear pool (`src/pool2.py`, subagent) of committee+cnn1+cnn2a+cnn2b.
 Weights are 1.05 / −0.255 / 0.112 / 0.403, plus missing-class penalties.
 `cd src && python pool2_submit.py OUT --tags cnn1,cnn2a,cnn2b --model loglin --params ../submissions/pool2_all4_T10.csv.pool2.npz --T 1.8` (fitting from scratch takes ~10 min).
