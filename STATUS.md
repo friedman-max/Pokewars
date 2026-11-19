@@ -4,6 +4,13 @@ Goal: public score > 90 (RMSE < 0.438). User authorized autonomous iteration and
 Stay well under the user's weekly usage limit (they set a max of 80%).
 
 ## Best so far
+Public **81.97** (`submissions/tgap_cnn3a_v3_m6_T10_as1.csv`):
+`cd src && python tgap2.py submit --tags cnn1,cnn2a,cnn2b,cnn3a --T 1.0 --a_s 1.0 --matrix matrix_ens_ps3.npy --pseudo ../out/pseudo3/v3_top.npz --out OUT`.
+- `tgap2.py` (subagent) auto-maps sources whose held/test top-1 confidence differs (KS > .03: committee, cnn3a), with pool weights fit on held (`out/tgap/pool_<tags>.npz`).
+- Use `profile` / `fit` / `held` / `submit` modes for new tags such as cnn4a.
+- `models/matrix_ens_ps3.npy` = 6-seed hyb2 ensemble (public +0.01 over the 3-seed one).
+- Held predicted −0.017 RMSE (+0.4) from cnn3a, but public gave only +0.14, probably because cnn3a's test errors correlate with the committee's (it trained on committee-derived test labels).
+
 Public **81.82** (`submissions/tgap_v3pseudo_T105_as1.csv`): the tgap recipe below plus `--pseudo ../out/pseudo3/v3_top.npz`.
 v3 pseudo-labels (`src/pseudo3.py`, subagent): pooled CNN prior at T 2, robust Gaussian+uniform likelihood (sigma .15, eps .02), loopy BP with cavities.
 Held soft-mask RMSE 0.8496 → 0.8353, but public only +0.02: on test the mask is dominated by the 80k test-pair exclusions.

@@ -58,7 +58,7 @@ if __name__ == '__main__':
     ap.add_argument('--map', default='auto'); ap.add_argument('--ks_thr', type=float, default=0.03)
     ap.add_argument('--as', dest='as_', default='0.5,1.0,1.5'); ap.add_argument('--Ts', default='0.9,1.0,1.1,1.2')
     ap.add_argument('--T', type=float, default=1.05); ap.add_argument('--a_s', type=float, default=1.0)
-    ap.add_argument('--out', default=None); ap.add_argument('--matrix', default='matrix_ens_ps2.npy')
+    ap.add_argument('--out', default=None); ap.add_argument('--matrix', default='matrix_ens_ps2.npy'); ap.add_argument('--pseudo', default=P('out', 'softmask', 'pseudo_cc_top.npz'))
     g = ap.parse_args(); tags = [t for t in g.tags.split(',') if t]
     hs, hn = load_sources(tags, 'held')
 
@@ -103,7 +103,7 @@ if __name__ == '__main__':
     else:
         from softmask import base_mask, unl_logw, predict_soft
         M = np.load(P('models', g.matrix)).astype(np.float64)
-        base = base_mask(); lu = unl_logw(P('out', 'softmask', 'pseudo_cc_top.npz'), base, False, k=8)
+        base = base_mask(); lu = unl_logw(g.pseudo, base, False, k=8)
         p = predict_soft(M, np.where(base, 0.0, -np.inf) + lu, It, Lt, tp, g.T, alpha_s=g.a_s, ks=8, T_s=0.0)
         ss = pd.read_csv(P('data', 'sample_submission.csv')); ss['result'] = p; ss.to_csv(g.out, index=False)
         print(g.out, 'mean %.4f std %.4f' % (p.mean(), p.std()))
