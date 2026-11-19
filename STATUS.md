@@ -1,7 +1,8 @@
 # Working status (handoff)
 
 ## RESUME HERE (end of session 2, 2026-11-19)
-- Best public: **82.16** (`submissions/tgap_knn2b_tmplR_T10.csv`): `python tgap2.py submit --tags cnn1,cnn2a,cnn3a,knn2b,tmplR --T 1.0 --a_s 1.0 --matrix matrix_ens_ps3.npy --pseudo ../out/pseudo3/v3_top.npz`. tmplR = sprite-template re-ranker (src/tmpl_*.py; pooled posterior + 0.01*template LL on top-8 for uncertain images). Held 0.7523->0.7478. NOTE: tmplR embeds the pooled posterior of cnn1,cnn2a,cnn3a,knn2b; if tags change (cnn4a), update TAGS in tmpl_lib.py, delete out/tmpl/pooled.npz, rerun `tmpl_eval.py write --tau 0.01 --beta 0.01` (template scores reusable only if top-8 sets unchanged).
+- Best public: **82.46** (`submissions/tgap_tmpl2.csv`): `python tgap2.py submit --tags cnn1,cnn2a,cnn3a,knn2b,tmpl2 --T 1.0 --a_s 1.0 --matrix matrix_ens_ps3.npy --pseudo ../out/pseudo3/v3_top.npz`. tmpl2 = template re-ranker with ±90° grid + relaxed priors (src/tmpl2_{score,run,eval}.py; beta 0.03, scope pooled top1<0.99, K8 R4). Held 0.7478 -> 0.7313 (both halves). Embeds pooled posterior of cnn1,cnn2a,cnn3a,knn2b; rescore if tags change (~100 min test on 4 cores).
+- Prev best 82.16 (tmplR, ±60 template).
 - KEY FINDING (src/gen_model.py, out/gen/): real images come from 3 difficulty tiers (~0.15/0.35/0.49); rotation ±30/±60/±90 uniform; σ, blur, contrast, shift, S&P co-vary by tier. ~1/6 of images rotated >60° — our CNN aug (±32, tail ±60) and template grid (±60, heavy priors) miss them. Template with ±90 grid + relaxed priors: labeled-hard acc 0.857 -> 0.957. In flight: tmpl2 rescoring (CPU agent) and kaggle/cnn7a (tier generator + ±90 aug/TTA).
 - cnn4a/cnn4b (WRN-16-8, val TTA acc 0.951/0.946) collected -> probs/cnn4{a,b}_*. Neither adds anything: held 0.7533 / 0.7536 (with both) vs 0.7523 baseline. Not submitted. cnn6a (synthetic sprites) pushed 07:28 UTC.
 - Prev best 82.06 (`tgap_knn2b_v3_m6.csv`, same command without tmplR).
