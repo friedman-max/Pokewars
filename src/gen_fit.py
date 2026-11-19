@@ -1,5 +1,5 @@
 """Template fit with an extended corruption model (copy of tmpl_score.refine with options), used to test generator hypotheses.
-opts: bmax (max blur sigma, px; kernel radius grows to cover it), bprior (centre/width of the soft blur prior),
+opts: bmin/bmax (soft blur range, px; kernel radius grows to cover it), degmax/deghard/tmax/smin/smax/shw (pose prior ranges),
       poly (0: flat background; 1: + linear ramp; 2: + quadratic) additive low-order background field,
       fgnoise (extra noise sigma multiplier inside the silhouette, fitted), returns params dict."""
 import os
@@ -9,7 +9,7 @@ LOG2PI = math.log(2 * math.pi)
 
 
 def refine_x(X, img_idx, S, masks, steps=100, chunk=2048, prior=1.0, bmax=1.0, poly=0, fgnoise=False, ret_mu=False, log=False,
-             bmin=0.25, pre=None, field=0, ftau=0.2, fblur=2.2):
+             bmin=0.25, pre=None, field=0, ftau=0.2, fblur=2.2, degmax=32, deghard=62, tmax=6, smin=0.62, smax=1.45, shw=0.1):
     """field>0: additive smooth random field = white noise on a 32x32 grid blurred by Gaussian fblur px, MAP-estimated
     with prior std ftau*sigma per pixel of the field (i.e. correlated-noise component)."""
     out = np.zeros(len(S), np.float32); M = torch.tensor(masks, dtype=torch.uint8)
@@ -68,9 +68,9 @@ def refine_x(X, img_idx, S, masks, steps=100, chunk=2048, prior=1.0, bmax=1.0, p
             ll = torch.logaddexp(torch.log1p(-eps) + lin, torch.log(eps / 256.0).expand_as(lin))
             ll = (ll * valid).sum((1, 2))
             deg = ang.abs() * 180 / math.pi
-            pen = (F.relu(deg - 32) / 8) ** 2 * 0.5 + (F.relu(deg - 62) / 3) ** 2 \
-                + (F.relu(math.log(0.62) - ls) / 0.05) ** 2 + (F.relu(ls - math.log(1.45)) / 0.05) ** 2 \
-                + (lan / 0.06) ** 2 * 0.5 + (shr / 0.1) ** 2 * 0.5 + (F.relu(tx.abs() - 6) / 1.5) ** 2 + (F.relu(ty.abs() - 6) / 1.5) ** 2 \
+            pen = (F.relu(deg - degmax) / 8) ** 2 * 0.5 + (F.relu(deg - deghard) / 3) ** 2 \
+                + (F.relu(math.log(smin) - ls) / 0.05) ** 2 + (F.relu(ls - math.log(smax)) / 0.05) ** 2 \
+                + (lan / 0.06) ** 2 * 0.5 + (shr / shw) ** 2 * 0.5 + (F.relu(tx.abs() - tmax) / 1.5) ** 2 + (F.relu(ty.abs() - tmax) / 1.5) ** 2 \
                 + (F.relu(bmin - bl) / 0.1) ** 2 + (F.relu(bl - bmax) / 0.1) ** 2 + (pc ** 2).sum(1) / (2 * 15.0 ** 2) + (lfn / 0.3) ** 2 * 0.5 + (0.5 * (fw ** 2).sum((1, 2, 3)) if field else 0)
             return -ll, pen
         groups = [dict(params=[ang, lan, shr], lr=0.02), dict(params=[ls], lr=0.01), dict(params=[tx, ty], lr=0.15),
@@ -91,3 +91,18 @@ def refine_x(X, img_idx, S, masks, steps=100, chunk=2048, prior=1.0, bmax=1.0, p
         if log: print(f'  refine_x {sl.stop}/{len(S)}', flush=True)
     PAR = {k: np.concatenate(v) for k, v in PAR.items()}
     return (out, PAR, MU) if ret_mu else (out, PAR)
+
+
+def render(maps, fl, ang, scale, aniso, shear, tx, ty, blur, KR=4):
+    """Warp (B,H,W) maps into 32x32 exactly as refine_x's model (ang in degrees). Returns (B,32,32) numpy."""
+    T = lambda a: torch.as_tensor(np.asarray(a, np.float32))
+    mk = T(maps)[:, None]; b = len(mk); fl, ang, s, an, shr, tx, ty, bl = map(T, (fl, ang, scale, aniso, shear, tx, ty, blur))
+    ang = ang * math.pi / 180; c, sn = torch.cos(ang), torch.sin(ang); sx, sy = s * an * fl, s / an
+    a11 = c * sx; a12 = c * shr * sy - sn * sy; a21 = sn * sx; a22 = sn * shr * sy + c * sy
+    det = a11 * a22 - a12 * a21; i11, i12, i21, i22 = a22 / det, -a12 / det, -a21 / det, a11 / det
+    tnx, tny = tx * 2 / 32, ty * 2 / 32
+    th = torch.stack([torch.stack([i11, i12, -(i11 * tnx + i12 * tny)], 1), torch.stack([i21, i22, -(i21 * tnx + i22 * tny)], 1)], 1)
+    m = F.grid_sample(mk, F.affine_grid(th, (b, 1, 32, 32), align_corners=False), align_corners=False)
+    kk = torch.arange(-KR, KR + 1).float(); k1 = torch.exp(-kk[None] ** 2 / (2 * bl.clamp(0.2)[:, None] ** 2)); k1 = k1 / k1.sum(1, keepdim=True)
+    ker = (k1[:, :, None] * k1[:, None, :])[:, None]
+    return F.conv2d(F.pad(m.view(1, b, 32, 32), (KR,) * 4, mode='replicate'), ker, groups=b).view(b, 32, 32).numpy()
