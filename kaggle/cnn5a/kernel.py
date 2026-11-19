@@ -28,6 +28,7 @@ MED = int(E('MED', '0'))                       # 1: add 3x3-median channel
 BLUR = float(E('BLUR', '0'))                   # prob. of gaussian-blur augmentation
 OVS = int(E('OVS', '0'))                       # extra copies of low-SNR-tercile train images per epoch
 NC_SMOKE = int(E('SMOKE_NC', '20'))
+NTTA = int(E('NTTA', '20'))                    # final TTA views (10 = cnn4a's set, 20 adds +-0.06/+-0.2 rad and scale .95)
 
 
 def bn(c): return nn.BatchNorm2d(c)
@@ -192,7 +193,8 @@ def tta(x, ang, sc):
     return F.grid_sample(x - bgv, g, align_corners=False, padding_mode='zeros') + bgv
 
 
-VIEWS = [(0, 1), (0.12, 1), (-0.12, 1), (0, 0.9), (0, 1.1)]
+VIEWS10 = [(0, 1), (0.12, 1), (-0.12, 1), (0, 0.9), (0, 1.1)]
+VIEWS = VIEWS10 + ([(0.06, 1), (-0.06, 1), (0.2, 1), (-0.2, 1), (0, 0.95)] if NTTA >= 20 else [])  # x2 with h-flip
 
 
 def predict(model, X, dev, views=VIEWS, bs=1024):
@@ -336,7 +338,7 @@ def main():
         dt = time.time() - t_ep
         if ep == 1 and t_end is None:  # epoch 0 includes cudnn autotune; time epoch 1
             tau = dt / (spe * BS)  # train seconds per image
-            infer_s = tau * n_pred * 10 * 0.45 + 120
+            infer_s = tau * n_pred * 2 * len(VIEWS) * 0.45 + 120
             t_tr0 = time.time() - (ep + 1) * dt  # pretend training started at a steady pace
             t_end = t0 + BUDGET - MARGIN - infer_s
             est_ep = (t_end - t_tr0) / dt
@@ -350,7 +352,7 @@ def main():
     pe = predict(emam, XL[va], dev); pr = predict(model, XL[va], dev)
     ae = (pe.argmax(1) == yL[va]).mean(); ar = (pr.argmax(1) == yL[va]).mean()
     use_ema = ae >= ar; best = emam if use_ema else model; pv = pe if use_ema else pr
-    print('final val acc (10-view TTA) ema', ae, 'raw', ar, '-> using', 'ema' if use_ema else 'raw', 'all/lowSNR', accs(pv), round(time.time() - t0), flush=True)
+    print(f'final val acc ({2 * len(VIEWS)}-view TTA) ema', ae, 'raw', ar, '-> using', 'ema' if use_ema else 'raw', 'all/lowSNR', accs(pv), round(time.time() - t0), flush=True)
     np.save('val_logp.npy', pv.astype(np.float16)); np.save('val_y.npy', yL[va]); np.save('val_snr.npy', S[va].astype(np.float32))
     for nm, X in [('test', XT), ('unl', XU)]:
         I, V = topk(predict(best, X, dev)); np.savez_compressed(nm + '_top32.npz', idx=I, logp=V)

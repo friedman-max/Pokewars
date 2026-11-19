@@ -41,7 +41,7 @@ def train_labels(mconf):
 def scores(Q, Mem, ym, method, k, tau, s, protos=None, self_mask=None, chunk=2048):
     """Return top-32 (idx int16, logp float32) per query."""
     I = np.zeros((len(Q), 32), np.int16); L = np.zeros((len(Q), 32), np.float32)
-    Mt = torch.from_numpy(Mem if method == 'knn' else protos); ymt = torch.from_numpy(ym)
+    Mt = torch.from_numpy(Mem if method == 'knn' else protos); ymt = None if ym is None else torch.from_numpy(ym)
     for a in range(0, len(Q), chunk):
         q = torch.from_numpy(Q[a:a + chunk]); S = q @ Mt.T
         if method == 'proto':
