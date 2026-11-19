@@ -50,6 +50,14 @@ Previous: 80.31 hard mask + cnn2a pool (`make_submission.py OUT --pseudo pseudo_
 History: 78.42 → 79.39 (mask) → 79.40 (excl) → 79.83 (matrix) → 80.31 (cnn2a pool).
 Leaderboard on 2026-11-18: 1st place 85.83; we are ~5th.
 
+## Error decomposition (subagent, `src/erran.py`, out/erran/)
+- Held replica 0.757. About 85% of SSE is from 1.4% of rows (flips) caused by one misidentified image. Rows with both images correct have RMSE 0.26; true-ID matrix error is ~0.13–0.15.
+- Oracle: RMSE 0.438 (score 90) needs ~99.6% held top-1 (now ~97.4%); aim for ≥ 99.7%. Optimal T falls from 1.0 to 0.5 as accuracy rises, so re-tune T for each model.
+- Errors concentrate in low-SNR (noisy) images: the lowest-SNR third holds 70% of wrong images; error by SNR decile runs from 7.4% to 0.3%.
+  Next CNN round: heavier-noise augmentation, oversample noisy images, more TTA, maybe a denoise/median-filter channel. Track error on the lowest-SNR third (now 5.6%; it needs ~1%).
+- Confusions are spread out: 507 distinct pairs among 557 errors. The few systematic ones are voltorb/electrode, finizen/palafin, flapple/appletun and solosis.
+- The posterior is well calibrated. Confidence-dependent T and confusion smoothing gave nothing.
+
 ## In flight (session 2)
 - cnn3a done: val 95.8% (TTA); held pool wc .7 = 0.8633, the best single CNN. It trained on test pseudo-labels, so its test posteriors need p1 mapping; the tgap subagent is integrating it.
 - `pokewars-v4-cnn4b` (WRN-16-8, seed 1, 6.5 h budget) pushed ~01:30 UTC 11-19 with dataset `pokewars-v4-pseudo-labels` (`kaggle/pseudo_ds3`).
