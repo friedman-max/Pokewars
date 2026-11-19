@@ -91,7 +91,7 @@ if __name__ == '__main__':
     tsm, done = mapped_test(tags, hs, ts, g.map, g.ks_thr); print('p1-mapped test sources:', done, flush=True)
     It, Lt = combine(tsm, 'loglin', prm); tp, names = test_pairs()
     if g.mode == 'held':
-        pl, y, _ = held(); M = np.load(P('out', 'mat2', 'fin_nh_ens_M.npy')).astype(np.float64)
+        pl, y, _ = held(); M = np.load(P('out', 'mat2', os.environ.get('HM', 'fin_nh_ens_M.npy'))).astype(np.float64)
         lu = np.load(P('out', 'mat2', 'pool2_held_cache.npz'))['lu']; Ih, Lh = combine(hs, 'loglin', prm)
         h0, h1 = slice(0, None, 2), slice(1, None, 2)
         for a_s in [float(a) for a in g.as_.split(',')]:

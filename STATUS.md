@@ -1,7 +1,9 @@
 # Working status (handoff)
 
 ## RESUME HERE (end of session 2, 2026-11-19)
-- Best public: **81.97** (`submissions/tgap_cnn3a_v3_m6_T10_as1.csv`, recipe in "Best so far" below).
+- Best public: **82.06** (`submissions/tgap_knn2b_v3_m6.csv`): `python tgap2.py submit --tags cnn1,cnn2a,cnn3a,knn2b --T 1.0 --a_s 1.0 --matrix matrix_ens_ps3.npy --pseudo ../out/pseudo3/v3_top.npz`.
+  knn2b = kNN over cnn2b embeddings (`src/knn_embed.py`, `src/knn_score.py`), replacing cnn2b. The matrix retrained on v3 labels is worse on held (0.7598 vs 0.7568), so keep ps3.
+  `HM=<file>` env var picks the held matrix in tgap2.py.
 - Still running when the session ended; check these first:
   - Kaggle `pokewars-v4-cnn4a` (WRN-16-8, ~07:00 UTC) and `pokewars-v4-cnn4b` (seed 1, v4 labels, ~08:00 UTC).
     Collect each into a fresh out/cnn4X dir (it writes top-32 files directly, so no topk step), copy to probs/cnn4X_*.
