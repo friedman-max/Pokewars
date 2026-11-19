@@ -36,7 +36,7 @@ def rerank(L, l, beta):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('mode', choices=['eval', 'write'])
     ap.add_argument('--beta', type=float, default=0.03); ap.add_argument('--K', type=int, default=None); ap.add_argument('--R', type=int, default=None)
-    ap.add_argument('--thr', type=float, default=1.0); ap.add_argument('--tag', default='tmpl2'); ap.add_argument('--neutral_test', action='store_true')
+    ap.add_argument('--thr', type=float, default=0.99); ap.add_argument('--tag', default='tmpl2'); ap.add_argument('--neutral_test', action='store_true')
     g = ap.parse_args(); d = pooled()
     if g.mode == 'eval':
         ix, C, l, sig, ang = load_ll('held', g.K, g.R); tl, tc = truth_held(d['hn']); y = tl[ix]; ok = tc[ix] > 0.99
