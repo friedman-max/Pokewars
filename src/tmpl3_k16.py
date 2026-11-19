@@ -1,7 +1,7 @@
 """tmpl3 candidates 9..16 for uncertain test images (held uses the stored tmpl2 K16 starts: tmpl3_run.py held --k0 8 --K 16 --tag k16).
 Fresh tmpl2 coarse (+-90 grid, R starts) + tmpl3 post-hoc erasure refine on pooled candidates I[:, 8:16]; images are processed in
 ascending order of pooled top-8 mass, so a partial run covers the images that need it most (tmpl3_eval --k16 <mass thr>
-only merges images that were scored).
+only merges images that were scored). The coarse stage is dominated by rendering every candidate variant, so use big chunks.
   NT=2 python tmpl3_k16.py test --part 0 --nparts 2   -> out/tmpl3/testk16_ll_<chunk>.npz"""
 import os, sys, argparse, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -15,9 +15,10 @@ if __name__ == '__main__':
     ap.add_argument('--thr', type=float, default=0.99); ap.add_argument('--k0', type=int, default=8); ap.add_argument('--K', type=int, default=16)
     ap.add_argument('--R', type=int, default=4); ap.add_argument('--chunk', type=int, default=1000)
     ap.add_argument('--part', type=int, default=0); ap.add_argument('--nparts', type=int, default=1); ap.add_argument('--tag', default='k16')
+    ap.add_argument('--skip', type=int, default=0, help='skip the first N images of the order (already scored under another tag)')
     g = ap.parse_args(); d = pooled(); cv, M = class_variants()
     I, L, names = (d['Ih'], d['Lh'], d['hn']) if g.split == 'held' else (d['It'], d['Lt'], d['tn'])
-    m8 = np.exp(L[:, :g.k0]).sum(1); sel = np.where(np.exp(L[:, 0]) < g.thr)[0]; sel = sel[np.argsort(m8[sel], kind='stable')]
+    m8 = np.exp(L[:, :g.k0]).sum(1); sel = np.where(np.exp(L[:, 0]) < g.thr)[0]; sel = sel[np.argsort(m8[sel], kind='stable')][g.skip:]
     print(g.split, 'images', len(sel), flush=True)
     for ci, s0 in enumerate(range(0, len(sel), g.chunk)):
         if ci % g.nparts != g.part: continue

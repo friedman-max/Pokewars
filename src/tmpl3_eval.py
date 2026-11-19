@@ -71,8 +71,9 @@ if __name__ == '__main__':
         I, L, names = (d['Ih'], d['Lh'], d['hn']) if split == 'held' else (d['It'], d['Lt'], d['tn'])
         ix, runs = load_runs(split, g.dir, g.K if g.dir == 'tmpl2' else None, g.R or (4 if g.dir == 'tmpl2' else None), g.erase)
         if g.dir == 'tmpl3' and g.k16 > 0:
-            ix2, r2 = load_runs(split, 'tmpl3', None, g.R, g.erase, tag='k16'); m8 = np.exp(L[ix2, :8]).sum(1) < g.k16
-            ix, runs = merge(ix, runs, ix2, r2, m8); print(split, 'k16 candidates added for', m8.sum(), 'images')
+            for kt in ['k16', 'k16b']:
+                ix2, r2 = load_runs(split, 'tmpl3', None, g.R, g.erase, tag=kt); m8 = np.exp(L[ix2, :8]).sum(1) < g.k16
+                ix, runs = merge(ix, runs, ix2, r2, m8); print(split, kt, 'candidates added for', m8.sum(), 'images')
         if g.dir == 'tmpl3' and g.extra:
             ix2, r2 = load_runs(split, 'tmpl3', None, None, g.erase, tag='x'); ix, runs = merge(ix, runs, ix2, r2); print(split, 'extra starts for', len(ix2), 'images')
         need = np.where(np.exp(L[:, 0]) < g.thr)[0]; miss = np.setdiff1d(need, ix); assert len(miss) == 0, f'{split}: {len(miss)} not scored'
