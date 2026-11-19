@@ -1,0 +1,5 @@
+Read STATUS.md first. You are a GPU worker running in parallel with another Claude session (cloud) that owns evaluation and Kaggle submissions. Do NOT submit to Kaggle and do NOT push to main-i3ksd7. Work only on branch colab-gpu.
+
+Task: use the Colab MCP (GPU runtime) to train additional CNNs based on kaggle/cnn7a/kernel.py (tier generator from src/gen_model.py, ±90° rotation augmentation, val-selected TTA). Start with a different seed; then try a wider WRN or longer training if time allows. Each run must output probs/<tag>_test_top32.npz, probs/<tag>_unl_top32.npz, probs/<tag>_test_names.csv, probs/<tag>_unl_names.csv (same format/names as the Kaggle kernels write), plus val_logp.npy / val_y.npy under out/<tag>/. Use tags colab1, colab2, ...
+
+After each finished run: commit those files with the val accuracy in the message and `git push -u origin colab-gpu`. Never print or commit the Kaggle token. Keep memory low (top-32 files only).
