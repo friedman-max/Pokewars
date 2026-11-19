@@ -4,7 +4,7 @@
 # blur, fg/bg levels, Gaussian noise, 25/245 salt-and-pepper), generated on the GPU. Each batch is SYN_FRAC synthetic,
 # the rest real labeled + pseudo-labeled images (cnn4a augmentation). Heavy-noise synthetic images are oversampled (P_HEAVY).
 # Same I/O contract as cnn3a/cnn4a: test_top32.npz / unl_top32.npz, test_names.csv / unl_names.csv, val_logp.npy / val_y.npy.
-# SMOKE=1 runs end to end on CPU from local data/images/*.npy and out/provenance/assets on a tiny class subset.
+# SMOKE=1 runs end to end on CPU from local data/images/*.npy and kaggle/sprite_masks_ds on a tiny class subset.
 import os, glob, time, math, copy, numpy as np, pandas as pd, torch, torch.nn as nn, torch.nn.functional as F
 
 E = os.environ.get
@@ -203,14 +203,13 @@ def topk(P, k=32):
 def load_data(t0):
     if SMOKE:
         here = os.path.dirname(os.path.abspath(__file__)); repo = os.path.abspath(os.path.join(here, '..', '..'))
-        root = repo + '/data'; pseudo_csv = repo + '/kaggle/pseudo_ds2/pseudo_labels.csv'
+        root = repo + '/data'; pseudo_csv = repo + '/kaggle/pseudo_ds3/pseudo_labels.csv'  # = dataset pokewars-v4-pseudo-labels
         arr = {}
         for part in ('train', 'test'):
             A = np.load(f'{root}/images/{part}_u8.npy', mmap_mode='r'); nm = open(f'{root}/images/{part}_names.txt').read().split()
             for i, n in enumerate(nm): arr[n] = (A, i)
         def load(names): return np.stack([arr[os.path.basename(p)][0][arr[os.path.basename(p)][1]] for p in names]) if len(names) else np.zeros((0, 32, 32), np.uint8)
-        if not os.path.exists(pseudo_csv): pseudo_csv = repo + '/kaggle/pseudo_ds3/pseudo_labels.csv'
-        mdir = E('MASKS_DIR', repo + '/out/provenance/assets')
+        mdir = E('MASKS_DIR', repo + '/kaggle/sprite_masks_ds')  # exactly the files uploaded as pokewars-sprite-masks
     else:
         root = [d for d in glob.glob('/kaggle/input/*') if os.path.exists(d + '/train.csv')]
         if not root: root = [os.path.dirname(p) for p in glob.glob('/kaggle/input/**/train.csv', recursive=True)]
@@ -245,11 +244,11 @@ def load_data(t0):
     print('loaded', XL.shape, XU.shape, XT.shape, round(time.time() - t0), flush=True)
     import json
     masks = np.load(mdir + '/masks.npz')['masks']; var = json.load(open(mdir + '/variants.json'))
-    mix = json.load(open(mdir + '/form_mix.json')) if os.path.exists(mdir + '/form_mix.json') else None
+    mix = json.load(open(mdir + '/form_mix.json'))  # per-class variant weights (template-fit counts, smoothed)
     ent_c, ent_v, ent_w = [], [], []
     for c in range(1025):
         if SMOKE and c >= NC_SMOKE: continue
-        vs = var[str(c)]; w = np.array(mix[str(c)]['w'], float) if mix else np.ones(len(vs))
+        vs = var[str(c)]; w = np.array(mix[str(c)]['w'], float); assert mix[str(c)]['vids'] == vs
         w = w / w.sum(); ent_c += [c] * len(vs); ent_v += list(vs); ent_w += list(w / 1025)
     syn = (masks, np.array(ent_c), np.array(ent_v), np.array(ent_w))
     print('synthetic: masks', masks.shape, 'entries', len(ent_c), flush=True)
@@ -291,7 +290,7 @@ def main():
     model = nn.DataParallel(net) if ngpu > 1 else net
     emam = nn.DataParallel(ema) if ngpu > 1 else ema
     Xg = torch.as_tensor(XA).to(dev); yg = torch.as_tensor(yA).to(dev); del XA
-    Mg = torch.as_tensor(syn[0]).to(dev)[:, None].float() / 255.   # ~100 MB fp32 on GPU
+    Mg = torch.as_tensor(syn[0]).to(dev)[:, None].float() / 255.   # ~200 MB fp32 on GPU
     ent_c = torch.as_tensor(syn[1], device=dev); ent_v = torch.as_tensor(syn[2], device=dev); ent_w = torch.as_tensor(syn[3], device=dev, dtype=torch.float)
     BR = max(1, int(round(BS * (1 - SYN_FRAC)))); BSY = BS - BR
     def syn_batch(n):
