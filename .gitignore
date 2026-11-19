@@ -3,4 +3,5 @@ out/
 __pycache__/
 *.log
 kaggle.json
-probs/tmpc*
+probs/tmp[a-km-z]*
+probs/tmpl3?*
