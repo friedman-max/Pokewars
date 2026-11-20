@@ -36,7 +36,7 @@ if __name__ == '__main__':
     g = ap.parse_args(); d = pooled()
     vp = [float(v) for v in g.vpen.split(',')] + [float(v) for v in g.newpen.split(',')]
     if g.grid:
-        for lam in (0.8, 0.9, 1.0, 1.1):
+        for lam in (0.9, 1.0, 1.1, 1.25):
             Fd = feats6('held', g.cfg, lam, vp)
             for beta in (0.3, 0.35, 0.4, 0.5):
                 for clip in (6.0, 7.0, 8.0):
