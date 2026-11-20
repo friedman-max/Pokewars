@@ -53,6 +53,9 @@ if __name__ == '__main__':
         t0 = time.time(); ll, par = refine8(X, img, S, M, **CFG[c])
         sc = ll + g.lam * par['erase'] - vp[vk[S[:, 0].astype(int)]]
         best = np.full(len(keys), -np.inf); np.maximum.at(best, kid, sc); kd = {key: best[k] for k, key in enumerate(keys)}
+        bv = np.zeros(len(keys), np.int64)
+        for i_ in np.argsort(sc): bv[kid[i_]] = int(S[i_, 0])
+        out['keys_' + c] = np.array(keys); out['bvid_' + c] = bv
         gap = np.array([kd[(r[0], r[1])] - kd[(r[0], r[2])] for r in rows]); out['gap_' + c] = gap
         e = np.array([r[3] for r in rows]) == 1
         print(f'{c}: {time.time() - t0:.0f}s  err rows: median gap {np.median(gap[e]):+.2f} truth wins {np.mean(gap[e] > 0):.3f}  '

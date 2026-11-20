@@ -95,7 +95,7 @@ def variants8():
     and the tmpl8 masks (V8,96,96) uint8 (tmpl5 masks are a prefix, so tmpl5 starts index it unchanged)."""
     import json
     R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    A = os.path.join(R, 'out', 'provenance', 'assets'); A5 = os.path.join(R, 'out', 'tmpl5', 'assets'); A8 = os.path.join(R, 'out', 'tmpl8', 'assets')
+    A = os.path.join(R, 'out', 'provenance', 'assets'); A5 = os.path.join(R, 'out', 'tmpl5', 'assets'); A8 = os.environ.get('A8', os.path.join(R, 'out', 'tmpl8', 'assets'))
     c2d = np.load(os.path.join(A, 'class_to_dex_checked.npy'))
     sp5 = {int(k): set(v) for k, v in json.load(open(os.path.join(A5, 'species_variants.json'))).items()}
     sp8 = {int(k): v for k, v in json.load(open(os.path.join(A8, 'species_variants.json'))).items()}
@@ -107,7 +107,7 @@ def vkind8():
     """variant kind ids: tmpl5 kinds 0..6, version sprites 7 (front) / 8 (back)."""
     import json
     R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    m = json.load(open(os.path.join(R, 'out', 'tmpl8', 'assets', 'variants_meta.json')))['meta']
+    m = json.load(open(os.path.join(os.environ.get('A8', os.path.join(R, 'out', 'tmpl8', 'assets')), 'variants_meta.json')))['meta']
     ks = {'oa': 0, 'home': 1, 'fd': 2, 'bd': 3, 'oacf': 4, 'homecf': 5, 'homef': 6}
     k = np.zeros(len(m), np.int64)
     for x in m: k[x['vid']] = ks.get(x['kind'], 7 if x['kind'].endswith('f') else 8)
