@@ -13,3 +13,8 @@ probs/tmpl7[a-z]*
 !probs/tmpl7sh1_*
 !probs/tmpl7sh4_*
 !probs/tmpl7s_*
+probs/tmpl8[a-z]*
+probs/tgpu[a-z]*
+kaggle/tgpu/ds/
+kaggle/tgpu/kernel.py
+*.whl

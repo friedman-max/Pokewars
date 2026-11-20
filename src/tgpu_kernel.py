@@ -1,0 +1,118 @@
+"""GPU template re-ranker kernel driver (Kaggle). kaggle/tgpu/build.sh inlines src/tgpu_lib.py into kaggle/tgpu/kernel.py.
+Inputs: the private dataset built by src/tgpu_data.py (masks.npz, cls_var.json, held.npz, test.npz).
+Jobs (JOBS, comma-separated, run in order; each writes /kaggle/working/<job id>.npz when done):
+  refit:<split>:<cfg>                       re-fit the tmpl5 starts (exactly what tmpl6_run / tmpl7_run do on CPU)
+  big:<split>:<cfg>:K<k>:R<r>:P<per_var>    bigger search: candidates = pooled top-k classes; starts = coarse search
+                                            (+-90 deg / 6, 12 scales, +-8 px / 2) top-r per (image, class) over all mask
+                                            variants (per_var poses per variant) + the tmpl5 starts; all refit with cfg.
+Rows are split across all visible GPUs (one thread per GPU). Output rows: img (into <split>.npz X), cls, S, src
+(0/1 tmpl5 start, 2 new coarse start), ll, erase, fitted params.
+SMOKE=1: local CPU run on a few images from kaggle/tgpu/ds."""
+import os, sys, json, time, glob, types, math
+import numpy as np, torch
+
+SMOKE = os.environ.get('SMOKE', '0') == '1'
+JOBS = os.environ.get('JOBS', '__JOBS__')
+CHUNK = int(os.environ.get('CHUNK', '8192'))
+OUTD = os.environ.get('OUTD', '/kaggle/working' if os.path.exists('/kaggle/working') else 'tgpu_out')
+try:
+    LIB_SRC  # noqa: F821  (defined when inlined by build.sh)
+    G = types.ModuleType('tgpu_lib'); exec(LIB_SRC, G.__dict__)  # noqa: F821
+except NameError:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import tgpu_lib as G
+
+
+def ds_dir():
+    for f in glob.glob('/kaggle/input/**/cls_var.json', recursive=True): return os.path.dirname(f)
+    return os.environ.get('DS', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'kaggle', 'tgpu', 'ds'))
+
+
+def log(*a): print(time.strftime('%H:%M:%S'), *a, flush=True)
+
+
+def fit_rows(dev, X, img, S, M, cfg, chunk):
+    """refine_t over rows in blocks, halving the chunk on CUDA OOM."""
+    out_ll, out_p = [], []; i = 0; kw = G.CFG[cfg]
+    while i < len(S):
+        n = min(len(S) - i, chunk)
+        try:
+            ll, par = G.refine_t(X, img[i:i + n], S[i:i + n], M, dev, chunk=n, **kw)
+        except torch.cuda.OutOfMemoryError:
+            torch.cuda.empty_cache(); chunk //= 2; log(dev, 'OOM -> chunk', chunk); continue
+        out_ll.append(ll); out_p.append(par); i += n
+        if len(out_ll) % 5 == 0 or i == len(S): log(dev, f'{i}/{len(S)} rows')
+    return np.concatenate(out_ll), {k: np.concatenate([p[k] for p in out_p]) for k in out_p[0]}
+
+
+def worker(gi, ngpu, inp, outp, cfg, chunk):
+    dev = f'cuda:{gi}' if ngpu > 0 else 'cpu'
+    if ngpu > 0: torch.cuda.set_device(gi); torch.backends.cudnn.allow_tf32 = False; torch.backends.cuda.matmul.allow_tf32 = False
+    z = np.load(inp); n = len(z['S']); a, b = n * gi // max(ngpu, 1), n * (gi + 1) // max(ngpu, 1)
+    M = torch.tensor(np.load(os.path.join(ds_dir(), 'masks.npz'))['masks'], device=dev)
+    X = torch.tensor(z['X'].astype(np.float32), device=dev)
+    t0 = time.time(); ll, par = fit_rows(dev, X, z['img'][a:b], z['S'][a:b], M, cfg, chunk)
+    np.savez(outp, ll=ll, **{k: v.astype(np.float32) for k, v in par.items()}, sec=time.time() - t0)
+
+
+def run_fit(jid, X, img, cls, S, src, cfg, extra=None):
+    ngpu = torch.cuda.device_count(); inp = os.path.join(OUTD, f'_{jid}_in.npz')
+    np.savez(inp, X=X, img=img, S=S); t0 = time.time()
+    parts = [os.path.join(OUTD, f'_{jid}_p{g}.npz') for g in range(max(ngpu, 1))]
+    if ngpu > 1:
+        import threading   # one thread per GPU (big chunks: GPU time per op >> python dispatch under the GIL)
+        err = []
+        def tw(g):
+            try: worker(g, ngpu, inp, parts[g], cfg, CHUNK)
+            except Exception as e: err.append(repr(e)); raise
+        ts = [threading.Thread(target=tw, args=(g,)) for g in range(ngpu)]
+        for t in ts: t.start()
+        for t in ts: t.join()
+        assert not err, err
+    else: worker(0, ngpu, inp, parts[0], cfg, CHUNK if ngpu else int(os.environ.get('CPU_CHUNK', '1024')))
+    sec = time.time() - t0; zs = [np.load(p) for p in parts]
+    res = {k: np.concatenate([z[k] for z in zs]) for k in zs[0].files if k != 'sec'}
+    np.savez(os.path.join(OUTD, f'{jid}.npz'), img=img, cls=cls, S=S, src=src, **res, sec=sec, **(extra or {}))
+    for p in parts + [inp]: os.remove(p)
+    log(f'JOB {jid}: {len(S)} fits {sec:.0f}s = {len(S) / sec:.0f} fits/s on {max(ngpu, 1)} x {torch.cuda.get_device_name(0) if ngpu else "cpu"}')
+
+
+def load(split, nimg=None):
+    z = np.load(os.path.join(ds_dir(), f'{split}.npz')); d = {k: z[k] for k in z.files}
+    if nimg:
+        m = d['img'] < nimg; d.update(X=d['X'][:nimg], cand=d['cand'][:nimg], img=d['img'][m], cls=d['cls'][m], S=d['S'][m], src=d['src'][m])
+    return d
+
+
+def big(d, cfg, K, R, P, dev):
+    cls_var = json.load(open(os.path.join(ds_dir(), 'cls_var.json')))
+    n = len(d['X']); pairs = np.array([(i, int(c)) for i in range(n) for c in d['cand'][i, :K] if c >= 0], np.int64)
+    t0 = time.time(); Xi = G.prep(d['X']); M = torch.tensor(np.load(os.path.join(ds_dir(), 'masks.npz'))['masks'], device=dev)
+    co = G.Coarse(dev, half=dev != 'cpu'); rho, Sc = co(Xi, pairs, cls_var, M, R=R, per_var=P, bs=4096)
+    del M; torch.cuda.empty_cache() if dev != 'cpu' else None
+    img = np.repeat(pairs[:, 0], R); cls = np.repeat(pairs[:, 1], R); S = Sc.reshape(-1, 6)
+    key = np.concatenate([img[:, None].astype(np.float64), S.astype(np.float64)], 1)
+    _, u = np.unique(key, axis=0, return_index=True); u = np.sort(u)
+    log(f'coarse {len(pairs)} pairs -> {len(u)} unique starts ({len(S)} with repeats) {time.time() - t0:.0f}s')
+    img = np.concatenate([d['img'], img[u]]); cls = np.concatenate([d['cls'], cls[u]]); S = np.concatenate([d['S'], S[u]])
+    src = np.concatenate([d['src'], np.full(len(u), 2, np.int8)])
+    return img, cls, S, src, time.time() - t0
+
+
+if __name__ == '__main__':
+    os.makedirs(OUTD, exist_ok=True); torch.set_num_threads(int(os.environ.get('NT', str(os.cpu_count()))))
+    log('torch', torch.__version__, 'gpus', [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())], 'ds', ds_dir(), 'jobs', JOBS)
+    for job in JOBS.split(','):
+        f = job.split(':'); kind, split, cfg = f[:3]; jid = job.replace(':', '_')
+        if os.path.exists(os.path.join(OUTD, jid + '.npz')): log('skip', jid); continue
+        d = load(split, 3 if SMOKE else None)
+        if kind == 'refit':
+            run_fit(jid, d['X'], d['img'], d['cls'], d['S'], d['src'], cfg)
+        elif kind == 'big':
+            o = {s[0]: int(s[1:]) for s in f[3:]}
+            if 'N' in o:   # image shard I of N (e.g. several CPU kernels)
+                keep = np.arange(len(d['X'])) % o['N'] == o.get('I', 0); d['cand'] = np.where(keep[:, None], d['cand'], -1)
+                m = keep[d['img']]; d.update(img=d['img'][m], cls=d['cls'][m], S=d['S'][m], src=d['src'][m])
+            img, cls, S, src, tc = big(d, cfg, o.get('K', 32), o.get('R', 8), o.get('P', 6), 'cuda:0' if torch.cuda.is_available() else 'cpu')
+            if SMOKE: keep = np.r_[np.where(src < 2)[0], np.where(src == 2)[0][:300]]; img, cls, S, src = img[keep], cls[keep], S[keep], src[keep]
+            run_fit(jid, d['X'], img, cls, S, src, cfg, extra=dict(coarse_sec=tc))
+    log('ALL DONE')
