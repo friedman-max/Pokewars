@@ -5,3 +5,4 @@ __pycache__/
 kaggle.json
 probs/tmp[a-km-z]*
 probs/tmpl3[a-z]*
+probs/tmpl4[a-z]*
