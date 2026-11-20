@@ -61,7 +61,23 @@ def score_chunk(X, img, S, M, chunk=4096):
         for s0 in range(0, len(S), 4096):
             sl = slice(s0, s0 + 4096)
             en.append(marg_w(x[sl], torch.tensor(mu[sl]), torch.tensor(par['bg'][sl]), torch.tensor(par['sig'][sl]), torch.tensor(par['eps'][sl]), valid[sl], **EKW).numpy())
-    return ll, par['erase'], np.concatenate(en), par
+    return ll, par['erase'], np.concatenate(en), par, edge_delta(X[img], mu, par['sig'])
+
+
+KAP = (0.25, 0.4, 0.55)
+
+
+def edge_delta(X, mu, sig, kap=KAP):
+    """Post-hoc edge-jitter likelihood correction at the fitted model: per-pixel variance sig^2 + (kap |grad mu|)^2
+    instead of sig^2 (Gaussian part only; S&P / clipped pixels excluded). Real truth fits show ~1.27x residual variance
+    on silhouette edges vs 1.0 for synthetic (out/tmpl5/acorr, edge_k.py; EB optimum kap ~ .35-.5 px). -> (n, len(kap))"""
+    X = X.astype(np.float32); gy, gx = np.gradient(mu, axis=(1, 2)); g2 = gx ** 2 + gy ** 2
+    v = ~((X == 25) | (X == 245) | (X <= 0) | (X >= 255)); r2 = (X - mu) ** 2; s2 = (sig ** 2)[:, None, None]
+    out = []
+    for k in kap:
+        var = s2 + k * k * g2
+        out.append(((-0.5 * r2 / var - 0.5 * np.log(var) + 0.5 * r2 / s2 + 0.5 * np.log(s2)) * v).sum((1, 2)))
+    return np.stack(out, 1).astype(np.float32)
 
 
 if __name__ == '__main__':
@@ -94,8 +110,8 @@ if __name__ == '__main__':
             for (k, c), ss in zip(pn, Sn):
                 for st in ss: img.append(k); cls.append(c); S.append(st); src.append(1)
         img, cls, S, src = np.array(img), np.array(cls), np.array(S, np.float32), np.array(src, np.int8)
-        ll, eo, en, par = score_chunk(X, img, S, M)
-        np.savez(f + '.tmp.npz', ix=ix, img=img, cls=cls, S=S, src=src, ll=ll, erase=eo.astype(np.float32), erase5=en.astype(np.float32),
+        ll, eo, en, par, ed = score_chunk(X, img, S, M)
+        np.savez(f + '.tmp.npz', ix=ix, img=img, cls=cls, S=S, src=src, ll=ll, erase=eo.astype(np.float32), erase5=en.astype(np.float32), edge=ed, kap=np.array(KAP),
                  **{k: par[k].astype(np.float32) for k in ['ang', 'sig', 'blur', 'scale', 'tx', 'ty', 'shear', 'eps']})
         os.replace(f + '.tmp.npz', f)
         print(f'chunk {ci} images {len(ix)} fits {len(S)} (new-variant {int(src.sum())}) {time.time() - t0:.0f}s', flush=True)
