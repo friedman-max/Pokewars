@@ -1,6 +1,7 @@
 # Working status (handoff)
 
 ## RESUME HERE (tmpl7, 2026-11-20)
+- Best public: **86.09** (`submissions/tgap_tmpl7sh.csv`): tmpl7 blur weight + post-hoc shear penalty 200/2*shear^2 on every fit (tags cnn1,cnn2a,cnn3a,knn2b,tmpl7sh, T 1.0, a_s 1.0); held 0.5756 (0.5983/0.5520). Rebuild `bash out/tmpl7/finish_sh.sh`. Shear prior helps public despite held half 1 noise; next: in-fit shear cfg `s` test refit (held 0.5766) may add more.
 - Best public: **86.00** (`submissions/tgap_tmpl7.csv`): tags cnn1,cnn2a,cnn3a,knn2b,tmpl7, T 1.0, a_s 1.0; held 0.5795 (0.6083/0.5492). Rebuild: `bash out/tmpl7/finish.sh`. Previous 85.91 tmpl6 (held 0.5876), 85.33 tmpl5.
 - tmpl7 (post-hoc on the tmpl6 cfg a2 fits, no test re-scoring needed): template weight shrinks with the image's best-start fitted blur, beta_eff = beta / (1 + 2 relu(blur - 0.9)), beta 0.5 (lam 1.2, clip 7). Truth-proxy analysis: template-only error is 7.5% at blur < 0.8 but 68% at blur > 1.2. Held **0.5795 (0.6083/0.5492)** vs tmpl6 0.5876 (0.6199/0.5533). Build + submit: `bash out/tmpl7/finish.sh` -> probs/tmpl7_*, `submissions/tgap_tmpl7.csv` (NOT submitted yet). Screening helper: `bash out/tmpl7/hs.sh TAG <tmpl7_eval args>`.
 - Blur prior (one-sided, post-hoc) ~neutral on held; extra shear prior (post-hoc as_=200..400 or spike-and-slab) improves half 0 by ~0.02 but worsens half 1 by ~0.01 (3 battles). Noise model checked: homoscedastic fg vs bg once clipping is accounted for.
