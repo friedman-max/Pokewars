@@ -10,3 +10,6 @@ probs/tmpl5[a-z]*
 probs/tmpl6[a-z]*
 probs/tmpl7[a-z]*
 !probs/tmpl7sh_*
+!probs/tmpl7sh1_*
+!probs/tmpl7sh4_*
+!probs/tmpl7s_*
