@@ -2,6 +2,10 @@
 
 ## RESUME HERE (end of session 2, 2026-11-19)
 - Best public: **85.08** (`submissions/tgap_tmpl4.csv`): `cd src; python tgap2.py submit --tags cnn1,cnn2a,cnn3a,knn2b,tmpl4 --T 1.0 --a_s 1.0 --matrix matrix_ens_ps3.npy --pseudo ../out/pseudo3/v3_top.npz`. Held 0.6161 (0.6593/0.5696). tmpl4 = tmpl3 + coarse search over ±8 px shifts (old grid stopped at ±6, T3 shifts reach ±7.8) refitting top-5 combined candidates x16 starts, merged by max; recal lam 0.9, beta 0.35, clip 8, 2-nat penalty on fd/bd game-sprite variants (src/tmpl4_*.py; `python tmpl4_eval.py --tag tmpl4 --beta 0.35 --clip 8 --lam 0.9 --vpen 0,0,2,2`; ~3.7 h test rescoring on 4 cores). Open: erasure model itself (lam moved 1.25->0.9); remaining errors mostly shape mismatch.
+- PAUSED 2026-11-20 (user out of usage). Next steps when resuming:
+  1. tmpl5 agent (shape-mismatch / erasure-model diagnosis) was stopped early; only diagnostics exist (src/tmpl5_*.py, out/tmpl5/). Re-launch with the same brief: diagnose tmpl4's ~134 "confidently wrong" held images (template prefers wrong class by >10 nats even with 48 starts / ±10 px), check erasure model vs src/gen_model.py, add missing sprite variants; rescore test only if held < 0.6161 in both halves.
+  2. Colab run colab2l4 (cnn7a recipe, seed 2, L4, ~103 epochs; local desktop session) expected done ~02:15 local 2026-11-20 -> MyDrive/pokewars/runs/colab2l4. User downloads; then `bash colab/collect.sh colab2l4 <dir>` and add as a separate tag: `tgap2 fit/held --tags cnn1,cnn2a,cnn3a,knn2b,tmpl4,colab2l4 --hpseudo ../out/pseudo3/v3_noheld_top.npz` (adding to the pool avoids re-running the ~4 h template rescoring). Only helps if val clearly > 0.95.
+  3. Kaggle GPU quota probably mostly spent this week (cnn4a/b, cnn6a, cnn7a ≈ 28 h); Kaggle 2xT4 is CPU-bound for cnn7a (1100 s/epoch vs 216 s on Colab L4).
 - Prev best 84.73 (tmpl3, held 0.6423).
 - Prev best 82.46 (tmpl2).
 - HELD PROTOCOL FIX: `tgap2 held` ignored --pseudo (used cached old pseudo_cc_noheld mask). Use `--hpseudo ../out/pseudo3/v3_noheld_top.npz` to match the submit recipe: current best held = **0.7205 (0.7927/0.6403)**. Compare future experiments against that.
