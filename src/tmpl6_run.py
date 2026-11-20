@@ -2,7 +2,8 @@
 starts) with tmpl6_lib.refine6 (edge-jitter variance in the likelihood + tmpl5 erasure marginal inside the objective).
 Resumable chunks, one output per tmpl5 chunk: out/tmpl6/<cfg>/<split>_<chunk>.npz
   NT=2 python tmpl6_run.py held --cfg a --part 0 --nparts 2
-Configs (CFG): a = kap .25, emarg (ewarm .34, 32-size in-fit erasure prior), WIDE priors; others vary kap / shear / blur priors."""
+Configs (CFG): kap = edge-jitter sd factor; emarg (in-fit erasure from step .34*steps, 32-size prior in the fit, U{2..9} for the score);
+two='excl' (default) = non-double-counting 2-rect marginal (tmpl6_lib.emarg6); see the comments per config."""
 import os, sys, argparse, time, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tmpl4_lib import *
@@ -12,12 +13,16 @@ from tmpl6_lib import refine6, EKW
 HW32 = [(h, w) for h in (3, 5, 7, 9) for w in (2, 4, 6, 8)] + [(h, w) for h in (2, 4, 6, 8) for w in (3, 5, 7, 9)]
 F32 = dict(EKW, hw=HW32, logw=np.zeros(len(HW32)))   # cheaper in-fit erasure prior (sides mean 5.5); final score uses EKW (U{2..9})
 CFG = {
-    'a': dict(kap=0.25, fkw=F32),
+    'a': dict(kap=0.25, fkw=dict(F32, two='indep'), ekw=dict(EKW, two='indep')),   # first run: tmpl5 2-rect formula (double counts; fails)
     'f': dict(kap=0.25),                                # full 64-size erasure prior inside the fit (~1.7x slower)
     'b': dict(kap=0.35, fkw=F32),
     'c': dict(kap=0.25, fkw=F32, shw=0.10),
     'd': dict(kap=0.25, fkw=F32, shw=0.10, bmax=1.3),
-    'n': dict(kap=0.0, emarg=False),   # control: should reproduce tmpl5 ll (old refine3 objective, new erasure post hoc)
+    'n2': dict(kap=0.0, emarg=False, ekw=dict(EKW, two='indep')),        # = tmpl5 erase5 exactly
+    'n3': dict(kap=0.0, emarg=False),                                     # tmpl5 fit, non-double-counting 2-rect marginal
+    'k': dict(kap=0.25, emarg=False),                                     # edge variance in the fit, erasure post hoc
+    'a2': dict(kap=0.25, fkw=dict(F32, two='excl')),                      # in-fit erasure, non-double-counting
+    'a1': dict(kap=0.25, fkw=dict(F32, pe2=0.0), ekw=dict(EKW, pe2=0.0)), # in-fit erasure, at most one rect
 }
 
 if __name__ == '__main__':

@@ -33,13 +33,36 @@ def pll_map(x, m, sd, eps, hi, lo, valid):
     return torch.logaddexp(torch.log1p(-e) + lin, torch.log(e / 256.0).expand_as(lin)) * valid
 
 
-def emarg6(x, mu, sdmap, bg, sig, eps, hi, lo, valid, pe, pe2, hw, logw, pad=0):
-    """erasure log-gain: erased rect -> flat background (variance sig^2, no edge term) vs fitted mu (edge-aware sd)."""
+def rect_lme2(g, hw, logw):
+    """-> (log mean_r e^{g(r)}, (h, w, top, left) of the best rect per row). g (b,32,32)."""
+    I = F.pad(g.cumsum(1).cumsum(2), (1, 0, 1, 0)); lse = []; bv = []; bi = []
+    for h, w in hw:
+        s = (I[:, h:, w:] - I[:, :-h, w:] - I[:, h:, :-w] + I[:, :-h, :-w]).reshape(len(g), -1)
+        lse.append(torch.logsumexp(s, 1) - math.log(s.shape[1]))
+        with torch.no_grad(): v, i = s.max(1); bv.append(v); bi.append(i)
+    lw = torch.tensor(logw, dtype=torch.float32); lw = lw - torch.logsumexp(lw, 0)
+    with torch.no_grad():
+        k = torch.stack(bv, 1).argmax(1); ii = torch.stack(bi, 1).gather(1, k[:, None])[:, 0]
+        H = torch.tensor([h for h, w in hw])[k]; W = torch.tensor([w for h, w in hw])[k]
+        top = ii // (33 - W); left = ii % (33 - W)
+    return torch.logsumexp(torch.stack(lse, 1) + lw[None], 1), (H, W, top, left)
+
+
+def emarg6(x, mu, sdmap, bg, sig, eps, hi, lo, valid, pe, pe2, hw, logw, pad=0, two='excl'):
+    """erasure log-gain: erased rect -> flat background (variance sig^2, no edge term) vs fitted mu (edge-aware sd).
+    two='excl': the second erasure's mean gain is computed with the best first rect's pixels removed from g (the
+    independent-pairs approximation 2*lm double-counts a dominant rect: its gain G enters twice; a fit with the erasure
+    term inside the objective exploits that); two='indep' = tmpl5 formula."""
     sb = sig[:, None, None].expand_as(mu)
     g = pll_map(x, bg[:, None, None].expand_as(mu), sb, eps, hi, lo, valid) - pll_map(x, mu, sdmap, eps, hi, lo, valid)
-    lm = rect_lme_w(g, hw, logw, pad)
-    one = math.log1p(-pe2) + lm; two = math.log(pe2) + 2 * lm if pe2 > 0 else torch.full_like(lm, -1e9)
-    return torch.logaddexp(torch.tensor(math.log(1 - pe)) if pe < 1 else torch.tensor(-1e9), math.log(pe) + torch.logaddexp(one, two))
+    lm, (H, W, t0, l0) = rect_lme2(g, hw, logw)
+    if two == 'excl' and pe2 > 0:
+        ar = torch.arange(32)
+        R = ((ar[None] >= t0[:, None]) & (ar[None] < (t0 + H)[:, None]))[:, :, None] & ((ar[None] >= l0[:, None]) & (ar[None] < (l0 + W)[:, None]))[:, None, :]
+        lm2 = rect_lme2(g * (~R).float(), hw, logw)[0]; tw = math.log(pe2) + lm + lm2
+    else: tw = math.log(pe2) + 2 * lm if pe2 > 0 else torch.full_like(lm, -1e9)
+    one = math.log1p(-pe2) + lm
+    return torch.logaddexp(torch.tensor(math.log(1 - pe)) if pe < 1 else torch.tensor(-1e9), math.log(pe) + torch.logaddexp(one, tw))
 
 
 def refine6(X, img_idx, S, masks, steps=100, chunk=1024, prior=1.0, ret_mu=False, kap=0.25, emarg=True, ewarm=0.34, ekw=None,
