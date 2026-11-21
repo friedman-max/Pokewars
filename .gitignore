@@ -18,3 +18,4 @@ probs/tgpu[a-z]*
 kaggle/tgpu/ds/
 kaggle/tgpu/kernel.py
 *.whl
+probs/tmpl9[a-z]*
