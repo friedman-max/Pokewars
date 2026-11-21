@@ -41,6 +41,9 @@ if __name__ == '__main__':
     if g.report:
         b = np.load(os.path.join(O, 'base.npz')); y = b['y']; g1 = c2d[y] <= 151; sb = b['s']
         print(f'base n {len(sb)}  sig med {np.median(b["sig"]):.1f}')
+        sb = sb.copy()
+        for f in ['sg_rg', 'sg_rb', 'sg_gs']:   # second baseline: tmpl8 + Sugimori artwork (gain2 columns)
+            if os.path.exists(os.path.join(O, f + '.npz')): z = np.load(os.path.join(O, f + '.npz')); sb = np.where(z['has'], np.maximum(sb, z['s']), sb)
         for f in sorted(os.listdir(O)):
             if f == 'base.npz' or not f.endswith('.npz'): continue
             z = np.load(os.path.join(O, f)); has = z['has'].astype(bool); gn = np.where(has, z['s'] - sb, 0)

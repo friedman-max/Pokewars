@@ -30,6 +30,8 @@ SRC = {
     'bd': ('versions/generation-viii/brilliant-diamond-shining-pearl', 'versions/generation-viii/brilliant-diamond-shining-pearl/back', ('webp', 'png', 'gif')),
     'la': ('versions/generation-viii/legends-arceus', None, ('webp', 'png', 'gif')),
     'pf': ('female', 'back/female', ('png',)),
+    'cra': ('versions/generation-ii/crystal/animated', 'versions/generation-ii/crystal/animated/back', ('gif', 'png')),
+    'ema': ('versions/generation-iii/emerald/animated', None, ('png', 'gif')),
 }
 
 

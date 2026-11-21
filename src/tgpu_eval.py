@@ -29,6 +29,7 @@ def do_import(job, name, split=None):
 def compare(name, ref, split, lam=1.2):
     D = []; agree = []
     for f in sorted(glob.glob(P('out', 'tgpu', name, f'{split}_[0-9][0-9][0-9].npz'))):
+        if not os.path.exists(P('out', ref, os.path.basename(f))): continue
         a = np.load(f); r = np.load(P('out', ref, os.path.basename(f)))
         n = len(r['S']); assert np.array_equal(a['S'][:n], r['S']) and np.array_equal(a['img'][:n], r['img'])
         D.append(np.stack([a['ll'][:n] - r['ll'], a['erase'][:n] - r['erase']], 1))
