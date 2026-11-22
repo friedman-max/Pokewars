@@ -21,3 +21,7 @@ kaggle/tgpu/kernel.py
 probs/tmpl9[a-z]*
 probs/tmpl10[a-z]*
 !probs/tmpl10c_*
+probs/tmpl11[a-z]*
+!probs/tmpl11gx_*
+!probs/tmpl10g_*
+!probs/tmpl10gx_*
