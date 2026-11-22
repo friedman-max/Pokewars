@@ -83,11 +83,16 @@ def load(split, nimg=None):
     return d
 
 
-def big(d, cfg, K, R, P, dev, X1=0, O0=0):
-    """X1: coarse search only for candidate classes the tmpl5 starts do not cover; O0: do not re-fit the tmpl5 starts."""
-    cls_var = json.load(open(os.path.join(ds_dir(), 'cls_var.json')))
+def big(d, cfg, K, R, P, dev, X1=0, O0=0, V1=0):
+    """X1=1: coarse search only for candidate classes the tmpl5 starts do not cover; X1=2: only for the tmpl5 start pairs;
+    O0: do not re-fit the tmpl5 starts; V1: coarse over the tmpl8/tmpl9 NEW mask variants only (cls_var_new.json; pairs of
+    classes without new variants are dropped)."""
+    cls_var = json.load(open(os.path.join(ds_dir(), 'cls_var_new.json' if V1 else 'cls_var.json')))
     old = set((d['img'].astype(np.int64) * 2000 + d['cls']).tolist()) if X1 else set()
-    n = len(d['X']); pairs = np.array([(i, int(c)) for i in range(n) for c in d['cand'][i, :K] if c >= 0 and i * 2000 + int(c) not in old], np.int64)
+    n = len(d['X'])
+    if X1 == 2: pairs = np.array(sorted((k // 2000, k % 2000) for k in old), np.int64).reshape(-1, 2)
+    else: pairs = np.array([(i, int(c)) for i in range(n) for c in d['cand'][i, :K] if c >= 0 and i * 2000 + int(c) not in old], np.int64).reshape(-1, 2)
+    if V1: pairs = pairs[np.array([len(cls_var[int(c)]) > 0 for c in pairs[:, 1]], bool).reshape(-1)]
     t0 = time.time(); Xi = G.prep(d['X']); M = torch.tensor(np.load(os.path.join(ds_dir(), 'masks.npz'))['masks'], device=dev)
     co = G.Coarse(dev, half=dev != 'cpu'); rho, Sc = co(Xi, pairs, cls_var, M, R=R, per_var=P, bs=4096)
     del M; torch.cuda.empty_cache() if dev != 'cpu' else None
@@ -115,7 +120,7 @@ if __name__ == '__main__':
             if 'N' in o:   # image shard I of N (e.g. several CPU kernels)
                 keep = np.arange(len(d['X'])) % o['N'] == o.get('I', 0); d['cand'] = np.where(keep[:, None], d['cand'], -1)
                 m = keep[d['img']]; d.update(img=d['img'][m], cls=d['cls'][m], S=d['S'][m], src=d['src'][m])
-            img, cls, S, src, tc = big(d, cfg, o.get('K', 32), o.get('R', 8), o.get('P', 6), 'cuda:0' if torch.cuda.is_available() else 'cpu', o.get('X', 0), o.get('O', 1) == 0)
+            img, cls, S, src, tc = big(d, cfg, o.get('K', 32), o.get('R', 8), o.get('P', 6), 'cuda:0' if torch.cuda.is_available() else 'cpu', o.get('X', 0), o.get('O', 1) == 0, o.get('V', 0))
             if SMOKE: keep = np.r_[np.where(src < 2)[0], np.where(src == 2)[0][:300]]; img, cls, S, src = img[keep], cls[keep], S[keep], src[keep]
             run_fit(jid, d['X'], img, cls, S, src, cfg, extra=dict(coarse_sec=tc))
     log('ALL DONE')
