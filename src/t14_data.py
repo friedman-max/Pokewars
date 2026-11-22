@@ -19,20 +19,25 @@ VP = np.asarray([0, 0, 2, 2, 0, 0, 0, 1, 1, 0, 0], np.float32)
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--u0', type=float, default=0.75); ap.add_argument('--pmin', type=float, default=0.003)
+    ap.add_argument('--pre', default='prec', help="prec: confusable sets (+ held analysis pairs); dense: pooled top-K of images with pooled p1 < --p1")
+    ap.add_argument('--K', type=int, default=8); ap.add_argument('--p1', type=float, default=0.98); ap.add_argument('--splits', default='held,test')
     ap.add_argument('--nv', type=int, default=4); ap.add_argument('--nj1', type=int, default=6); ap.add_argument('--nj2', type=int, default=2)
     g = ap.parse_args(); rng = np.random.default_rng(14)
     from t13_erran import load
     d = load(['tmpl12']); vk = vkind9(); o = t7.parse_pen('as_=200')
-    for split in ['held', 'test']:
+    for split in g.splits.split(','):
         ds = np.load(P('kaggle', 'tgpu', 'ds', f'{split}.npz')); ch = ds['chunk']; dix = ds['ix']
         pos = {int(i): k for k, i in enumerate(dix)}; scope = np.zeros(len(d['hn']) if split == 'held' else len(d['It']), bool); scope[dix] = True
         I, L = (d['Ih'], d['Lh']) if split == 'held' else (d['It'], d['Lt'])
-        C = sel(I, L, scope, 5, g.pmin, g.u0); A = set()
-        if split == 'held':
+        if g.pre == 'dense':
+            from scipy.special import logsumexp
+            p1 = np.exp(L[:, 0] - logsumexp(L, 1)); C = {int(i): [int(c) for c in I[i, :g.K]] for i in np.where(scope & (p1 < g.p1))[0]}; A = set()
+        else: C = sel(I, L, scope, 5, g.pmin, g.u0); A = set()
+        if split == 'held' and g.pre == 'prec':
             wrong = np.where((I[:, 0] != d['tl']) & (d['tc'] > 0.99) & scope)[0]
             for i in wrong: A.add((int(i), int(d['tl'][i]))); A.add((int(i), int(I[i, 0])))
         pairs = sorted(set((i, c) for i, cs in C.items() for c in cs) | A)
-        pickle.dump({'C': C, 'A': A}, open(P('out', 't14', f'sel_{split}.pkl'), 'wb'))
+        pickle.dump({'C': C, 'A': A}, open(P('out', 't14', f'sel{"" if g.pre == "prec" else "_" + g.pre}_{split}.pkl'), 'wb'))
         want = {pos[i] * 2000 + c for i, c in pairs}
         JI, JC, JS = [], [], []; nfit = 0
         for f in sorted(glob.glob(P('out', 'tmpl12', 'a2gxd', f'{split}_[0-9][0-9][0-9].npz'))):
@@ -56,5 +61,5 @@ if __name__ == '__main__':
         pr = np.array([(pos[i], c) for i, c in pairs], np.int32).reshape(-1, 2)
         out = dict(pairs=pr, js_img=np.concatenate(JI).astype(np.int32), js_cls=np.concatenate(JC).astype(np.int16), js_S=np.concatenate(JS),
                    ex_img=np.zeros(0, np.int32), ex_S=np.zeros((0, 6), np.float32))
-        np.savez_compressed(P('kaggle', 'tgpu', 'ds', f'prec_{split}.npz'), **out)
+        np.savez_compressed(P('kaggle', 'tgpu', 'ds', f'{g.pre}_{split}.npz'), **out)
         print(split, f'C images {len(C)} analysis pairs {len(A)} pairs {len(pr)} (with a2gxd fits {nfit}) explicit starts {len(out["js_S"])}', flush=True)

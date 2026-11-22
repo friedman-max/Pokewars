@@ -7,6 +7,8 @@ build beta 0.5 clip 7 bk 2 bt 0.9).  Options:
   --prec G                 precise look-alike refit (out/tgpu/t14_prec, antialiased renderer, all variants, dense starts):
                            within the confusable set C (t14_sel, --u0/--pmin) the template score difference is replaced by
                            G * precise difference + (1 - G) * old difference (anchored at the old max over C).
+  --dense G                same replacement over the pooled top-K (--K, default 8) of images with pooled p1 < 0.98 (truth-blind dense
+                           p2 refit, out/tgpu/t14_dense, t14_data.py --pre dense).
   --tie GMAX               identical-silhouette pairs (finizen / palafin-zero): images where both classes' final template scores are
                            within GMAX nats -> out/t14/tie_<tag>.npz, used by tgap2 --tie (pooled posterior split 50/50 in the pair).
 Modes: screen (quick held RMSE: tmpl12 pool params, t13 replica, dSSE by half vs tmpl12) / build (writes probs/<tag>_*).
@@ -61,9 +63,9 @@ def fd(split, vpv, margin=10.0, o=None):
     return D, IMP
 
 
-def prec_fd(split, vpv, o=None):
+def prec_fd(split, vpv, o=None, name='t14_prec'):
     o = o or t7.parse_pen('as_=200'); D = {}
-    for f in sorted(glob.glob(P('out', 'tgpu', 't14_prec', f'{split}_[0-9][0-9][0-9].npz'))):
+    for f in sorted(glob.glob(P('out', 'tgpu', name, f'{split}_[0-9][0-9][0-9].npz'))):
         z = np.load(f); s = z['ll'] + 1.2 * z['erase'] - vpv[z['S'][:, 0].astype(np.int64)] - t7.penfun(z, o)
         key = z['img'].astype(np.int64) * 2000 + z['cls']; uk, inv = np.unique(key, return_inverse=True)
         b = np.full(len(uk), -np.inf); np.maximum.at(b, inv, s)
@@ -115,6 +117,9 @@ def make(g, d):
             z = np.load(P('out', 't13', 'cache_tmpl12.npz')); Ic, Lc = (z['Ih'], z['Lh']) if split == 'held' else (z['It'], z['Lt'])
             scope = np.zeros(len(Ic), bool); scope[list(Fd.keys())] = True
             C = sel(Ic, Lc, scope, 5, g.pmin, g.u0); n = apply_prec(Fd, PD, C, g.prec)
+        if g.dense >= 0:   # truth-blind dense p2 refit of the pooled top-K (images with pooled p1 < 0.98), t14_data.py --pre dense
+            Cd = pickle.load(open(P('out', 't14', f'sel_dense_{split}.pkl'), 'rb'))['C']
+            Cd = {i: c[:g.K] for i, c in Cd.items()}; n += apply_prec(Fd, prec_fd(split, vpv, name='t14_dense'), Cd, g.dense)
         t7.IMP.clear(); t7.IMP.update(IMP)
         IR, LR = tc.build(split, d, Fd, g.beta, g.clip, g.bk, 0, 0.9)
         out[split] = (IR, LR, tie_rows(Fd, g.tie) if g.tie >= 0 else None, n)
@@ -144,6 +149,7 @@ if __name__ == '__main__':
     ap.add_argument('--vp', default='old'); ap.add_argument('--prec', type=float, default=-1); ap.add_argument('--tie', type=float, default=-1)
     ap.add_argument('--u0', type=float, default=0.75); ap.add_argument('--pmin', type=float, default=0.003)
     ap.add_argument('--beta', type=float, default=0.5); ap.add_argument('--clip', type=float, default=7.0); ap.add_argument('--bk', type=float, default=2.0)
+    ap.add_argument('--dense', type=float, default=-1); ap.add_argument('--K', type=int, default=8)
     ap.add_argument('--tag', default='tmpl14'); ap.add_argument('--ra', type=float, default=0.5)
     g = ap.parse_args(); print(vars(g), flush=True)
     from tmpl_lib import pooled

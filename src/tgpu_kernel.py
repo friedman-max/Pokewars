@@ -144,7 +144,7 @@ if __name__ == '__main__':
         d = load(split, 3 if SMOKE else None)
         if kind == 'refit':
             run_fit(jid, d['X'], d['img'], d['cls'], d['S'], d['src'], cfg)
-        elif kind in ('deep', 'prec'):
+        elif kind in ('deep', 'prec', 'dense'):
             o = {s[0]: int(s[1:]) for s in f[3:]}
             img, cls, S, src, tc = deep(d, split, o.get('R', 24), o.get('N', 12), o.get('P', 4), 'cuda:0' if torch.cuda.is_available() else 'cpu', 3 if SMOKE else None, kind)
             if SMOKE: keep = np.r_[np.where(src == 3)[0][:150], np.where(src == 4)[0][:150]]; img, cls, S, src = img[keep], cls[keep], S[keep], src[keep]
