@@ -106,6 +106,34 @@ def big(d, cfg, K, R, P, dev, X1=0, O0=0, V1=0):
     return img, cls, S, src, time.time() - t0
 
 
+def deep(d, split, R, N, P, dev, nimg=None):
+    """tmpl12 deep search on in-gap pairs (deep_<split>.npz from src/tmpl12_data.py): coarse top-R over ALL variants
+    (cls_var + cls_var_new), minus starts already fitted, best N kept per pair (src 3); + explicit jitter starts (src 4)."""
+    z = np.load(os.path.join(ds_dir(), f'deep_{split}.npz')); pairs = z['pairs'].astype(np.int64)
+    ji, jc, jS = z['js_img'], z['js_cls'], z['js_S']; ei, eS = z['ex_img'], z['ex_S']
+    if nimg:
+        pairs = pairs[pairs[:, 0] < nimg]; m = ji < nimg; ji, jc, jS = ji[m], jc[m], jS[m]
+    c0 = json.load(open(os.path.join(ds_dir(), 'cls_var.json'))); c1 = json.load(open(os.path.join(ds_dir(), 'cls_var_new.json')))
+    cv = [list(a) + [v for v in b if v not in a] for a, b in zip(c0, c1)]
+    t0 = time.time(); Xi = G.prep(d['X']); M = torch.tensor(np.load(os.path.join(ds_dir(), 'masks.npz'))['masks'], device=dev)
+    co = G.Coarse(dev, half=dev != 'cpu'); rho, Sc = co(Xi, pairs, cv, M, R=R, per_var=P, bs=4096)
+    del M; torch.cuda.empty_cache() if dev != 'cpu' else None
+    def kf(i, S): return [(int(a),) + tuple(np.round(s.astype(np.float64), 3).tolist()) for a, s in zip(i, S)]
+    ex = set(kf(ei, eS)); img, cls, S = [], [], []
+    for q in range(len(pairs)):
+        kept = 0; seen = set()
+        for s in Sc[q]:
+            k = kf([pairs[q, 0]], s[None])[0]
+            if k in ex or k in seen: continue
+            seen.add(k); img.append(pairs[q, 0]); cls.append(pairs[q, 1]); S.append(s); kept += 1
+            if kept >= N: break
+    nc = len(S); log(f'deep coarse {len(pairs)} pairs -> {nc} new starts (R{R} N{N}) + {len(jS)} jitter starts {time.time() - t0:.0f}s')
+    img = np.concatenate([np.array(img, np.int64).reshape(-1), ji.astype(np.int64)]); cls = np.concatenate([np.array(cls, np.int64).reshape(-1), jc.astype(np.int64)])
+    S = np.concatenate([np.array(S, np.float32).reshape(-1, 6), jS.astype(np.float32)])
+    src = np.r_[np.full(nc, 3, np.int8), np.full(len(jS), 4, np.int8)]
+    return img, cls, S, src, time.time() - t0
+
+
 if __name__ == '__main__':
     os.makedirs(OUTD, exist_ok=True); torch.set_num_threads(int(os.environ.get('NT', str(os.cpu_count()))))
     log('torch', torch.__version__, 'gpus', [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())], 'ds', ds_dir(), 'jobs', JOBS)
@@ -115,6 +143,11 @@ if __name__ == '__main__':
         d = load(split, 3 if SMOKE else None)
         if kind == 'refit':
             run_fit(jid, d['X'], d['img'], d['cls'], d['S'], d['src'], cfg)
+        elif kind == 'deep':
+            o = {s[0]: int(s[1:]) for s in f[3:]}
+            img, cls, S, src, tc = deep(d, split, o.get('R', 24), o.get('N', 12), o.get('P', 4), 'cuda:0' if torch.cuda.is_available() else 'cpu', 3 if SMOKE else None)
+            if SMOKE: keep = np.r_[np.where(src == 3)[0][:150], np.where(src == 4)[0][:150]]; img, cls, S, src = img[keep], cls[keep], S[keep], src[keep]
+            run_fit(jid, d['X'], img, cls, S, src, cfg, extra=dict(coarse_sec=tc))
         elif kind == 'big':
             o = {s[0]: int(s[1:]) for s in f[3:]}
             if 'N' in o:   # image shard I of N (e.g. several CPU kernels)
