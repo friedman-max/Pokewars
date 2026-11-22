@@ -1,6 +1,7 @@
 # Working status (handoff)
 
 ## RESUME HERE (tmpl7, 2026-11-20)
+- **Best public 88.06: tmpl9** (`submissions/tgap_tmpl9.csv`, submitted 2026-11-22 00:20 at user's request; held 0.5350, formula est 87.1 -> sprite-source gains again beat the held estimate by ~1). Default: no submissions unless the user asks.
 - **tmpl9 BUILT (05:45 UTC):** `submissions/tgap_tmpl9.csv`, full held **0.5350 (0.5495/0.5200)** at T1.0 (T1.1 0.5332) vs tmpl8 0.5748 -> est public ~87.1 by formula (tmpl8 beat its estimate by ~0.4, so maybe ~87.5). NOT submitted. Note odd tgap pool weights (w committee -0.60, cnn1 +0.27, tmpl9 1.36); worth sanity-checking before relying on it. GPU K32 run (tgpud, no tmpl8/9 variants) held 0.5654 vs 0.5756 same-recipe -> independent gain; combine with tmpl9 next. all.sh chunk-count bug fixed (grep filtered 'tmpl9' paths).
 - **STOPPING POINT 2026-11-21 03:25 UTC.** Best public 86.54 (tmpl8). Next candidate **tmpl9** (Sugimori watercolor artwork variants for Gen I/II: PokeAPI other/official-artwork/versions/generation-i/{red-and-green,red-and-blue}, generation-ii/gold-and-silver): held screen 0.5286 (0.5414/0.5156) vs tmpl8b 0.5714 -> est public ~87.2-87.3. Not submitted.
   Detached jobs (die if the container is reclaimed; all are resumable):
