@@ -1,6 +1,7 @@
 """GPU template re-ranker kernel driver (Kaggle). kaggle/tgpu/build.sh inlines src/tgpu_lib.py into kaggle/tgpu/kernel.py.
 Inputs: the private dataset built by src/tgpu_data.py (masks.npz, cls_var.json, held.npz, test.npz).
 Jobs (JOBS, comma-separated, run in order; each writes /kaggle/working/<job id>.npz when done):
+  prec:<split>:<cfg>:R:N:P                  = deep on prec_<split>.npz (t14 look-alike refit; cfg p2 = antialiased renderer)
   refit:<split>:<cfg>                       re-fit the tmpl5 starts (exactly what tmpl6_run / tmpl7_run do on CPU)
   big:<split>:<cfg>:K<k>:R<r>:P<per_var>    bigger search: candidates = pooled top-k classes; starts = coarse search
                                             (+-90 deg / 6, 12 scales, +-8 px / 2) top-r per (image, class) over all mask
@@ -106,10 +107,10 @@ def big(d, cfg, K, R, P, dev, X1=0, O0=0, V1=0):
     return img, cls, S, src, time.time() - t0
 
 
-def deep(d, split, R, N, P, dev, nimg=None):
+def deep(d, split, R, N, P, dev, nimg=None, pre='deep'):
     """tmpl12 deep search on in-gap pairs (deep_<split>.npz from src/tmpl12_data.py): coarse top-R over ALL variants
     (cls_var + cls_var_new), minus starts already fitted, best N kept per pair (src 3); + explicit jitter starts (src 4)."""
-    z = np.load(os.path.join(ds_dir(), f'deep_{split}.npz')); pairs = z['pairs'].astype(np.int64)
+    z = np.load(os.path.join(ds_dir(), f'{pre}_{split}.npz')); pairs = z['pairs'].astype(np.int64)
     ji, jc, jS = z['js_img'], z['js_cls'], z['js_S']; ei, eS = z['ex_img'], z['ex_S']
     if nimg:
         pairs = pairs[pairs[:, 0] < nimg]; m = ji < nimg; ji, jc, jS = ji[m], jc[m], jS[m]
@@ -143,9 +144,9 @@ if __name__ == '__main__':
         d = load(split, 3 if SMOKE else None)
         if kind == 'refit':
             run_fit(jid, d['X'], d['img'], d['cls'], d['S'], d['src'], cfg)
-        elif kind == 'deep':
+        elif kind in ('deep', 'prec'):
             o = {s[0]: int(s[1:]) for s in f[3:]}
-            img, cls, S, src, tc = deep(d, split, o.get('R', 24), o.get('N', 12), o.get('P', 4), 'cuda:0' if torch.cuda.is_available() else 'cpu', 3 if SMOKE else None)
+            img, cls, S, src, tc = deep(d, split, o.get('R', 24), o.get('N', 12), o.get('P', 4), 'cuda:0' if torch.cuda.is_available() else 'cpu', 3 if SMOKE else None, kind)
             if SMOKE: keep = np.r_[np.where(src == 3)[0][:150], np.where(src == 4)[0][:150]]; img, cls, S, src = img[keep], cls[keep], S[keep], src[keep]
             run_fit(jid, d['X'], img, cls, S, src, cfg, extra=dict(coarse_sec=tc))
         elif kind == 'big':

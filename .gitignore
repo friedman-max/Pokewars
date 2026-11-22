@@ -27,3 +27,5 @@ probs/tmpl11[a-z]*
 !probs/tmpl10gx_*
 probs/tmpl12[a-z]*
 !probs/tmpl12_*
+probs/tmpl14[a-z]*
+!probs/tmpl14_*

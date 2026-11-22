@@ -59,6 +59,7 @@ if __name__ == '__main__':
     ap.add_argument('--as', dest='as_', default='0.5,1.0,1.5'); ap.add_argument('--Ts', default='0.9,1.0,1.1,1.2')
     ap.add_argument('--T', type=float, default=1.05); ap.add_argument('--a_s', type=float, default=1.0)
     ap.add_argument('--out', default=None); ap.add_argument('--matrix', default='matrix_ens_ps2.npy'); ap.add_argument('--pseudo', default=P('out', 'softmask', 'pseudo_cc_top.npz'))
+    ap.add_argument('--tie', default=None, help='t14 tie file (out/t14/tie_<tag>.npz): split identical-silhouette pairs 50/50 in the pooled posterior')
     ap.add_argument('--hpseudo', default=None, help='held mode: held-clean pseudo file for the unlabeled soft mask (default: lu cached in out/mat2/pool2_held_cache.npz = softmask/pseudo_cc_noheld_top)')
     g = ap.parse_args(); tags = [t for t in g.tags.split(',') if t]
     hs, hn = load_sources(tags, 'held')
@@ -91,6 +92,9 @@ if __name__ == '__main__':
     prm = load_params(tags, g.params); print('params', fmt(prm), flush=True)
     tsm, done = mapped_test(tags, hs, ts, g.map, g.ks_thr); print('p1-mapped test sources:', done, flush=True)
     It, Lt = combine(tsm, 'loglin', prm); tp, names = test_pairs()
+    if g.tie:
+        from t14_score import tie_eq
+        TZ = np.load(g.tie); It, Lt, nt = tie_eq(It, Lt, TZ['test'], float(TZ['ra'])); print('tie: test rows', nt, flush=True)
     if g.mode == 'held':
         pl, y, _ = held(); M = np.load(P('out', 'mat2', os.environ.get('HM', 'fin_nh_ens_M.npy'))).astype(np.float64)
         if g.hpseudo:
@@ -98,6 +102,7 @@ if __name__ == '__main__':
             base = base_mask(); lu = np.where(base, 0.0, -np.inf) + unl_logw(g.hpseudo, base, True, k=8); print('held lu from', g.hpseudo, flush=True)
         else: lu = np.load(P('out', 'mat2', 'pool2_held_cache.npz'))['lu']
         Ih, Lh = combine(hs, 'loglin', prm)
+        if g.tie: Ih, Lh, nh = tie_eq(Ih, Lh, TZ['held'], float(TZ['ra'])); print('tie: held rows', nh, flush=True)
         h0, h1 = slice(0, None, 2), slice(1, None, 2)
         for a_s in [float(a) for a in g.as_.split(',')]:
             res = []

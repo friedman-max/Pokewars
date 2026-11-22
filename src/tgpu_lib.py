@@ -4,7 +4,7 @@ Self-contained (numpy + torch only) so that the Kaggle kernel can inline it (kag
       edge-jitter variance, in-fit erasure marginal (non-double-counting 2-rect term), optional spike-and-slab shear
       prior, optional one-sided blur prior. Returns ll (fit log-lik - prior penalty), PAR (incl. 'erase').
   coarse_t(Xi, pairs, cls_var, masks, dev, R, per_var, can, nsh, half) = tmpl4_score.coarse4 (+-90 deg grid) on a device.
-  CFG: 'a2' (= tmpl6 cfg a2), 's' (= tmpl7 cfg s).
+  CFG: 'a2' (= tmpl6 cfg a2), 's' (= tmpl7 cfg s), 'p2' (= tmpl8 cfg p2: antialiased renderer q=2 + box prefilter), 'p4' (q=4).
 Same parametrisation, optimiser, schedule and initialisation as the CPU code; differences are float rounding only."""
 import math, numpy as np, torch, torch.nn.functional as F
 
@@ -15,7 +15,7 @@ EKW = dict(pe=0.9, pe2=0.5, hw=EHW, logw=np.zeros(len(EHW)), pad=0)
 HW32 = [(h, w) for h in (3, 5, 7, 9) for w in (2, 4, 6, 8)] + [(h, w) for h in (2, 4, 6, 8) for w in (3, 5, 7, 9)]
 F32 = dict(EKW, hw=HW32, logw=np.zeros(len(HW32)))
 A2 = dict(kap=0.25, fkw=dict(F32, two='excl'))
-CFG = {'a2': A2, 's': dict(A2, ssw=0.02, ssp=0.78, ssa=0.3)}
+CFG = {'a2': A2, 's': dict(A2, ssw=0.02, ssp=0.78, ssa=0.3), 'p2': dict(A2, q=2, pf=1), 'p4': dict(A2, q=4, pf=1)}
 
 
 def grad2(mu):
@@ -74,7 +74,7 @@ PKEYS = ['ang', 'sig', 'blur', 'scale', 'tx', 'ty', 'shear', 'eps', 'aniso', 'fg
 
 
 def refine_t(X, img_idx, S, masks, dev='cpu', steps=100, chunk=1024, prior=1.0, kap=0.25, emarg=True, ewarm=0.34, ekw=None,
-             ew=1.0, fkw=None, log=None, **kw):
+             ew=1.0, fkw=None, log=None, q=1, pf=0, **kw):
     """X (n,32,32) uint8 (numpy or torch on dev), img_idx (B,), S (B,6) [variant, flip, ang, scale, tx, ty];
     masks (V,96,96) uint8 numpy or a uint8 torch tensor already on dev (preferred: upload once)."""
     ekw = dict(EKW if ekw is None else ekw); fkw = ekw if fkw is None else dict(fkw)
@@ -93,6 +93,7 @@ def refine_t(X, img_idx, S, masks, dev='cpu', steps=100, chunk=1024, prior=1.0, 
         st = Sall[sl]; x = xs[img_idx[sl]]
         valid = ~((x == 25) | (x == 245)); hi = x >= 255; lo = x <= 0; mid = valid & ~hi & ~lo; vf = valid.float()
         mk = M[st[:, 0].long()].float()[:, None] / 255
+        if pf: mk = F.avg_pool2d(mk, 3, 1, 1)   # antialiased renderer (tmpl8_lib.refine8): box prefilter + q x q supersampling
         fl = st[:, 1]
         ang = (st[:, 2] * math.pi / 180).clone().requires_grad_(True)
         ls = torch.log(st[:, 3]).clone().requires_grad_(True)
@@ -110,7 +111,8 @@ def refine_t(X, img_idx, S, masks, dev='cpu', steps=100, chunk=1024, prior=1.0, 
             det = a11 * a22 - a12 * a21; i11, i12, i21, i22 = a22 / det, -a12 / det, -a21 / det, a11 / det
             tnx, tny = tx * 2 / 32, ty * 2 / 32
             th = torch.stack([torch.stack([i11, i12, -(i11 * tnx + i12 * tny)], 1), torch.stack([i21, i22, -(i21 * tnx + i22 * tny)], 1)], 1)
-            m = F.grid_sample(mk, F.affine_grid(th, (b, 1, 32, 32), align_corners=False), align_corners=False)
+            m = F.grid_sample(mk, F.affine_grid(th, (b, 1, 32 * q, 32 * q), align_corners=False), align_corners=False)
+            if q > 1: m = F.avg_pool2d(m, q)
             bs = bl.clamp(bmin * 0.9, bmax * 1.1); k1 = torch.exp(-kk[None] ** 2 / (2 * bs[:, None] ** 2)); k1 = k1 / k1.sum(1, keepdim=True)
             m = F.pad(m.view(1, b, 32, 32), (KR,) * 4, mode='replicate')
             m = F.conv2d(m, k1[:, None, None, :], groups=b); m = F.conv2d(m, k1[:, None, :, None], groups=b)
