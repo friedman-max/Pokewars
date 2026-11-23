@@ -1,0 +1,1 @@
+[{"K": 24, "l2": 0.003, "conf": 0.75, "name": "rexmimb_T", "set": "base,pose,look,memb,resid:ex+mi+mb", "Ts": [0.9, 1.1]}, {"K": 24, "l2": 0.003, "conf": 0.75, "name": "rexmimb_seed100", "set": "base,pose,look,memb,resid:ex+mi+mb", "seed": 100, "Ts": [1.0]}, {"K": 24, "l2": 0.003, "conf": 0.75, "name": "tmpl16_seed100", "set": "base,pose,look,memb", "seed": 100, "Ts": [1.0]}]

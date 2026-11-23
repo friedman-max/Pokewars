@@ -1,0 +1,4 @@
+[{"name":"ra0.5","set":"base,pose,look,memb","K":24,"l2":0.003,"conf":0.75,"Ts":[1.0],"ra":0.5},
+ {"name":"ra0.6","set":"base,pose,look,memb","K":24,"l2":0.003,"conf":0.75,"Ts":[1.0],"ra":0.6},
+ {"name":"ra0.64","set":"base,pose,look,memb","K":24,"l2":0.003,"conf":0.75,"Ts":[0.9,1.0,1.1],"ra":0.64},
+ {"name":"ra0.7","set":"base,pose,look,memb","K":24,"l2":0.003,"conf":0.75,"Ts":[1.0],"ra":0.7}]

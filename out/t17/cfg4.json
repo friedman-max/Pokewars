@@ -1,0 +1,1 @@
+[{"K": 24, "l2": 0.002, "conf": 0.75, "Ts": [1.0], "name": "resid_l2.002", "set": "base,pose,look,memb,resid"}, {"K": 24, "l2": 0.003, "conf": 0.75, "Ts": [1.0], "name": "resid_ex+mi+mb", "set": "base,pose,look,memb,resid:ex+mi+mb"}, {"K": 24, "l2": 0.003, "conf": 0.8, "Ts": [1.0], "name": "resid_conf.8", "set": "base,pose,look,memb,resid"}]
