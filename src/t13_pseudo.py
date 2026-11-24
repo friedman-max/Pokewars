@@ -36,6 +36,7 @@ ap.add_argument('--eps', type=float, default=0.02)
 ap.add_argument('--rounds', type=int, default=6); ap.add_argument('--damp', type=float, default=0.3)
 ap.add_argument('--cavity', type=int, default=1)
 ap.add_argument('--hprior', default=''); ap.add_argument('--hT', type=float, default=1.0, help='temperature of the --hprior prior'); ap.add_argument('--bal', type=float, default=0.0)
+ap.add_argument('--hprob', default='', help='t19: held images take probs/<TAG>_unl_top32.npz (e.g. tmpl18d) as prior at temperature --hT')
 ap.add_argument('--out', default=None); ap.add_argument('--quiet', type=int, default=0)
 g = ap.parse_args()
 if g.matrix is None: g.matrix = P('out', 'mat2', 'fin_nh_ens_M.npy') if g.mode == 'noheld' else P('models', 'matrix_ens_ps2.npy')
@@ -73,6 +74,12 @@ if g.hprior:
     ht = g.hprior.split(','); hs, _ = load_sources(ht, 'held')
     HI, HL = combine(hs, 'loglin', load_params(ht)); I[hsel], L[hsel] = HI[:, :I.shape[1]], HL[:, :I.shape[1]] * (g.T / g.hT)
     print('held prior from committee +', ht, flush=True)
+
+if g.hprob:
+    zh = np.load(P('probs', f'{g.hprob}_unl_top32.npz')); nh_ = pd.read_csv(P('probs', f'{g.hprob}_unl_names.csv')).iloc[:, 0].values
+    assert (nh_ == hn).all(); k_ = I.shape[1]
+    I[hsel], L[hsel] = zh['idx'][:, :k_].astype(I.dtype), zh['logp'][:, :k_].astype(L.dtype) * (g.T / g.hT)
+    print('held prior from', g.hprob, flush=True)
 
 # ---------------------------------------------------------------- battles + likelihood
 tr = pd.read_csv(P('data', 'train.csv'), usecols=['noisy_image1', 'noisy_image2', 'pokemon_id1', 'result'])
