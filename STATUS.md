@@ -1,5 +1,11 @@
 # Working status (handoff)
 
+## t20 (2026-11-28/29): synthetic-data CNN; tmpl20 built, NOT submitted
+- Calibrated generator (src/t20_genparams.py -> kaggle/synth_ds/gen.npz; template a2 forward model on GPU) + WRN-28-10 / WRN-16-10 trained half synthetic, half real (kaggle/cnn20, ~10.2 GPU h; round 2 kaggle/cnn20c ~11 GPU h). Held top-1: cnn20e 98.04%, cnn21e 98.08% (committee 97.73%, tmpl19a 99.45%); right on 24-28 of the 115 tmpl19a-wrong held images.
+- Re-ranker (src/t20_rerank.py, feature `cnn:<tag>:lp+top+rk`): tmpl20 = config B with cnn20e, held 0.4422 (0.4462/0.4383), dSSE -32.1 (+16.3/-48.4) vs tmpl19a, dNLL -0.0002, fixed 5 / broken 3; 164 test top-1 changes. Build: see out/t20/build_tmpl20.log (cfg out/t20/s1.json[1], Ts [1.0]).
+- cnn21e in its place: +32.7 (+65.1/-32.4); cnn20e+21e +33.4. Rejected.
+- Dense refit widening not run: 104/108 tmpl19a-wrong in-scope held images already have the truth dense-fitted; the rest are silhouette ties. Realistic ceiling about 90.5-90.7.
+
 ## t19 widened dense refit (2026-11-24): tmpl19 / tmpl19a = hyb [tmpl18, widened dense features, m1 / m2]; held 0.4476 / 0.4453, dSSE vs tmpl18d -113 / -139, NLL 0.0233 -> 0.0219 / 0.0215. NOT submitted
 - Dense refit widened (`src/t19_data.py --p1 0.995 --K 16`): images with tmpl12 OR tmpl18d p1 < 0.995 (held 655 -> 1193, test 4401 -> 8519), candidates = union of tmpl12 / tmpl18d top-16 minus the pairs already in out/tgpu/t14_dense (new pairs held 16.8k, test 124k). Kaggle job dense2:{held,test}:p2:R16:N16:P3 (kernel version 8, `bash out/t19/pipe_dense2.sh`): 0.44M + 3.24M fits, 1549 s + 11383 s on 2 x T4 (~3.7 h GPU) -> out/tgpu/t19_dense2. Held wrong images (tmpl18d, conf > 0.99 truth): 115 in template scope, truth in tmpl12/tmpl18 top-8 97, top-16 111, so K16 is where the extra coverage is.
 - `src/t19_rerank.py prior` merges old + new dense fits -> out/t19/prior_dense2_{held,test}.pkl; feature set `pdense2:<cols>` = t18 pdense columns from the merged fits. Screens (20 fold seeds, out/t19/screen{1..4}.log, deltas vs tmpl18d at the same T):
