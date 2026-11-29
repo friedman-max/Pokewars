@@ -1,0 +1,12 @@
+/home/user/Pokewars/src/t22_sim.py:192: RuntimeWarning: divide by zero encountered in log
+  q = np.log(ra / np.maximum(rb, 1e-9)); r = np.corrcoef(q[np.isfinite(q)], y[np.isfinite(q)])[0, 1]
+('latest', [1], 0, None) status0 True acc 0.7372 rmse 4.589 corr(logratio,y) 0.349
+('latest', [1], 0, None) status0 False acc 0.7442 rmse 4.511 corr(logratio,y) 0.338
+('latest', [1], 4, 100) status0 True acc 0.7069 rmse 4.909 corr(logratio,y) 0.242
+('latest', [1], 4, 100) status0 False acc 0.7224 rmse 4.748 corr(logratio,y) 0.234
+('latest', [1, 2, 3, 4], 0, None) status0 True acc 0.7365 rmse 4.603 corr(logratio,y) 0.341
+('latest', [1, 2, 3, 4], 0, None) status0 False acc 0.7422 rmse 4.541 corr(logratio,y) 0.322
+('all', [1], 0, None) status0 True acc 0.7397 rmse 4.561 corr(logratio,y) 0.370
+('all', [1], 0, None) status0 False acc 0.7455 rmse 4.497 corr(logratio,y) 0.358
+('all', [1, 2, 3, 4], 0, None) status0 True acc 0.7345 rmse 4.625 corr(logratio,y) 0.377
+('all', [1, 2, 3, 4], 0, None) status0 False acc 0.7403 rmse 4.565 corr(logratio,y) 0.358

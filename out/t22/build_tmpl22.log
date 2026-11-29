@@ -1,0 +1,7 @@
+check: tmpl20 replica vs submissions/tgap_tmpl20.csv max abs diff 1.00e-06
+/home/user/Pokewars/src/../submissions/tgap_tmpl22.csv rows 80000 mean 4.9846 std 4.3607; rms diff vs tmpl20 0.0618; max abs diff 2.298
+held (tmpl20 posteriors, held-clean twin): 0.4379 (0.4424/0.4335)
+tmpl20 M=fin_nh_ens(3)          lu=v3_noheld          held 0.4422 (0.4462/0.4383) dSSE vs fin_nh_ens +0.0 (+0.0/+0.0)
+tmpl20 M=old6                   lu=v3_noheld          held 0.4419 (0.4465/0.4373) dSSE vs fin_nh_ens -3.2 (+1.7/-4.9)
+tmpl20 M=nh_mix_M.npy           lu=v3_noheld          held 0.4410 (0.4455/0.4365) dSSE vs fin_nh_ens -13.4 (-3.9/-9.4)
+tmpl20 M=nh_hs_M.npy            lu=v3_noheld          held 0.4379 (0.4424/0.4335) dSSE vs fin_nh_ens -45.4 (-20.3/-25.1)

@@ -1,0 +1,4 @@
+tmpl20 M=fin_nh_ens(3)          lu=v3_noheld          held 0.4422 (0.4462/0.4383) dSSE vs fin_nh_ens +0.0 (+0.0/+0.0)
+tmpl20 M=old6                   lu=v3_noheld          held 0.4419 (0.4465/0.4373) dSSE vs fin_nh_ens -3.2 (+1.7/-4.9)
+tmpl20 M=nh_mix_M.npy           lu=v3_noheld          held 0.4410 (0.4455/0.4365) dSSE vs fin_nh_ens -13.4 (-3.9/-9.4)
+tmpl20 M=nh_hs_s1_M.npy         lu=v3_noheld          held 0.4391 (0.4437/0.4345) dSSE vs fin_nh_ens -32.8 (-13.3/-19.5)

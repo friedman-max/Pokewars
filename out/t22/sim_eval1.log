@@ -1,0 +1,20 @@
+('latest', [1], 0, None) {} L 100 acc 0.7403 rmse 4.544 empty 13
+('latest', [1], 0, None) {} L 50 acc 0.7399 rmse 4.547 empty 13
+('latest', [1], 4, 100) {} L 100 acc 0.7207 rmse 4.758 empty 33
+('latest', [1], 4, 100) {} L 50 acc 0.7201 rmse 4.763 empty 33
+('latest', [1], 4, 50) {} L 100 acc 0.7202 rmse 4.763 empty 31
+('latest', [1], 4, 50) {} L 50 acc 0.7198 rmse 4.764 empty 31
+('latest', [1, 2, 3, 4], 0, None) {} L 100 acc 0.7271 rmse 4.688 empty 11
+('latest', [1, 2, 3, 4], 0, None) {} L 50 acc 0.7258 rmse 4.700 empty 11
+('latest', [1, 4], 0, None) {} L 100 acc 0.7272 rmse 4.687 empty 11
+('latest', [1, 4], 0, None) {} L 50 acc 0.7262 rmse 4.697 empty 11
+('all', [1], 0, None) {} L 100 acc 0.7394 rmse 4.552 empty 9
+('all', [1], 0, None) {} L 50 acc 0.7391 rmse 4.554 empty 9
+('all', [1, 2, 3, 4], 0, None) {} L 100 acc 0.7258 rmse 4.701 empty 7
+('all', [1, 2, 3, 4], 0, None) {} L 50 acc 0.7247 rmse 4.711 empty 7
+(25, [1], 0, None) {} L 100 acc 0.7403 rmse 4.544 empty 13
+(25, [1], 0, None) {} L 50 acc 0.7399 rmse 4.547 empty 13
+(20, [1], 0, None) {} L 100 acc 0.7404 rmse 4.543 empty 13
+(20, [1], 0, None) {} L 50 acc 0.7400 rmse 4.547 empty 13
+(18, [1], 0, None) {} L 100 acc 0.7396 rmse 4.553 empty 14
+(18, [1], 0, None) {} L 50 acc 0.7392 rmse 4.556 empty 14

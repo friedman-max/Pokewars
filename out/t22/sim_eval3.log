@@ -1,0 +1,20 @@
+generic P40 h1.5 acc 0.9511
+generic P40 h2 acc 0.9210
+generic P80 h1.5 acc 0.9289
+generic P80 h2 acc 0.9240
+('latest', [1], 0, None) best h1.5 acc 0.8760
+('latest', [1], 0, None) mean h1.5 acc 0.8894
+('latest', [1], 0, None) best h2 acc 0.8869
+('latest', [1], 0, None) mean h2 acc 0.8823
+('all', [1], 0, None) best h1.5 acc 0.8763
+('all', [1], 0, None) mean h1.5 acc 0.8939
+('all', [1], 0, None) best h2 acc 0.8864
+('all', [1], 0, None) mean h2 acc 0.8825
+('latest', [1], 4, 100) best h1.5 acc 0.8394
+('latest', [1], 4, 100) mean h1.5 acc 0.8433
+('latest', [1], 4, 100) best h2 acc 0.8534
+('latest', [1], 4, 100) mean h2 acc 0.8512
+('latest', [1, 2, 3, 4], 0, None) best h1.5 acc 0.8561
+('latest', [1, 2, 3, 4], 0, None) mean h1.5 acc 0.8882
+('latest', [1, 2, 3, 4], 0, None) best h2 acc 0.8687
+('latest', [1, 2, 3, 4], 0, None) mean h2 acc 0.8662
