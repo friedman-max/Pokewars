@@ -1,0 +1,6 @@
+15:24 listed=1 status=ready
+30 jobs
+Kernel version 4 successfully pushed.  Please check progress at https://www.kaggle.com/code/friedmanmaxcornell/pokewars-t21-mat
+15:41 friedmanmaxcornell/pokewars-t21-mat has status "KernelWorkerStatus.QUEUED"
+15:51 friedmanmaxcornell/pokewars-t21-mat has status "KernelWorkerStatus.QUEUED"
+16:01 friedmanmaxcornell/pokewars-t21-mat has status "KernelWorkerStatus.QUEUED"

@@ -1,0 +1,3 @@
+check: tmpl20 replica vs submissions/tgap_tmpl20.csv max abs diff 1.00e-06
+/home/user/Pokewars/src/../submissions/tgap_tmpl21.csv rows 80000 mean 4.9843 std 4.3612; rms diff vs tmpl20 0.0244; max abs diff 0.718
+held (tmpl20 posteriors, held-clean twin): 0.4410 (0.4455/0.4365)

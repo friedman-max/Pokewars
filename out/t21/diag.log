@@ -1,0 +1,12 @@
+baseline held 0.4419 (0.4465/0.4373) MSE 0.1953
+images 21497 top1==truth 0.9917; wrong 179 (truth conf>0.99: 113)
+  both_ok    n= 11798 (98.32%) rmse_in 0.1893 SSE share  18.0% MSE contrib 0.0352
+  one_wrong  n=   199 ( 1.66%) rmse_in 2.9083 SSE share  71.8% MSE contrib 0.1403
+  both_wrong n=     3 ( 0.03%) rmse_in 8.9038 SSE share  10.1% MSE contrib 0.0198
+  both_ok&conf: n=11332 rmse(M_true-y) 0.1250 rmse(p-M_true) 0.1367; MSE contrib/n: matrix 0.0148 spread 0.0177 cross -0.0003
+  binomial noise floor n=2048: rmse 0.0544 (MSE contrib/n 0.00279)
+  binomial noise floor n=1024: rmse 0.0769 (MSE contrib/n 0.00558)
+  oracle IDs (one-hot truth), current M        0.2497 (0.2938/0.1959) dSSE -1595.5
+  oracle M at true pairs, current IDs          0.4191 (0.4222/0.4159) dSSE -236.2
+  both oracles                                 0.0753 (0.0353/0.1006) dSSE -2275.6
+  M halfway to truth at true pairs, current IDs 0.4255 (0.4297/0.4212) dSSE -171.5

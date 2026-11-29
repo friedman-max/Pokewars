@@ -1,0 +1,19 @@
+Upload successful: class_to_dex.npy (8KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/friedmanmaxcornell/pokewars-mat-inputs
+09:30 listed=1 status=ready
+30 jobs
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/friedmanmaxcornell/pokewars-t21-mat
+09:46 friedmanmaxcornell/pokewars-t21-mat has status "KernelWorkerStatus.QUEUED"
+09:56 friedmanmaxcornell/pokewars-t21-mat has status "KernelWorkerStatus.QUEUED"
+10:06 friedmanmaxcornell/pokewars-t21-mat has status "KernelWorkerStatus.QUEUED"
+10:16 friedmanmaxcornell/pokewars-t21-mat has status "KernelWorkerStatus.QUEUED"
+10:26 friedmanmaxcornell/pokewars-t21-mat has status "KernelWorkerStatus.QUEUED"
+10:36 friedmanmaxcornell/pokewars-t21-mat has status "KernelWorkerStatus.QUEUED"
+10:47 friedmanmaxcornell/pokewars-t21-mat has status "KernelWorkerStatus.QUEUED"
+10:57 friedmanmaxcornell/pokewars-t21-mat has status "KernelWorkerStatus.QUEUED"
+11:07 friedmanmaxcornell/pokewars-t21-mat has status "KernelWorkerStatus.QUEUED"
+11:17 friedmanmaxcornell/pokewars-t21-mat has status "KernelWorkerStatus.ERROR"
+KERNEL_FAILED
+Kernel log downloaded to out/t21/k_r1/pokewars-t21-mat.log 
+1
+PIPE_DONE

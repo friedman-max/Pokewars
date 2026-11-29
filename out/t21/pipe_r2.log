@@ -1,0 +1,14 @@
+11:17 listed=1 status=ready
+30 jobs
+Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/friedmanmaxcornell/pokewars-t21-mat
+11:33 friedmanmaxcornell/pokewars-t21-mat has status "KernelWorkerStatus.COMPLETE"
+
+Output file downloaded to out/t21/k_r2/v_w9_s1.log
+Kernel log downloaded to out/t21/k_r2/pokewars-t21-mat.log 
+31
+,{"stream_name":"stdout","time":621.905899285,"data":"gpu1 all_w1_s5 rc=1 t=42s\n"}
+,{"stream_name":"stdout","time":622.418741157,"data":"gpu0 nh_w1_s5 rc=1 t=42s\n"}
+,{"stream_name":"stdout","time":624.369534316,"data":"gpu1 all_w1_s6 rc=1 t=44s\n"}
+,{"stream_name":"stdout","time":624.776617549,"data":"gpu0 nh_w1_s6 rc=1 t=45s\n"}
+,{"stream_name":"stdout","time":624.777640857,"data":"ALL_DONE 45\n"}
+PIPE_DONE
