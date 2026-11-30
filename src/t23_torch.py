@@ -15,11 +15,13 @@ ap.add_argument('--dtype', type=int, default=0); ap.add_argument('--im', type=in
 ap.add_argument('--bkcat', default='max'); ap.add_argument('--h4', type=int, default=0); ap.add_argument('--pfirst', type=int, default=0)
 ap.add_argument('--catk', type=int, default=0); ap.add_argument('--sel', default='max'); ap.add_argument('--tau', type=float, default=0.0)
 ap.add_argument('--pst', type=float, default=0); ap.add_argument('--sptau', type=float, default=1.0); ap.add_argument('--plev', type=float, default=0); ap.add_argument('--L0', type=float, default=100); ap.add_argument('--xg', default=''); ap.add_argument('--atb', type=float, default=-1); ap.add_argument('--atau', type=float, default=0.05); ap.add_argument('--fsm', type=float, default=0); ap.add_argument('--matout', default=''); ap.add_argument('--pmv', type=float, default=0); ap.add_argument('--corr', type=int, default=0); ap.add_argument('--creg', type=float, default=1e-4); ap.add_argument('--chart', type=int, default=0); ap.add_argument('--stp', type=int, default=0)
+ap.add_argument('--skip', default=''); ap.add_argument('--fold', type=int, default=-1); ap.add_argument('--K', type=int, default=5)   # t25: drop fold k of the training rows (OOF fits)
 g = ap.parse_args(); torch.set_num_threads(g.threads)
 T = lambda v, dt=torch.float64: torch.tensor(np.asarray(v), dtype=dt)
 STEP = 1 / 32; HMAX = 128; NG = int(HMAX / STEP) + 1; NMAX = 160; LF = 1 << int(np.ceil(np.log2(NG + g.NX + 2)))
 a, b, y = labeled()
 idx = np.random.RandomState(0).permutation(len(a)); va = idx[:15000]; tr = idx[15000:] if g.val else idx
+if g.fold >= 0: tr = tr[np.random.RandomState(7).permutation(len(tr)) % g.K != g.fold]; print('fold', g.fold, 'of', g.K, 'train rows', len(tr), flush=True)
 St = T(S)
 t1t, t2t = T(t1, torch.long), T(t2, torch.long)
 Et = T(E)
@@ -54,6 +56,7 @@ par('xl', 0., (NXG, g.NX + 1)); P['xl'].data = xl[None].repeat(NXG, 1)
 if g.init:
     z = torch.load(g.init)
     for k, v in z.items():
+        if k in g.skip.split(','): continue
         if k in P and P[k].shape == v.shape: P[k].data = v.clone()
         elif k in P and k == 'lP' and v.dim() == 0: P[k].data[:] = v
         elif k == 'xl' and k in P:
