@@ -1,0 +1,5 @@
+19:24:37 torch 2.15.0+cpu gpus [] ds /home/user/Pokewars/src/../kaggle/tgpu/ds jobs vlab:lab:a2:R16:N6:P4
+19:53:38 deep coarse 36 pairs -> 216 new starts (R16 N6) + 0 jitter starts 1741s
+20:30:34 cpu 150/150 rows
+20:30:34 JOB vlab_lab_a2_R16_N6_P4: 150 fits 2216s = 0 fits/s on 1 x cpu
+20:30:34 ALL DONE

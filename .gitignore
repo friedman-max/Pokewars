@@ -29,3 +29,4 @@ probs/tmpl12[a-z]*
 !probs/tmpl12_*
 probs/tmpl14[a-z]*
 !probs/tmpl14_*
+kaggle/vnet24_ds/

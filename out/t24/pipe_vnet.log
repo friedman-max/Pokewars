@@ -1,0 +1,81 @@
+21:48 labrows listed=1 status=ready
+kernel.py built, CFGS = [{"tag":"v1","w":32,"epochs":12,"lr":0.002,"seed":0,"val":0.1},{"tag":"v2","w":48,"epochs":20,"lr":0.002,"seed":1,"val":0.1},{"tag":"v3","w":32,"epochs":12,"lr":0.002,"seed":2,"val":0.1}]
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/friedmanmaxcornell/pokewars-t24-verify
+21:59 friedmanmaxcornell/pokewars-t24-verify has status "KernelWorkerStatus.RUNNING"
+22:09 friedmanmaxcornell/pokewars-t24-verify has status "KernelWorkerStatus.RUNNING"
+22:19 friedmanmaxcornell/pokewars-t24-verify has status "KernelWorkerStatus.RUNNING"
+22:29 friedmanmaxcornell/pokewars-t24-verify has status "KernelWorkerStatus.RUNNING"
+22:39 friedmanmaxcornell/pokewars-t24-verify has status "KernelWorkerStatus.RUNNING"
+22:49 friedmanmaxcornell/pokewars-t24-verify has status "KernelWorkerStatus.COMPLETE"
+
+Output file downloaded to out/t24/kv/vnet_v3_test.npz
+Kernel log downloaded to out/t24/kv/pokewars-t24-verify.log 
+total 48000
+drwxr-xr-x 2 root root     4096 Nov 30 22:49 .
+drwxr-xr-x 4 root root     4096 Nov 30 21:48 ..
+-rw-r--r-- 1 root root     6828 Nov 30 22:49 pokewars-t24-verify.log
+-rw-r--r-- 1 root root      131 Nov 30 21:49 push.out
+-rw-r--r-- 1 root root   827098 Nov 30 22:47 val_v1.npz
+-rw-r--r-- 1 root root   827098 Nov 30 22:47 val_v2.npz
+-rw-r--r-- 1 root root   827098 Nov 30 22:47 val_v3.npz
+-rw-r--r-- 1 root root  1232235 Nov 30 22:47 vnet_v1.pt
+-rw-r--r-- 1 root root  1741534 Nov 30 22:47 vnet_v1_held.npz
+-rw-r--r-- 1 root root 12080734 Nov 30 22:47 vnet_v1_test.npz
+-rw-r--r-- 1 root root  2698795 Nov 30 22:47 vnet_v2.pt
+-rw-r--r-- 1 root root  1741534 Nov 30 22:47 vnet_v2_held.npz
+-rw-r--r-- 1 root root 12080734 Nov 30 22:47 vnet_v2_test.npz
+-rw-r--r-- 1 root root  1232235 Nov 30 22:47 vnet_v3.pt
+-rw-r--r-- 1 root root  1741534 Nov 30 22:47 vnet_v3_held.npz
+-rw-r--r-- 1 root root 12080734 Nov 30 22:47 vnet_v3_test.npz
+,{"stream_name":"stdout","time":67.123444297,"data":"21:50:35 v1 ep 0 loss 0.3749 36s | s top1 0.9770 (n 2085)\n"}
+,{"stream_name":"stdout","time":112.638334215,"data":"21:51:21 v1 ep 1 loss 0.0717 35s | s top1 0.9803 (n 2085)\n"}
+,{"stream_name":"stdout","time":161.950294938,"data":"21:52:10 v1 ep 2 loss 0.0627 37s | s top1 0.9799 (n 2085)\n"}
+,{"stream_name":"stdout","time":213.967935153,"data":"21:53:02 v1 ep 3 loss 0.0581 40s | s top1 0.9808 (n 2085)\n"}
+,{"stream_name":"stdout","time":265.530115856,"data":"21:53:53 v1 ep 4 loss 0.0583 40s | s top1 0.9808 (n 2085)\n"}
+,{"stream_name":"stdout","time":316.595850232,"data":"21:54:45 v1 ep 5 loss 0.0561 39s | s top1 0.9794 (n 2085)\n"}
+,{"stream_name":"stdout","time":367.492141122,"data":"21:55:35 v1 ep 6 loss 0.0522 39s | s top1 0.9794 (n 2085)\n"}
+,{"stream_name":"stdout","time":419.074647584,"data":"21:56:27 v1 ep 7 loss 0.0489 40s | s top1 0.9799 (n 2085)\n"}
+,{"stream_name":"stdout","time":470.805600648,"data":"21:57:19 v1 ep 8 loss 0.0489 40s | s top1 0.9813 (n 2085)\n"}
+,{"stream_name":"stdout","time":522.118755478,"data":"21:58:10 v1 ep 9 loss 0.0465 39s | s top1 0.9808 (n 2085)\n"}
+,{"stream_name":"stdout","time":573.19963465,"data":"21:59:01 v1 ep 10 loss 0.0440 39s | s top1 0.9808 (n 2085)\n"}
+,{"stream_name":"stdout","time":624.152712671,"data":"21:59:52 v1 ep 11 loss 0.0435 39s | s top1 0.9808 (n 2085)\n"}
+,{"stream_name":"stdout","time":678.16978559,"data":"22:00:46 v1 held 87040 rows scored 42s\n"}
+,{"stream_name":"stdout","time":971.993977953,"data":"22:05:40 v1 test 604000 rows scored 293s\n"}
+,{"stream_name":"stdout","time":1031.619612279,"data":"22:06:40 v2 ep 0 loss 0.3212 48s | s top1 0.9770 (n 2085)\n"}
+,{"stream_name":"stdout","time":1091.227509437,"data":"22:07:39 v2 ep 1 loss 0.0754 48s | s top1 0.9779 (n 2085)\n"}
+,{"stream_name":"stdout","time":1150.982286186,"data":"22:08:39 v2 ep 2 loss 0.0647 48s | s top1 0.9784 (n 2085)\n"}
+,{"stream_name":"stdout","time":1210.628235849,"data":"22:09:39 v2 ep 3 loss 0.0606 48s | s top1 0.9794 (n 2085)\n"}
+,{"stream_name":"stdout","time":1270.386145453,"data":"22:10:38 v2 ep 4 loss 0.0582 48s | s top1 0.9779 (n 2085)\n"}
+,{"stream_name":"stdout","time":1330.173345845,"data":"22:11:38 v2 ep 5 loss 0.0557 48s | s top1 0.9779 (n 2085)\n"}
+,{"stream_name":"stdout","time":1390.034861485,"data":"22:12:38 v2 ep 6 loss 0.0553 48s | s top1 0.9808 (n 2085)\n"}
+,{"stream_name":"stdout","time":1450.140485815,"data":"22:13:38 v2 ep 7 loss 0.0546 49s | s top1 0.9794 (n 2085)\n"}
+,{"stream_name":"stdout","time":1510.26399313,"data":"22:14:38 v2 ep 8 loss 0.0526 49s | s top1 0.9808 (n 2085)\n"}
+,{"stream_name":"stdout","time":1570.353808668,"data":"22:15:38 v2 ep 9 loss 0.0509 49s | s top1 0.9779 (n 2085)\n"}
+,{"stream_name":"stdout","time":1630.57078223,"data":"22:16:39 v2 ep 10 loss 0.0502 49s | s top1 0.9803 (n 2085)\n"}
+,{"stream_name":"stdout","time":1690.369167853,"data":"22:17:38 v2 ep 11 loss 0.0472 48s | s top1 0.9813 (n 2085)\n"}
+,{"stream_name":"stdout","time":1749.826658783,"data":"22:18:38 v2 ep 12 loss 0.0483 48s | s top1 0.9803 (n 2085)\n"}
+,{"stream_name":"stdout","time":1809.292657746,"data":"22:19:37 v2 ep 13 loss 0.0453 48s | s top1 0.9813 (n 2085)\n"}
+,{"stream_name":"stdout","time":1868.944871679,"data":"22:20:37 v2 ep 14 loss 0.0444 48s | s top1 0.9799 (n 2085)\n"}
+,{"stream_name":"stdout","time":1928.740529465,"data":"22:21:37 v2 ep 15 loss 0.0430 48s | s top1 0.9813 (n 2085)\n"}
+,{"stream_name":"stdout","time":1988.5517393,"data":"22:22:36 v2 ep 16 loss 0.0408 48s | s top1 0.9823 (n 2085)\n"}
+,{"stream_name":"stdout","time":2048.354913041,"data":"22:23:36 v2 ep 17 loss 0.0400 48s | s top1 0.9803 (n 2085)\n"}
+,{"stream_name":"stdout","time":2108.158214486,"data":"22:24:36 v2 ep 18 loss 0.0374 48s | s top1 0.9808 (n 2085)\n"}
+,{"stream_name":"stdout","time":2168.104841947,"data":"22:25:36 v2 ep 19 loss 0.0367 49s | s top1 0.9803 (n 2085)\n"}
+,{"stream_name":"stdout","time":2219.264328922,"data":"22:26:27 v2 held 87040 rows scored 40s\n"}
+,{"stream_name":"stdout","time":2497.564377537,"data":"22:31:06 v2 test 604000 rows scored 278s\n"}
+,{"stream_name":"stdout","time":2549.019504576,"data":"22:31:57 v3 ep 0 loss 0.4339 39s | s top1 0.9837 (n 2085)\n"}
+,{"stream_name":"stdout","time":2600.489034638,"data":"22:32:48 v3 ep 1 loss 0.0699 39s | s top1 0.9803 (n 2085)\n"}
+,{"stream_name":"stdout","time":2652.193805119,"data":"22:33:40 v3 ep 2 loss 0.0630 40s | s top1 0.9794 (n 2085)\n"}
+,{"stream_name":"stdout","time":2703.088897291,"data":"22:34:31 v3 ep 3 loss 0.0584 39s | s top1 0.9794 (n 2085)\n"}
+,{"stream_name":"stdout","time":2754.346777156,"data":"22:35:22 v3 ep 4 loss 0.0565 39s | s top1 0.9789 (n 2085)\n"}
+,{"stream_name":"stdout","time":2806.073134734,"data":"22:36:14 v3 ep 5 loss 0.0539 40s | s top1 0.9803 (n 2085)\n"}
+,{"stream_name":"stdout","time":2857.928298592,"data":"22:37:06 v3 ep 6 loss 0.0511 40s | s top1 0.9784 (n 2085)\n"}
+,{"stream_name":"stdout","time":2909.201450687,"data":"22:37:57 v3 ep 7 loss 0.0502 39s | s top1 0.9808 (n 2085)\n"}
+,{"stream_name":"stdout","time":2960.052926624,"data":"22:38:48 v3 ep 8 loss 0.0475 39s | s top1 0.9818 (n 2085)\n"}
+,{"stream_name":"stdout","time":3011.347005815,"data":"22:39:39 v3 ep 9 loss 0.0455 39s | s top1 0.9823 (n 2085)\n"}
+,{"stream_name":"stdout","time":3063.143418699,"data":"22:40:31 v3 ep 10 loss 0.0437 40s | s top1 0.9818 (n 2085)\n"}
+,{"stream_name":"stdout","time":3114.522145644,"data":"22:41:22 v3 ep 11 loss 0.0425 39s | s top1 0.9823 (n 2085)\n"}
+,{"stream_name":"stdout","time":3168.100658966,"data":"22:42:16 v3 held 87040 rows scored 42s\n"}
+,{"stream_name":"stdout","time":3460.291462679,"data":"22:47:08 v3 test 604000 rows scored 292s\n"}
+,{"stream_name":"stdout","time":3460.291505923,"data":"22:47:08 ALL DONE\n"}
+PIPE_DONE

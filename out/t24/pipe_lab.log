@@ -1,0 +1,20 @@
+20:15 vlab_lab listed=1 status=ready
+kernel.py built, JOBS = vlab:lab:a2:R16:N6:P4
+Kernel version 9 successfully pushed.  Please check progress at https://www.kaggle.com/code/friedmanmaxcornell/pokewars-tgpu
+20:37 friedmanmaxcornell/pokewars-tgpu has status "KernelWorkerStatus.RUNNING"
+20:52 friedmanmaxcornell/pokewars-tgpu has status "KernelWorkerStatus.RUNNING"
+21:07 friedmanmaxcornell/pokewars-tgpu has status "KernelWorkerStatus.RUNNING"
+21:22 friedmanmaxcornell/pokewars-tgpu has status "KernelWorkerStatus.RUNNING"
+21:37 friedmanmaxcornell/pokewars-tgpu has status "KernelWorkerStatus.COMPLETE"
+
+Output file downloaded to out/t24/k/vlab_lab_a2_R16_N6_P4.npz
+Kernel log downloaded to out/t24/k/pokewars-tgpu.log 
+total 134072
+drwxr-xr-x 2 root root      4096 Nov 30 21:37 .
+drwxr-xr-x 3 root root      4096 Nov 30 20:52 ..
+-rw-r--r-- 1 root root      4932 Nov 30 21:37 pokewars-tgpu.log
+-rw-r--r-- 1 root root 137272578 Nov 30 21:37 vlab_lab_a2_R16_N6_P4.npz
+[{"stream_name":"stdout","time":9.604171086000001,"data":"20:18:47 torch 2.11.0+cu130 gpus ['Tesla T4', 'Tesla T4'] ds /kaggle/input/pokewars-tgpu-inputs jobs vlab:lab:a2:R16:N6:P4\n"}
+,{"stream_name":"stdout","time":225.458397979,"data":"20:22:23 deep coarse 246000 pairs -\u003e 1476000 new starts (R16 N6) + 0 jitter starts 214s\n"}
+,{"stream_name":"stdout","time":4695.882228581,"data":"21:36:54 JOB vlab_lab_a2_R16_N6_P4: 1476000 fits 4470s = 330 fits/s on 2 x Tesla T4\n"}
+PIPE_DONE
