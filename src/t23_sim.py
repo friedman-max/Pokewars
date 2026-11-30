@@ -54,7 +54,7 @@ def evalp(Ga, ha, hb, first, Gb=None, chunk=20000):
 
 # ---------------- parametrised generator model ----------------
 DEF = dict(P=30., L=100., iv=31., stab=1.0, im=0.0, se=2.0, nve=0.5, h1=1.6, h2=1.6, hmode='sym',
-           q=0.0, c=0.0, m=1.5, r0=0.85, nroll=16, sel='best', floor=0, ev=0., spdtie=0.5, sprand=0.0)
+           q=0.0, c=0.0, m=1.5, r0=0.85, nroll=16, sel='best', floor=0, bk=0.0, bkt=0, ev=0., spdtie=0.5, sprand=0.0, bsig=0.0, nq=5, raw=0, cs=36., ch=141., c2=2.)
 
 def effm(k, z, pr):
     """type multiplier of attack type k vs defender z with remapped chart values."""
@@ -68,13 +68,21 @@ def base_dmg(x, z, pr):
     HP = np.floor((2 * S[:, 0] + iv + ev / 4) * L / 100) + L + 10
     st = [np.floor((2 * S[:, k] + iv + ev / 4) * L / 100) + 5 for k in range(1, 6)]
     At, De, Sa, Sd, Sp = st; lv = np.floor(2 * L / 5 + 2)
+    if pr['raw']:  # generic linear stats: stat = 2B + cs, HP = 2B + ch, dmg = 42 P A/D/50 + c2
+        HP = 2 * S[:, 0] + pr['ch']; At, De, Sa, Sd, Sp = [2 * S[:, k] + pr['cs'] for k in range(1, 6)]; lv = 42
+    c2 = pr['c2'] if pr['raw'] else 2
     cands = []
     for k in (t1[x], t2[x]):
         e = effm(k, z, pr); s = np.where((k == t1[x]) | (k == t2[x]), pr['stab'], 1.0)
         for A, D in ((At, De), (Sa, Sd)):
             if pr['floor']: d = np.floor(np.floor(lv * pr['P'] * A[x] / D[z]) / 50) + 2
-            else: d = lv * pr['P'] * A[x] / D[z] / 50 + 2
+            else: d = lv * pr['P'] * A[x] / D[z] / 50 + c2
             cands.append(np.where(k > 0, d * s * e, -1))
+    if pr['bk'] > 0:   # backup move of relative power bk: typeless (bkt=0) or of type bkt (no STAB unless own type)
+        for A, D in ((At, De), (Sa, Sd)):
+            d = lv * pr['P'] * pr['bk'] * A[x] / D[z] / 50 + c2
+            e = effm(np.full(len(x), pr['bkt']), z, pr) if pr['bkt'] else 1.0
+            cands.append(d * e)
     C = np.array(cands)
     if pr['sel'] == 'best': dm = C.max(0)
     elif pr['sel'] == 'mean':  # mean over available (type, class) options
@@ -95,7 +103,12 @@ def model_p(a, b, pr, d=None):
     ha = HP[b] / np.maximum(da, 1e-6); hb = HP[a] / np.maximum(db, 1e-6)
     first = np.where(Sp[a] > Sp[b], 1., np.where(Sp[a] < Sp[b], 0., pr['spdtie']))
     G = gtab(xdist(pr['q'], pr['c'], pr['m'], pr['r0'], int(pr['nroll'])))
-    return evalp(G, ha, hb, first)
+    if pr['bsig'] <= 0: return evalp(G, ha, hb, first)
+    xq, wq = np.polynomial.hermite_e.hermegauss(int(pr['nq'])); wq = wq / wq.sum(); out = 0
+    for u, wu in zip(xq, wq):
+        for v, wv in zip(xq, wq):
+            out = out + wu * wv * evalp(G, ha * np.exp(pr['bsig'] * u), hb * np.exp(pr['bsig'] * v), first)
+    return out
 
 def rep(tag, p, y):
     m = y != 0.5

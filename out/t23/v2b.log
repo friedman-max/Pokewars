@@ -1,0 +1,11 @@
+/home/user/Pokewars/src/t23_torch2.py:119: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  {k: round(float(torch.exp(P[k])) if k[0] == 'l' else float(P[k]), 3) for k in P if P[k].dim() == 0}, '%ds' % (time.time() - t0), flush=True)
+99 loss 0.00633 val 0.7993 acc 0.9687 {'lP': 44.897, 'lstab': 1.612, 'lbk': 0.733, 'lh1': 1.569, 'lh2': 1.579, 'cs': 3.303, 'ch': 108.935, 'c2': 0.553, 'lsiv': 61.224, 'lsev': 59.377} 318s
+199 loss 0.00561 val 0.7870 acc 0.9687 {'lP': 43.171, 'lstab': 1.584, 'lbk': 0.709, 'lh1': 1.583, 'lh2': 1.579, 'cs': 1.874, 'ch': 107.853, 'c2': -0.789, 'lsiv': 65.098, 'lsev': 61.675} 484s
+299 loss 0.00645 val 0.7811 acc 0.9697 {'lP': 40.426, 'lstab': 1.601, 'lbk': 0.728, 'lh1': 1.581, 'lh2': 1.59, 'cs': 1.015, 'ch': 107.141, 'c2': -1.575, 'lsiv': 71.96, 'lsev': 58.026} 653s
+399 loss 0.00621 val 0.7787 acc 0.9697 {'lP': 39.602, 'lstab': 1.658, 'lbk': 0.731, 'lh1': 1.58, 'lh2': 1.584, 'cs': 0.599, 'ch': 106.738, 'c2': -1.94, 'lsiv': 73.501, 'lsev': 54.984} 827s
+499 loss 0.00607 val 0.7798 acc 0.9695 {'lP': 40.579, 'lstab': 1.706, 'lbk': 0.757, 'lh1': 1.583, 'lh2': 1.59, 'cs': 0.451, 'ch': 106.583, 'c2': -2.049, 'lsiv': 76.377, 'lsev': 53.116} 1009s
+599 loss 0.00611 val 0.7800 acc 0.9696 {'lP': 40.216, 'lstab': 1.701, 'lbk': 0.751, 'lh1': 1.587, 'lh2': 1.589, 'cs': 0.429, 'ch': 106.569, 'c2': -2.069, 'lsiv': 77.018, 'lsev': 52.996} 1190s
+X pmf mass>3e-3: {27: 0.086, 28: 0.187, 29: 0.187, 30: 0.187, 31: 0.187, 32: 0.125, 41: 0.005, 42: 0.005, 43: 0.005, 44: 0.005, 45: 0.005, 46: 0.005, 47: 0.005, 48: 0.004} mean 0.9442862500000001
+val rmse final 0.7813
