@@ -51,14 +51,14 @@ def run(cfg, gi):
         run_l = 0.99 * run_l + 0.01 * loss.item(); it += 1
         if it % 2000 == 0: log(f'{tag} it {it} loss {run_l / (1 - 0.99 ** it):.4f} lr {lr:.2e} f {f:.3f}')
         if SMOKE and it >= 5: break
-    log(f'{tag} trained {it} steps x {bs} in {time.time() - t0:.0f}s')
+    log(f'{tag} trained {it} steps x {bs} in {time.time() - t0:.0f}s'); torch.save(net.state_dict(), os.path.join(OUTD, f'{tag}.pt'))
     # synthetic val accuracy (fresh samples)
     torch.manual_seed(12345); acc = []; 
     for _ in range(4 if not SMOKE else 1):
-        xs, ys = gen(2048); lp = L.tta(net, xs.to(torch.uint8), dev=dev); acc.append((lp.argmax(1) == ys.cpu().numpy()).mean())
+        xs, ys = gen(2048); lp = L.tta(net, xs.to(torch.uint8).cpu().numpy(), dev=dev); acc.append((lp.argmax(1) == ys.cpu().numpy()).mean())
     out = dict(lab=L.tta(net, z['Xl'], dev=dev), held=L.tta(net, z['Xh'], dev=dev), test=L.tta(net, z['Xt'], dev=dev),
                synacc=float(np.mean(acc)), trainfold=tf, steps=it)
-    np.savez(os.path.join(OUTD, f'{tag}_scores.npz'), **out); torch.save(net.state_dict(), os.path.join(OUTD, f'{tag}.pt'))
+    np.savez(os.path.join(OUTD, f'{tag}_scores.npz'), **out)
     vm = z['fold'] != tf; log(f'{tag} DONE synacc {out["synacc"]:.4f} real val acc {(out["lab"][vm].argmax(1) == z["yl"][vm]).mean():.4f}')
 
 
