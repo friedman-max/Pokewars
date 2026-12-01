@@ -1,0 +1,10 @@
+tmpl20 M=nh_h10_M.npy default it1 a1 ks8: held 0.4358 (0.4406/0.4310) [1s]
+check vs tgap_lib.predict_soft_x max abs diff 0.00e+00
+iters 1 alpha_s 1.0 ks 8 T_s None: held 0.4358 (0.4406/0.4310) dSSE +0.0 (+0.0/+0.0) [1s]
+iters 2 alpha_s 1.0 ks 8 T_s None: held 0.4418 (0.4370/0.4465) dSSE +63.1 (-18.6/+81.7) [1s]
+iters 3 alpha_s 1.0 ks 8 T_s None: held 0.4394 (0.4411/0.4377) dSSE +37.8 (+2.9/+34.9) [2s]
+iters 1 alpha_s 0.5 ks 8 T_s None: held 0.4344 (0.4340/0.4348) dSSE -14.4 (-34.3/+19.9) [1s]
+iters 1 alpha_s 1.5 ks 8 T_s None: held 0.4406 (0.4455/0.4358) dSSE +50.8 (+25.9/+24.9) [1s]
+iters 1 alpha_s 1.0 ks 12 T_s None: held 0.4355 (0.4405/0.4305) dSSE -2.9 (-0.6/-2.3) [1s]
+iters 1 alpha_s 1.0 ks 16 T_s None: held 0.4356 (0.4406/0.4305) dSSE -2.3 (+0.3/-2.6) [2s]
+MF_DONE

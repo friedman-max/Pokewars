@@ -1,0 +1,11 @@
+{'mode': 'eval', 'tag': 'tmpl26a', 'nseed': 20, 'Mh': '/home/user/Pokewars/src/../out/t25/nh_h10_M.npy'}
+B pdense2                      T1.0: held 0.4422 (0.4462/0.4383) nll 0.0213 top1 0.9946
+tmpl20 replica: held idx equal 1.00000 max |dlogp| 0.00e+00; test idx equal 1.00000
+B pdense3                      T1.0: held 0.4423 (0.4463/0.4382) nll 0.0213 top1 0.9946 | d16 +0.7 (+0.8/-0.1) dnll +0.0000 fixed 0 broken 0
+held with nh_h10_M.npy: tmpl20 0.4358 (0.4406/0.4310)  dense3 0.4359 (0.4407/0.4310)  dSSE +0.7 (+0.8/-0.1)
+held truths (conf>.99) newly dense-fitted: 1; rank up 0 down 0 same 1
+   img 4180 truth 10 rank 18 -> 18 p_truth 0.007 -> 0.008
+all held conf>.99: rank up 0 down 1; top-1 fixed 0 broken 0
+test top-1 changed vs tmpl20 20
+written probs/tmpl26a_{unl,test}_top32.npz
+EVAL_DONE

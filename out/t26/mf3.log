@@ -1,0 +1,9 @@
+tmpl20 M=nh_h10_M.npy default it1 a1 ks8: held 0.4358 (0.4406/0.4310) [1s]
+iters 1 alpha_s 0.75 ks 8 T_s None damp 0.0: held 0.4344 (0.4381/0.4307) dSSE -14.8 (-13.0/-1.7) [1s]
+iters 1 alpha_s 0.8 ks 10 T_s None damp 0.0: held 0.4346 (0.4386/0.4305) dSSE -13.1 (-10.3/-2.8) [1s]
+iters 1 alpha_s 0.85 ks 8 T_s None damp 0.0: held 0.4348 (0.4394/0.4303) dSSE -10.2 (-6.5/-3.7) [1s]
+iters 1 alpha_s 0.85 ks 12 T_s None damp 0.0: held 0.4349 (0.4393/0.4304) dSSE -9.8 (-6.9/-2.9) [2s]
+iters 1 alpha_s 0.8 ks 12 T_s None damp 0.0: held 0.4347 (0.4387/0.4306) dSSE -11.7 (-9.9/-1.8) [2s]
+iters 1 alpha_s 0.8 ks 8 T_s 0.9 damp 0.0: held 0.4351 (0.4397/0.4304) dSSE -7.5 (-4.6/-2.9) [1s]
+iters 1 alpha_s 1.0 ks 8 T_s 0.9 damp 0.0: held 0.4367 (0.4411/0.4323) dSSE +9.6 (+2.9/+6.8) [1s]
+MF_DONE

@@ -1,0 +1,12 @@
+Upload successful: deep_held.npz (2MB)
+Dataset version is being created. Please check progress at https://www.kaggle.com/datasets/friedmanmaxcornell/pokewars-tgpu-inputs
+01:36 dense3_test listed=0 status=ready
+01:37 dense3_test listed=1 status=ready
+kernel.py built, JOBS = dense3:held:p2:R16:N16:P3,dense3:test:p2:R16:N16:P3
+Kernel version 10 successfully pushed.  Please check progress at https://www.kaggle.com/code/friedmanmaxcornell/pokewars-tgpu
+01:54 friedmanmaxcornell/pokewars-tgpu has status "KernelWorkerStatus.RUNNING"
+02:04 friedmanmaxcornell/pokewars-tgpu has status "KernelWorkerStatus.RUNNING"
+02:14 friedmanmaxcornell/pokewars-tgpu has status "KernelWorkerStatus.RUNNING"
+02:24 friedmanmaxcornell/pokewars-tgpu has status "KernelWorkerStatus.RUNNING"
+02:34 friedmanmaxcornell/pokewars-tgpu has status "KernelWorkerStatus.RUNNING"
+02:44 friedmanmaxcornell/pokewars-tgpu has status "KernelWorkerStatus.RUNNING"

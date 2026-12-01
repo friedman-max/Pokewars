@@ -1,0 +1,3 @@
+{'mode': 'prior', 'tag': None, 'nseed': 20, 'Mh': '/home/user/Pokewars/src/../out/t25/nh_h10_M.npy'}
+dense3 held old 22089 new 4627 merged 26716 -> 26716 images 1193
+dense3 test old 159458 new 33085 merged 192543 -> 192543 images 8519
