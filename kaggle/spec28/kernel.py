@@ -9,7 +9,7 @@ import numpy as np, torch, torch.nn.functional as F
 import torch.multiprocessing as mp
 L = types.ModuleType('t28_lib'); exec(LIB_SRC, L.__dict__)  # noqa: F821
 SMOKE = os.environ.get('SMOKE', '0') == '1'
-CFGS = json.loads(os.environ.get('CFGS', '[{"tag":"sm","w":16,"bs":64},{"tag":"smr","w":16,"bs":64,"real":0.25,"trainfold":1}]'))
+CFGS = json.loads(os.environ.get('CFGS', '[{"tag":"A","w":64,"seed":0,"sec":2100},{"tag":"B","w":64,"seed":1,"sec":2100,"real":0.25,"trainfold":1},{"tag":"C","w":64,"seed":2,"sec":2100,"real":0.25,"trainfold":0},{"tag":"D","w":64,"seed":3,"sec":2100}]'))
 OUTD = os.environ.get('OUTD', '/kaggle/working' if os.path.exists('/kaggle/working') else 'spec_out')
 
 
