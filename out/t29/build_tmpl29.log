@@ -1,0 +1,5 @@
+tmpl29p Mh=nh_h10_M.npy ku 8 Tu 1.0 ufloor 4.0 cap None; tmpl26 reference (out/t29/p26_held.npy): held 0.4346 (0.4388/0.4304) [1s]
+a_h 0.8 a_x 0.8 T_s 1.0 ks 8 a_u 1.0 T 1.0: held 0.4292 (0.4339/0.4244) dSSE -56.1 (-25.7/-30.4) [1s]
+T29_DONE
+/home/user/Pokewars/src/../submissions/tgap_tmpl29.csv rows 80000 mean 4.9843; rms diff vs tmpl26 0.0736 max 6.885
+T29_DONE

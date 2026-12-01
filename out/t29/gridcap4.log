@@ -1,0 +1,5 @@
+tmpl20 Mh=nh_h10_M.npy ku 8 Tu 1.0 ufloor 4.0 cap 4.0; tmpl26 reference (out/t29/p26_held.npy): held 0.4346 (0.4388/0.4304) [2s]
+a_h 0.8 a_x 0.8 T_s 1.0 ks 8 a_u 1.0 T 1.0: held 0.4340 (0.4336/0.4343) dSSE -6.4 (-26.9/+20.5) [2s]
+a_h 1.0 a_x 1.0 T_s 1.0 ks 8 a_u 1.0 T 1.0: held 0.4350 (0.4340/0.4359) dSSE +3.9 (-25.0/+28.9) [2s]
+a_h 1.2 a_x 1.2 T_s 1.0 ks 8 a_u 1.0 T 1.0: held 0.4358 (0.4344/0.4373) dSSE +13.1 (-23.0/+36.2) [1s]
+T29_DONE
