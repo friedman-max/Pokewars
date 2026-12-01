@@ -1,3 +1,5 @@
+**Public 2026-12-01: tmpl29 90.427, tmpl30 90.446, both below tmpl25 90.544 (best). The --ufloor held gain does not transfer: repeated pairs exist within the unlabeled-train/held split but apparently not between test and train, so the cap is held-specific. tmpl26 (alpha_s 0.8 only) is untested on public.**
+
 # Working status (handoff)
 
 ## t30 (2026-12-01): overconfident pseudo labels audit; tmpl30 = tmpl29 + result-inconsistent unl battles removed from the unl exclusion term, held 0.4290 (0.4338/0.4242), dSSE vs tmpl29 -1.8 (-0.5/-1.3) (negligible). NOT submitted
