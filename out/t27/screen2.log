@@ -1,0 +1,11 @@
+{'mode': 'screen', 'cfgs': '../out/t27/s2.json', 'cfg': None, 'tag': 'tmpl27', 'nseed': 20, 'Ts': '1.0'}
+tmpl20                         T1.0: held 0.4422 (0.4462/0.4383) nll 0.0213 top1 0.9946
+mlp_m10 tq all                 T1.0: held 0.4499 (0.4478/0.4519) nll 0.0205 top1 0.9948 | d16 +81.5 (+8.5/+73.0) dnll -0.0008 fixed 10 broken 7
+mlp_m10 tq dense               T1.0: held 0.4475 (0.4443/0.4508) nll 0.0207 top1 0.9948 | d16 +56.5 (-10.3/+66.8) dnll -0.0006 fixed 10 broken 7
+lin_m10 tq all                 T1.0: held 0.4522 (0.4539/0.4504) nll 0.0207 top1 0.9947 | d16 +106.5 (+41.5/+65.0) dnll -0.0006 fixed 7 broken 6
+wrap1 mlp_m10 tq all           T1.0: held 0.4459 (0.4472/0.4446) nll 0.0207 top1 0.9946 | d16 +38.8 (+5.3/+33.4) dnll -0.0006 fixed 18 broken 18
+wrap1 mlp_m10 tq dense         T1.0: held 0.4452 (0.4462/0.4441) nll 0.0207 top1 0.9946 | d16 +31.1 (+0.1/+31.1) dnll -0.0006 fixed 18 broken 18
+mlp_m10 tp all -pose-resid-lpp T1.0: held 0.4582 (0.4617/0.4547) nll 0.0210 top1 0.9946 | d16 +172.8 (+84.5/+88.3) dnll -0.0003 fixed 8 broken 9
+mlp_m10 tq all -pose-resid-lpp T1.0: held 0.4574 (0.4621/0.4526) nll 0.0207 top1 0.9947 | d16 +163.3 (+86.7/+76.5) dnll -0.0006 fixed 11 broken 10
+base -pose-resid-lpp (control) T1.0: held 0.4560 (0.4691/0.4425) nll 0.0221 top1 0.9943 | d16 +148.0 (+125.8/+22.3) dnll +0.0008 fixed 5 broken 12
+SCREEN_DONE

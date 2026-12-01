@@ -1,0 +1,3 @@
+{'mode': 'split', 'models': 'lin,mlp', 'extra': '', 'model': 'mlp', 'hs': 'm10', 'nseed': 3}
+held pairs 87040 images 2720 lpp nan 0.0 resid nan 0.0
+test pairs 604000 images 18875 lpp nan 0.0 resid nan 0.0

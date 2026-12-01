@@ -1,0 +1,10 @@
+[
+{"name": "mlp_m10 tq all", "add": "tsc:mlp_m10:tq", "where": "all"},
+{"name": "mlp_m10 tq dense", "add": "tsc:mlp_m10:tq", "where": "dense"},
+{"name": "lin_m10 tq all", "add": "tsc:lin_m10:tq", "where": "all"},
+{"name": "wrap1 mlp_m10 tq all", "add": "tsc:mlp_m10:tq", "where": "all", "wrap": 1},
+{"name": "wrap1 mlp_m10 tq dense", "add": "tsc:mlp_m10:tq", "where": "dense", "wrap": 1},
+{"name": "mlp_m10 tp all -pose-resid-lpp", "add": "tsc:mlp_m10:tp", "where": "all", "drop": ["pose", "resid:ex+mi+mb", "prior:1:lpp"]},
+{"name": "mlp_m10 tq all -pose-resid-lpp", "add": "tsc:mlp_m10:tq", "where": "all", "drop": ["pose", "resid:ex+mi+mb", "prior:1:lpp"]},
+{"name": "base -pose-resid-lpp (control)", "add": "look", "where": "none", "drop": ["pose", "resid:ex+mi+mb", "prior:1:lpp"]}
+]

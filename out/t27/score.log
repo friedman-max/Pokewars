@@ -1,0 +1,12 @@
+{'mode': 'score', 'models': 'lin,mlp', 'extra': '', 'model': 'lin', 'hs': 'm10', 'nseed': 1}
+held scored 87040
+test scored 604000
+{'mode': 'score', 'models': 'lin,mlp', 'extra': '', 'model': 'lin', 'hs': 'raw', 'nseed': 1}
+held scored 87040
+test scored 604000
+{'mode': 'score', 'models': 'lin,mlp', 'extra': '', 'model': 'mlp', 'hs': 'm10', 'nseed': 3}
+held scored 87040
+test scored 604000
+{'mode': 'score', 'models': 'lin,mlp', 'extra': '', 'model': 'mlp', 'hs': 'raw', 'nseed': 3}
+held scored 87040
+test scored 604000

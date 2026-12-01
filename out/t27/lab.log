@@ -1,0 +1,9 @@
+{'mode': 'lab', 'models': 'lin,mlp', 'extra': '', 'model': 'mlp', 'hs': 'm10', 'nseed': 3}
+resid 0 246000
+resid 40960 246000
+resid 81920 246000
+resid 122880 246000
+resid 163840 246000
+resid 204800 246000
+resid 245760 246000
+lab rows 246000 images 20500 prior-overlap images 507

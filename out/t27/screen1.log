@@ -1,0 +1,13 @@
+{'mode': 'screen', 'cfgs': '../out/t27/s1.json', 'cfg': None, 'tag': 'tmpl27', 'nseed': 20, 'Ts': '1.0'}
+tmpl20                         T1.0: held 0.4422 (0.4462/0.4383) nll 0.0213 top1 0.9946
+mlp_m10 tp all                 T1.0: held 0.4499 (0.4457/0.4540) nll 0.0208 top1 0.9946 | d16 +81.7 (-2.9/+84.5) dnll -0.0005 fixed 5 broken 6
+mlp_m10 tp+tt all              T1.0: held 0.4503 (0.4504/0.4501) nll 0.0208 top1 0.9943 | d16 +86.2 (+22.9/+63.3) dnll -0.0005 fixed 10 broken 17
+mlp_m10 td all                 T1.0: held 0.4496 (0.4456/0.4536) nll 0.0208 top1 0.9946 | d16 +78.8 (-3.3/+82.1) dnll -0.0005 fixed 5 broken 6
+lin_m10 tp all                 T1.0: held 0.4467 (0.4448/0.4487) nll 0.0210 top1 0.9946 | d16 +48.0 (-7.5/+55.5) dnll -0.0003 fixed 2 broken 2
+mlp_raw tp all                 T1.0: held 0.4529 (0.4570/0.4489) nll 0.0208 top1 0.9944 | d16 +114.9 (+58.4/+56.5) dnll -0.0005 fixed 3 broken 7
+lin_raw tp all                 T1.0: held 0.4548 (0.4562/0.4534) nll 0.0210 top1 0.9946 | d16 +135.4 (+54.2/+81.2) dnll -0.0003 fixed 3 broken 3
+mlp_m10 tp dense               T1.0: held 0.4480 (0.4424/0.4535) nll 0.0208 top1 0.9946 | d16 +61.2 (-20.2/+81.4) dnll -0.0005 fixed 5 broken 6
+mlp_m10 tp tm                  T1.0: held 0.4445 (0.4495/0.4393) nll 0.0213 top1 0.9946 | d16 +23.5 (+17.9/+5.6) dnll +0.0000 fixed 0 broken 0
+wrap2 mlp_m10 tp all           T1.0: held 0.4441 (0.4438/0.4444) nll 0.0208 top1 0.9946 | d16 +20.1 (-12.6/+32.8) dnll -0.0005 fixed 5 broken 6
+wrap1 mlp_m10 tp all           T1.0: held 0.4430 (0.4461/0.4399) nll 0.0209 top1 0.9945 | d16 +7.8 (-0.6/+8.4) dnll -0.0004 fixed 10 broken 12
+SCREEN_DONE

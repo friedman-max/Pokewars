@@ -1,0 +1,12 @@
+[
+{"name": "mlp_m10 tp all", "add": "tsc:mlp_m10:tp", "where": "all"},
+{"name": "mlp_m10 tp+tt all", "add": "tsc:mlp_m10:tp+tt", "where": "all"},
+{"name": "mlp_m10 td all", "add": "tsc:mlp_m10:td", "where": "all"},
+{"name": "lin_m10 tp all", "add": "tsc:lin_m10:tp", "where": "all"},
+{"name": "mlp_raw tp all", "add": "tsc:mlp_raw:tp", "where": "all"},
+{"name": "lin_raw tp all", "add": "tsc:lin_raw:tp", "where": "all"},
+{"name": "mlp_m10 tp dense", "add": "tsc:mlp_m10:tp", "where": "dense"},
+{"name": "mlp_m10 tp tm", "add": "tsc:mlp_m10:tp", "where": "tm"},
+{"name": "wrap2 mlp_m10 tp all", "add": "tsc:mlp_m10:tp", "where": "all", "wrap": 2},
+{"name": "wrap1 mlp_m10 tp all", "add": "tsc:mlp_m10:tp", "where": "all", "wrap": 1}
+]

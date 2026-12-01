@@ -1,0 +1,11 @@
+{'mode': 'build', 'cfgs': None, 'cfg': '{"name": "wrap1 mlp_m10 tp all", "add": "tsc:mlp_m10:tp", "where": "all", "wrap": 1, "Ts": [1.0]}', 'tag': 'tmpl27p', 'nseed': 20, 'Ts': '1.0'}
+tmpl20                         T1.0: held 0.4422 (0.4462/0.4383) nll 0.0213 top1 0.9946
+wrap1 mlp_m10 tp all           T1.0: held 0.4430 (0.4461/0.4399) nll 0.0209 top1 0.9945 | d16 +7.8 (-0.6/+8.4) dnll -0.0004 fixed 10 broken 12
+tmpl20 replica test top-1 agreement with probs/tmpl20: 1.000000
+test top-1 changed vs tmpl20 replica 149
+tmpl27p M=fin_nh_ens(3)          lu=v3_noheld          held 0.4430 (0.4461/0.4399) dSSE vs fin_nh_ens +0.0 (+0.0/+0.0)
+tmpl27p M=old6                   lu=v3_noheld          held 0.4427 (0.4464/0.4389) dSSE vs fin_nh_ens -3.2 (+1.7/-4.9)
+tmpl27p M=nh_h10_M.npy           lu=v3_noheld          held 0.4366 (0.4404/0.4327) dSSE vs fin_nh_ens -67.5 (-29.9/-37.5)
+tmpl20 M=fin_nh_ens(3)          lu=v3_noheld          held 0.4422 (0.4462/0.4383) dSSE vs fin_nh_ens +0.0 (+0.0/+0.0)
+tmpl20 M=old6                   lu=v3_noheld          held 0.4419 (0.4465/0.4373) dSSE vs fin_nh_ens -3.2 (+1.7/-4.9)
+tmpl20 M=nh_h10_M.npy           lu=v3_noheld          held 0.4358 (0.4406/0.4310) dSSE vs fin_nh_ens -67.7 (-29.9/-37.8)
