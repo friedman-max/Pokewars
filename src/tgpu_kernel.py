@@ -3,6 +3,7 @@ Inputs: the private dataset built by src/tgpu_data.py (masks.npz, cls_var.json, 
 Jobs (JOBS, comma-separated, run in order; each writes /kaggle/working/<job id>.npz when done):
   prec:<split>:<cfg>:R:N:P                  = deep on prec_<split>.npz (t14 look-alike refit; cfg p2 = antialiased renderer)
   dense2:<split>:<cfg>:R:N:P                = same as deep on dense2_<split>.npz (t19 widened dense refit, src/t19_data.py)
+  dense3:<split>:<cfg>:R:N:P                = same on dense3_<split>.npz (t26 tmpl20 low-p1 top-32 widening, src/t26_data.py)
   refit:<split>:<cfg>                       re-fit the tmpl5 starts (exactly what tmpl6_run / tmpl7_run do on CPU)
   big:<split>:<cfg>:K<k>:R<r>:P<per_var>    bigger search: candidates = pooled top-k classes; starts = coarse search
                                             (+-90 deg / 6, 12 scales, +-8 px / 2) top-r per (image, class) over all mask
@@ -145,7 +146,7 @@ if __name__ == '__main__':
         d = load(split, 3 if SMOKE else None)
         if kind == 'refit':
             run_fit(jid, d['X'], d['img'], d['cls'], d['S'], d['src'], cfg)
-        elif kind in ('deep', 'prec', 'dense', 'dense2', 'vlab'):
+        elif kind in ('deep', 'prec', 'dense', 'dense2', 'dense3', 'vlab'):
             o = {s[0]: int(s[1:]) for s in f[3:]}
             img, cls, S, src, tc = deep(d, split, o.get('R', 24), o.get('N', 12), o.get('P', 4), 'cuda:0' if torch.cuda.is_available() else 'cpu', 3 if SMOKE else None, kind)
             if SMOKE: keep = np.r_[np.where(src == 3)[0][:150], np.where(src == 4)[0][:150]]; img, cls, S, src = img[keep], cls[keep], S[keep], src[keep]
