@@ -1,0 +1,20 @@
+scope pairs tags ['A', 'D']: held rows in scope 318 (test 2213); truth-in-top2 conf>.99 294: posterior acc 0.912 ll 0.157 | specialist acc 0.881 ll 0.203 | sum acc 0.912 ll 0.167
+  w1 1.0 w2 0.1: 26env held 0.4351 (0.4399/0.4303) dSSE +5.8 (+6.1/-0.3) | 29env held 0.4297 (0.4350/0.4244) dSSE +5.8 (+6.1/-0.3) | fixed 1 broken 0
+  w1 1.0 w2 0.25: 26env held 0.4361 (0.4419/0.4302) dSSE +15.7 (+16.5/-0.8) | 29env held 0.4307 (0.4370/0.4243) dSSE +15.6 (+16.5/-0.9) | fixed 3 broken 1
+  w1 1.0 w2 0.5: 26env held 0.4378 (0.4456/0.4300) dSSE +34.0 (+36.0/-2.0) | 29env held 0.4325 (0.4407/0.4240) dSSE +34.0 (+36.0/-2.1) | fixed 4 broken 4
+  w1 1.0 w2 1.0: 26env held 0.4419 (0.4536/0.4299) dSSE +76.8 (+79.2/-2.5) | 29env held 0.4366 (0.4488/0.4240) dSSE +76.8 (+79.2/-2.5) | fixed 5 broken 5
+scope list:769-992,589-924 tags ['A', 'D']: held rows in scope 74 (test 458); truth-in-top2 conf>.99 68: posterior acc 0.691 ll 0.548 | specialist acc 0.647 ll 0.571 | sum acc 0.662 ll 0.605
+  w1 1.0 w2 0.1: 26env held 0.4353 (0.4399/0.4306) dSSE +7.3 (+6.0/+1.3) | 29env held 0.4299 (0.4350/0.4247) dSSE +7.3 (+6.0/+1.3) | fixed 1 broken 0
+  w1 1.0 w2 0.25: 26env held 0.4364 (0.4418/0.4310) dSSE +19.3 (+16.0/+3.3) | 29env held 0.4310 (0.4369/0.4251) dSSE +19.3 (+16.0/+3.3) | fixed 1 broken 1
+  w1 1.0 w2 0.5: 26env held 0.4386 (0.4453/0.4317) dSSE +41.5 (+34.4/+7.1) | 29env held 0.4332 (0.4404/0.4258) dSSE +41.5 (+34.4/+7.1) | fixed 2 broken 4
+  w1 1.0 w2 1.0: 26env held 0.4432 (0.4528/0.4333) dSSE +90.2 (+75.0/+15.2) | 29env held 0.4379 (0.4480/0.4274) dSSE +90.2 (+75.0/+15.2) | fixed 3 broken 5
+scope list:769-992 tags ['A', 'D']: held rows in scope 35 (test 237); truth-in-top2 conf>.99 30: posterior acc 0.667 ll 0.687 | specialist acc 0.600 ll 0.692 | sum acc 0.633 ll 0.739
+  w1 1.0 w2 0.1: 26env held 0.4351 (0.4393/0.4307) dSSE +4.9 (+3.0/+1.9) | 29env held 0.4297 (0.4344/0.4248) dSSE +4.9 (+3.0/+1.9) | fixed 0 broken 0
+  w1 1.0 w2 0.25: 26env held 0.4358 (0.4403/0.4313) dSSE +12.7 (+8.0/+4.7) | 29env held 0.4304 (0.4354/0.4254) dSSE +12.7 (+8.0/+4.7) | fixed 0 broken 0
+  w1 1.0 w2 0.5: 26env held 0.4372 (0.4421/0.4322) dSSE +26.9 (+17.6/+9.3) | 29env held 0.4318 (0.4372/0.4263) dSSE +26.9 (+17.6/+9.3) | fixed 1 broken 2
+  w1 1.0 w2 1.0: 26env held 0.4400 (0.4462/0.4338) dSSE +57.2 (+39.2/+17.9) | 29env held 0.4347 (0.4413/0.4280) dSSE +57.2 (+39.2/+18.0) | fixed 1 broken 2
+scope list:589-924 tags ['A', 'D']: held rows in scope 39 (test 221); truth-in-top2 conf>.99 38: posterior acc 0.711 ll 0.438 | specialist acc 0.684 ll 0.475 | sum acc 0.684 ll 0.500
+  w1 1.0 w2 0.1: 26env held 0.4348 (0.4394/0.4302) dSSE +2.5 (+3.1/-0.6) | 29env held 0.4294 (0.4344/0.4243) dSSE +2.5 (+3.1/-0.6) | fixed 1 broken 0
+  w1 1.0 w2 0.25: 26env held 0.4352 (0.4403/0.4301) dSSE +6.6 (+8.0/-1.4) | 29env held 0.4298 (0.4354/0.4242) dSSE +6.6 (+8.0/-1.4) | fixed 1 broken 1
+  w1 1.0 w2 0.5: 26env held 0.4360 (0.4420/0.4299) dSSE +14.6 (+16.8/-2.3) | 29env held 0.4306 (0.4371/0.4240) dSSE +14.6 (+16.8/-2.3) | fixed 1 broken 2
+  w1 1.0 w2 1.0: 26env held 0.4377 (0.4455/0.4298) dSSE +33.1 (+35.8/-2.7) | 29env held 0.4324 (0.4407/0.4239) dSSE +33.0 (+35.7/-2.7) | fixed 2 broken 3

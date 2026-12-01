@@ -1,0 +1,93 @@
+[{"stream_name":"stdout","time":18.241395094,"data":"gpus 2 cfgs [{'tag': 'A', 'w': 64, 'seed': 0, 'sec': 2100}, {'tag': 'B', 'w': 64, 'seed': 1, 'sec': 2100, 'real': 0.25, 'trainfold': 1}, {'tag': 'C', 'w': 64, 'seed': 2, 'sec': 2100, 'real': 0.25, 'trainfold': 0}, {'tag': 'D', 'w': 64, 'seed': 3, 'sec': 2100}]\n"}
+,{"stream_name":"stdout","time":30.870218651,"data":"07:03:48 real train images 2496\n"}
+,{"stream_name":"stdout","time":141.476984243,"data":"07:05:38 B it 2000 loss 0.4332 lr 1.99e-03 f 0.053\n"}
+,{"stream_name":"stdout","time":148.207007418,"data":"07:05:45 A it 2000 loss 0.5038 lr 1.98e-03 f 0.056\n"}
+,{"stream_name":"stdout","time":249.347213983,"data":"07:07:26 B it 4000 loss 0.3549 lr 1.95e-03 f 0.104\n"}
+,{"stream_name":"stdout","time":257.643140006,"data":"07:07:35 A it 4000 loss 0.4223 lr 1.94e-03 f 0.108\n"}
+,{"stream_name":"stdout","time":363.277423305,"data":"07:09:20 B it 6000 loss 0.3154 lr 1.88e-03 f 0.158\n"}
+,{"stream_name":"stdout","time":367.015290967,"data":"07:09:24 A it 6000 loss 0.3783 lr 1.88e-03 f 0.160\n"}
+,{"stream_name":"stdout","time":476.083423464,"data":"07:11:13 A it 8000 loss 0.3569 lr 1.79e-03 f 0.212\n"}
+,{"stream_name":"stdout","time":477.776292779,"data":"07:11:15 B it 8000 loss 0.2893 lr 1.78e-03 f 0.213\n"}
+,{"stream_name":"stdout","time":585.433042777,"data":"07:13:02 A it 10000 loss 0.3319 lr 1.68e-03 f 0.264\n"}
+,{"stream_name":"stdout","time":592.702320758,"data":"07:13:10 B it 10000 loss 0.2722 lr 1.67e-03 f 0.268\n"}
+,{"stream_name":"stdout","time":694.015032799,"data":"07:14:51 A it 12000 loss 0.3246 lr 1.55e-03 f 0.316\n"}
+,{"stream_name":"stdout","time":706.387961014,"data":"07:15:03 B it 12000 loss 0.2596 lr 1.53e-03 f 0.322\n"}
+,{"stream_name":"stdout","time":803.229045663,"data":"07:16:40 A it 14000 loss 0.3073 lr 1.40e-03 f 0.368\n"}
+,{"stream_name":"stdout","time":820.471323197,"data":"07:16:57 B it 14000 loss 0.2479 lr 1.38e-03 f 0.376\n"}
+,{"stream_name":"stdout","time":912.476145492,"data":"07:18:29 A it 16000 loss 0.2992 lr 1.25e-03 f 0.420\n"}
+,{"stream_name":"stdout","time":934.803316063,"data":"07:18:52 B it 16000 loss 0.2402 lr 1.22e-03 f 0.430\n"}
+,{"stream_name":"stdout","time":1021.156395719,"data":"07:20:18 A it 18000 loss 0.2844 lr 1.09e-03 f 0.472\n"}
+,{"stream_name":"stdout","time":1048.536358383,"data":"07:20:46 B it 18000 loss 0.2303 lr 1.05e-03 f 0.485\n"}
+,{"stream_name":"stdout","time":1129.762629809,"data":"07:22:07 A it 20000 loss 0.2787 lr 9.27e-04 f 0.523\n"}
+,{"stream_name":"stdout","time":1161.832007528,"data":"07:22:39 B it 20000 loss 0.2276 lr 8.79e-04 f 0.539\n"}
+,{"stream_name":"stdout","time":1238.864849915,"data":"07:23:56 A it 22000 loss 0.2747 lr 7.66e-04 f 0.575\n"}
+,{"stream_name":"stdout","time":1275.792948309,"data":"07:24:33 B it 22000 loss 0.2181 lr 7.13e-04 f 0.593\n"}
+,{"stream_name":"stdout","time":1347.562554943,"data":"07:25:45 A it 24000 loss 0.2662 lr 6.12e-04 f 0.627\n"}
+,{"stream_name":"stdout","time":1389.693700816,"data":"07:26:27 B it 24000 loss 0.2109 lr 5.54e-04 f 0.647\n"}
+,{"stream_name":"stdout","time":1456.291994802,"data":"07:27:33 A it 26000 loss 0.2642 lr 4.67e-04 f 0.679\n"}
+,{"stream_name":"stdout","time":1502.960388112,"data":"07:28:20 B it 26000 loss 0.2050 lr 4.10e-04 f 0.701\n"}
+,{"stream_name":"stdout","time":1564.922674079,"data":"07:29:22 A it 28000 loss 0.2560 lr 3.38e-04 f 0.730\n"}
+,{"stream_name":"stdout","time":1617.129595974,"data":"07:30:14 B it 28000 loss 0.1992 lr 2.81e-04 f 0.755\n"}
+,{"stream_name":"stdout","time":1673.611710006,"data":"07:31:11 A it 30000 loss 0.2520 lr 2.25e-04 f 0.782\n"}
+,{"stream_name":"stdout","time":1731.639836904,"data":"07:32:09 B it 30000 loss 0.1953 lr 1.73e-04 f 0.810\n"}
+,{"stream_name":"stdout","time":1782.821913119,"data":"07:33:00 A it 32000 loss 0.2500 lr 1.33e-04 f 0.834\n"}
+,{"stream_name":"stdout","time":1845.475715703,"data":"07:34:02 B it 32000 loss 0.1956 lr 8.98e-05 f 0.864\n"}
+,{"stream_name":"stdout","time":1892.144580259,"data":"07:34:49 A it 34000 loss 0.2477 lr 6.31e-05 f 0.886\n"}
+,{"stream_name":"stdout","time":1958.621433341,"data":"07:35:56 B it 34000 loss 0.1974 lr 3.30e-05 f 0.918\n"}
+,{"stream_name":"stdout","time":2000.709652234,"data":"07:36:38 A it 36000 loss 0.2467 lr 1.89e-05 f 0.938\n"}
+,{"stream_name":"stdout","time":2072.85216313,"data":"07:37:50 B it 36000 loss 0.1932 lr 3.77e-06 f 0.972\n"}
+,{"stream_name":"stdout","time":2109.359234262,"data":"07:38:26 A it 38000 loss 0.2427 lr 5.18e-07 f 0.990\n"}
+,{"stream_name":"stdout","time":2130.855128001,"data":"07:38:48 A trained 38395 steps x 512 in 2100s\n"}
+,{"stream_name":"stdout","time":2130.89013413,"data":"07:38:48 B trained 37021 steps x 512 in 2100s\n"}
+,{"stream_name":"stdout","time":2140.184950385,"data":"07:38:57 A DONE synacc 0.9176 real val acc 0.8945\n"}
+,{"stream_name":"stdout","time":2140.274021011,"data":"07:38:57 real train images 2528\n"}
+,{"stream_name":"stdout","time":2140.575581571,"data":"07:38:58 B DONE synacc 0.9136 real val acc 0.8817\n"}
+,{"stream_name":"stdout","time":2251.216312259,"data":"07:40:48 C it 2000 loss 0.4329 lr 1.99e-03 f 0.053\n"}
+,{"stream_name":"stdout","time":2256.065617581,"data":"07:40:53 D it 2000 loss 0.5056 lr 1.99e-03 f 0.055\n"}
+,{"stream_name":"stdout","time":2361.365640733,"data":"07:42:38 C it 4000 loss 0.3459 lr 1.95e-03 f 0.105\n"}
+,{"stream_name":"stdout","time":2371.526723955,"data":"07:42:48 D it 4000 loss 0.4133 lr 1.94e-03 f 0.110\n"}
+,{"stream_name":"stdout","time":2471.023426514,"data":"07:44:28 C it 6000 loss 0.3170 lr 1.88e-03 f 0.157\n"}
+,{"stream_name":"stdout","time":2486.608718715,"data":"07:44:44 D it 6000 loss 0.3782 lr 1.87e-03 f 0.165\n"}
+,{"stream_name":"stdout","time":2580.572833203,"data":"07:46:18 C it 8000 loss 0.2911 lr 1.79e-03 f 0.210\n"}
+,{"stream_name":"stdout","time":2600.517794573,"data":"07:46:37 D it 8000 loss 0.3528 lr 1.77e-03 f 0.219\n"}
+,{"stream_name":"stdout","time":2689.871758455,"data":"07:48:07 C it 10000 loss 0.2749 lr 1.68e-03 f 0.262\n"}
+,{"stream_name":"stdout","time":2715.2585691,"data":"07:48:32 D it 10000 loss 0.3342 lr 1.65e-03 f 0.274\n"}
+,{"stream_name":"stdout","time":2799.105378269,"data":"07:49:56 C it 12000 loss 0.2612 lr 1.55e-03 f 0.314\n"}
+,{"stream_name":"stdout","time":2830.200878119,"data":"07:50:27 D it 12000 loss 0.3209 lr 1.51e-03 f 0.328\n"}
+,{"stream_name":"stdout","time":2908.295609072,"data":"07:51:45 C it 14000 loss 0.2527 lr 1.41e-03 f 0.366\n"}
+,{"stream_name":"stdout","time":2943.893195105,"data":"07:52:21 D it 14000 loss 0.3084 lr 1.36e-03 f 0.382\n"}
+,{"stream_name":"stdout","time":3017.342178818,"data":"07:53:34 C it 16000 loss 0.2456 lr 1.26e-03 f 0.418\n"}
+,{"stream_name":"stdout","time":3057.715604637,"data":"07:54:15 D it 16000 loss 0.2957 lr 1.20e-03 f 0.437\n"}
+,{"stream_name":"stdout","time":3126.358399314,"data":"07:55:23 C it 18000 loss 0.2328 lr 1.10e-03 f 0.470\n"}
+,{"stream_name":"stdout","time":3172.409022971,"data":"07:56:09 D it 18000 loss 0.2932 lr 1.03e-03 f 0.491\n"}
+,{"stream_name":"stdout","time":3235.367206418,"data":"07:57:12 C it 20000 loss 0.2241 lr 9.33e-04 f 0.521\n"}
+,{"stream_name":"stdout","time":3287.348560251,"data":"07:58:04 D it 20000 loss 0.2799 lr 8.56e-04 f 0.546\n"}
+,{"stream_name":"stdout","time":3344.321266124,"data":"07:59:01 C it 22000 loss 0.2163 lr 7.72e-04 f 0.573\n"}
+,{"stream_name":"stdout","time":3402.063800462,"data":"07:59:59 D it 22000 loss 0.2736 lr 6.89e-04 f 0.601\n"}
+,{"stream_name":"stdout","time":3453.311401357,"data":"08:00:50 C it 24000 loss 0.2128 lr 6.17e-04 f 0.625\n"}
+,{"stream_name":"stdout","time":3515.740239615,"data":"08:01:53 D it 24000 loss 0.2653 lr 5.33e-04 f 0.655\n"}
+,{"stream_name":"stdout","time":3562.504251444,"data":"08:02:39 C it 26000 loss 0.2042 lr 4.72e-04 f 0.677\n"}
+,{"stream_name":"stdout","time":3629.174659711,"data":"08:03:46 D it 26000 loss 0.2626 lr 3.90e-04 f 0.709\n"}
+,{"stream_name":"stdout","time":3671.696548234,"data":"08:04:29 C it 28000 loss 0.2067 lr 3.41e-04 f 0.729\n"}
+,{"stream_name":"stdout","time":3742.527784106,"data":"08:05:39 D it 28000 loss 0.2515 lr 2.65e-04 f 0.763\n"}
+,{"stream_name":"stdout","time":3780.861379728,"data":"08:06:18 C it 30000 loss 0.1967 lr 2.27e-04 f 0.781\n"}
+,{"stream_name":"stdout","time":3856.81282851,"data":"08:07:34 D it 30000 loss 0.2491 lr 1.60e-04 f 0.817\n"}
+,{"stream_name":"stdout","time":3890.087152615,"data":"08:08:07 C it 32000 loss 0.1981 lr 1.34e-04 f 0.833\n"}
+,{"stream_name":"stdout","time":3970.987600472,"data":"08:09:28 D it 32000 loss 0.2538 lr 8.03e-05 f 0.872\n"}
+,{"stream_name":"stdout","time":3998.885271102,"data":"08:09:56 C it 34000 loss 0.1911 lr 6.45e-05 f 0.885\n"}
+,{"stream_name":"stdout","time":4084.577885947,"data":"08:11:22 D it 34000 loss 0.2475 lr 2.71e-05 f 0.926\n"}
+,{"stream_name":"stdout","time":4108.107678509,"data":"08:11:45 C it 36000 loss 0.1940 lr 1.95e-05 f 0.937\n"}
+,{"stream_name":"stdout","time":4197.892936433,"data":"08:13:15 D it 36000 loss 0.2485 lr 2.05e-06 f 0.980\n"}
+,{"stream_name":"stdout","time":4217.308819904,"data":"08:13:34 C it 38000 loss 0.1921 lr 5.93e-07 f 0.989\n"}
+,{"stream_name":"stdout","time":4240.324793412,"data":"08:13:57 C trained 38424 steps x 512 in 2100s\n"}
+,{"stream_name":"stdout","time":4240.648383296,"data":"08:13:58 D trained 36756 steps x 512 in 2100s\n"}
+,{"stream_name":"stdout","time":4249.42819188,"data":"08:14:06 C DONE synacc 0.9150 real val acc 0.8842\n"}
+,{"stream_name":"stdout","time":4250.156096815,"data":"08:14:07 D DONE synacc 0.9182 real val acc 0.8941\n"}
+,{"stream_name":"stdout","time":4258.781391426,"data":"ALL DONE\n"}
+,{"stream_name":"stderr","time":4262.506002847,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4262.506032455,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4263.02671497,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4263.026766436,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4264.300455255,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4265.878291601,"data":"[NbConvertApp] Writing 318188 bytes to __results__.html\n"}
+]

@@ -26,6 +26,7 @@ def apply(I, L, sel, lp, cls, pairs, w1, w2, scope):
         a, b = int(I[i, 0]), int(I[i, 1])
         if a not in cp or b not in cp: continue
         if scope == 'pairs' and tuple(sorted((a, b))) not in ps: continue
+        if scope.startswith('list:') and tuple(sorted((a, b))) not in {tuple(sorted(map(int, q.split('-')))) for q in scope[5:].split(',')}: continue
         z = L[i, 0] - L[i, 1]; s = lp[r, cp[a]] - lp[r, cp[b]]; tot = np.logaddexp(L[i, 0], L[i, 1]); z2 = w1 * z + w2 * s
         la, lb = tot - np.logaddexp(0, -z2), tot - np.logaddexp(0, z2)
         if la >= lb: L[i, 0], L[i, 1] = la, lb
@@ -37,6 +38,7 @@ def apply(I, L, sel, lp, cls, pairs, w1, w2, scope):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--kd', default=P('out', 't28', 'k')); ap.add_argument('--tags', default='A')
     ap.add_argument('--scope', default='C'); ap.add_argument('--build', nargs=2, type=float, default=None); ap.add_argument('--ptag', default='tmpl28p')
+    ap.add_argument('--w1', default='1.0,0.75,0.5'); ap.add_argument('--w2', default='0.0,0.25,0.5,0.75,1.0,1.5')
     g = ap.parse_args(); tags = g.tags.split(',')
     d = base(); ref = score(d); ref29 = score29(); print('tmpl26', fmt(ref), '| tmpl29', fmt(ref29), flush=True)
     Ih0, Lh0 = d['Ih'], lognorm(d['Lh']); It0, Lt0 = d['It'], lognorm(d['Lt'])
@@ -63,8 +65,9 @@ def main():
             np.savez(P('probs', f'{g.ptag}_{s_}_top32.npz'), idx=I_.astype(np.int16), logp=L_.astype(np.float32))
             shutil.copy(P('probs', f'tmpl20_{s_}_names.csv'), P('probs', f'{g.ptag}_{s_}_names.csv'))
         print('wrote probs/%s_*' % g.ptag); return
-    for w1 in (1.0, 0.75, 0.5):
-        for w2 in (0.0, 0.25, 0.5, 0.75, 1.0, 1.5):
+    W2 = [float(x) for x in g.w2.split(',')]
+    for w1 in [float(x) for x in g.w1.split(',')]:
+        for w2 in W2:
             if w1 == 1 and w2 == 0: continue
             Ih, Lh, _ = apply(Ih0, Lh0, sh, lph, cls, pairs, w1, w2, g.scope); It, Lt, _ = apply(It0, Lt0, st, lpt, cls, pairs, w1, w2, g.scope)
             e = score(d, Ih, Lh, It, Lt); fx = int(((Ih[:, 0] == d['tl']) & (Ih0[:, 0] != d['tl']) & (d['tc'] > .99)).sum())

@@ -1,0 +1,39 @@
+06:51 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.QUEUED"
+06:57 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.QUEUED"
+07:02 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.QUEUED"
+07:07 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.RUNNING"
+07:12 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.RUNNING"
+07:17 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.RUNNING"
+07:22 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.RUNNING"
+07:27 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.RUNNING"
+07:32 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.RUNNING"
+07:37 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.RUNNING"
+07:42 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.RUNNING"
+07:47 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.RUNNING"
+07:52 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.RUNNING"
+07:57 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.RUNNING"
+08:02 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.RUNNING"
+08:07 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.RUNNING"
+08:12 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.RUNNING"
+08:17 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.COMPLETE"
+
+Output file downloaded to out/t28/k/D_scores.npz
+Kernel log downloaded to out/t28/k/pokewars-t28-specialist.log 
+07:38:48 A trained 38395 steps x 512 in 2100s
+07:38:57 A DONE synacc 0.9176 real val acc 0.8945
+07:38:48 B trained 37021 steps x 512 in 2100s
+07:38:58 B DONE synacc 0.9136 real val acc 0.8817
+08:13:57 C trained 38424 steps x 512 in 2100s
+08:14:06 C DONE synacc 0.9150 real val acc 0.8842
+08:13:58 D trained 36756 steps x 512 in 2100s
+08:14:07 D DONE synacc 0.9182 real val acc 0.8941
+,{"stream_name":"stdout","time":2130.855128001,"data":"07:38:48 A trained 38395 steps x 512 in 2100s\n"}
+,{"stream_name":"stdout","time":2130.89013413,"data":"07:38:48 B trained 37021 steps x 512 in 2100s\n"}
+,{"stream_name":"stdout","time":2140.184950385,"data":"07:38:57 A DONE synacc 0.9176 real val acc 0.8945\n"}
+,{"stream_name":"stdout","time":2140.575581571,"data":"07:38:58 B DONE synacc 0.9136 real val acc 0.8817\n"}
+,{"stream_name":"stdout","time":4240.324793412,"data":"08:13:57 C trained 38424 steps x 512 in 2100s\n"}
+,{"stream_name":"stdout","time":4240.648383296,"data":"08:13:58 D trained 36756 steps x 512 in 2100s\n"}
+,{"stream_name":"stdout","time":4249.42819188,"data":"08:14:06 C DONE synacc 0.9150 real val acc 0.8842\n"}
+,{"stream_name":"stdout","time":4250.156096815,"data":"08:14:07 D DONE synacc 0.9182 real val acc 0.8941\n"}
+,{"stream_name":"stdout","time":4258.781391426,"data":"ALL DONE\n"}
+PIPE_DONE

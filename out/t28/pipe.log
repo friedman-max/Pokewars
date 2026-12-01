@@ -1,0 +1,3 @@
+06:43 files listed=2 status=ready
+kernel.py built, CFGS = [{"tag":"A","w":64,"seed":0,"sec":2100},{"tag":"B","w":64,"seed":1,"sec":2100,"real":0.25,"trainfold":1},{"tag":"C","w":64,"seed":2,"sec":2100,"real":0.25,"trainfold":0},{"tag":"D","w":64,"seed":3,"sec":2100}]
+Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/friedmanmaxcornell/pokewars-t28-specialist
