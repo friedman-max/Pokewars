@@ -27,3 +27,23 @@ def fmt(e, ref=None):
     if ref is not None:
         de = e - ref; s += f' dSSE {de.sum():+.1f} ({de[0::2].sum():+.1f}/{de[1::2].sum():+.1f})'
     return s
+
+
+# ---- tmpl29 environment (t29_comb held_env, tmpl20 posteriors, ufloor 4, a_h a_x 0.8) ----
+_E29 = {}
+
+
+def env29():
+    if 'e' not in _E29:
+        from t29_comb import held_env
+        e = held_env('tmpl20', P('out', 't25', 'nh_h10_M.npy')); e.ufloor = 4.0; _E29['e'] = e
+        _E29['ex'] = (e.I.copy(), e.L.copy(), e.extra)
+    return _E29['e']
+
+
+def score29(Ih=None, Lh=None, It=None, Lt=None):
+    e = env29(); I0, L0, X0 = _E29['ex']
+    e.I = I0 if Ih is None else Ih; e.L = L0 if Lh is None else Lh
+    e.extra = X0 if It is None else (It, Lt, X0[2])
+    p = e.pred(e.excl(0.8, 0.8, 1.0, 8, 1.0), 1.0); e.I, e.L, e.extra = I0, L0, X0
+    return (p - e.y) ** 2

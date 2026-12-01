@@ -1,0 +1,32 @@
+05:57 files listed=2 status=ready
+kernel.py built, CFGS = [{"tag":"A","w":64,"seed":0,"sec":2100},{"tag":"B","w":64,"seed":1,"sec":2100,"real":0.25,"trainfold":1},{"tag":"C","w":64,"seed":2,"sec":2100,"real":0.25,"trainfold":0},{"tag":"D","w":64,"seed":3,"sec":2100}]
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/friedmanmaxcornell/pokewars-t28-specialist
+06:08 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.RUNNING"
+06:13 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.RUNNING"
+06:18 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.RUNNING"
+06:23 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.RUNNING"
+06:28 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.RUNNING"
+06:33 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.RUNNING"
+06:38 friedmanmaxcornell/pokewars-t28-specialist has status "KernelWorkerStatus.COMPLETE"
+
+Output file downloaded to out/t28/k/B.log
+Kernel log downloaded to out/t28/k/pokewars-t28-specialist.log 
+total 40
+drwxr-xr-x 2 root root  4096 Dec  1 06:38 .
+drwxr-xr-x 3 root root  4096 Dec  1 05:57 ..
+-rw-r--r-- 1 root root  1082 Dec  1 06:34 A.log
+-rw-r--r-- 1 root root  1114 Dec  1 06:34 B.log
+-rw-r--r-- 1 root root    29 Dec  1 06:38 done_at
+-rw-r--r-- 1 root root 10149 Dec  1 06:38 pokewars-t28-specialist.log
+-rw-r--r-- 1 root root   135 Dec  1 05:58 push.out
+-rw-r--r-- 1 root root    29 Dec  1 05:58 pushed_at
+06:34:05 A trained 41621 steps x 512 in 2100s
+06:34:05 B trained 40212 steps x 512 in 2100s
+,{"stream_name":"stdout","time":2120.831453467,"data":"06:34:05 A trained 41621 steps x 512 in 2100s\n"}
+,{"stream_name":"stderr","time":2120.876493019,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":2120.87754543,"data":"TypeError: can't convert cuda:0 device type tensor to numpy. Use Tensor.cpu() to copy the tensor to host memory first.\n"}
+,{"stream_name":"stdout","time":2120.878554501,"data":"06:34:05 B trained 40212 steps x 512 in 2100s\n"}
+,{"stream_name":"stderr","time":2120.886086699,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":2120.886963243,"data":"TypeError: can't convert cuda:1 device type tensor to numpy. Use Tensor.cpu() to copy the tensor to host memory first.\n"}
+,{"stream_name":"stdout","time":2127.636323932,"data":"ALL DONE\n"}
+PIPE_DONE

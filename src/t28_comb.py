@@ -7,7 +7,7 @@ s = specialist LLR (logit_a - logit_b, averaged over the given specialist tags).
 import os, sys, json, argparse, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
-from t28_common import base, score, fmt
+from t28_common import base, score, fmt, score29
 from tgap_lib import lognorm
 from pipeline import P
 
@@ -38,7 +38,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--kd', default=P('out', 't28', 'k')); ap.add_argument('--tags', default='A')
     ap.add_argument('--scope', default='C'); ap.add_argument('--build', nargs=2, type=float, default=None); ap.add_argument('--ptag', default='tmpl28p')
     g = ap.parse_args(); tags = g.tags.split(',')
-    d = base(); ref = score(d); print('tmpl26', fmt(ref), flush=True)
+    d = base(); ref = score(d); ref29 = score29(); print('tmpl26', fmt(ref), '| tmpl29', fmt(ref29), flush=True)
     Ih0, Lh0 = d['Ih'], lognorm(d['Lh']); It0, Lt0 = d['It'], lognorm(d['Lt'])
     sh, lph, cls, pairs = spec_llr(g.kd, tags, 'held'); st, lpt, _, _ = spec_llr(g.kd, tags, 'test')
     # diagnostics on held images (pseudo-truth conf > 0.99) whose top-2 is in scope and truth in the top-2
@@ -58,7 +58,7 @@ def main():
     if g.build:
         w1, w2 = g.build
         Ih, Lh, _ = apply(Ih0, Lh0, sh, lph, cls, pairs, w1, w2, g.scope); It, Lt, _ = apply(It0, Lt0, st, lpt, cls, pairs, w1, w2, g.scope)
-        e = score(d, Ih, Lh, It, Lt); print(f'build w1 {w1} w2 {w2}:', fmt(e, ref))
+        e = score(d, Ih, Lh, It, Lt); e9 = score29(Ih, Lh, It, Lt); print(f'build w1 {w1} w2 {w2}: tmpl26-env', fmt(e, ref), '| tmpl29-env', fmt(e9, ref29))
         for s_, I_, L_ in (('unl', Ih, Lh), ('test', It, Lt)):
             np.savez(P('probs', f'{g.ptag}_{s_}_top32.npz'), idx=I_.astype(np.int16), logp=L_.astype(np.float32))
             shutil.copy(P('probs', f'tmpl20_{s_}_names.csv'), P('probs', f'{g.ptag}_{s_}_names.csv'))
@@ -69,7 +69,8 @@ def main():
             Ih, Lh, _ = apply(Ih0, Lh0, sh, lph, cls, pairs, w1, w2, g.scope); It, Lt, _ = apply(It0, Lt0, st, lpt, cls, pairs, w1, w2, g.scope)
             e = score(d, Ih, Lh, It, Lt); fx = int(((Ih[:, 0] == d['tl']) & (Ih0[:, 0] != d['tl']) & (d['tc'] > .99)).sum())
             br = int(((Ih[:, 0] != d['tl']) & (Ih0[:, 0] == d['tl']) & (d['tc'] > .99)).sum())
-            print(f'  w1 {w1} w2 {w2}: {fmt(e, ref)} fixed {fx} broken {br}', flush=True)
+            e9 = score29(Ih, Lh, It, Lt)
+            print(f'  w1 {w1} w2 {w2}: 26env {fmt(e, ref)} | 29env {fmt(e9, ref29)} | fixed {fx} broken {br}', flush=True)
 
 
 if __name__ == '__main__':
