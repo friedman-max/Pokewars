@@ -1,0 +1,6 @@
+v3_noheld_top.npz: 67200 battles, removed 271 (|res| > 0.75)
+held 0.4290 (0.4338/0.4241) vs tmpl29 dSSE -1.7 (-0.1/-1.6)
+v3_top.npz: 79200 battles, removed 300 (|res| > 0.75)
+v3_noheld_top.npz: 67200 battles, removed 211 (|res| > 1.0)
+held 0.4290 (0.4338/0.4241) vs tmpl29 dSSE -1.7 (-0.1/-1.6)
+v3_top.npz: 79200 battles, removed 227 (|res| > 1.0)

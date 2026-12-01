@@ -1,0 +1,4 @@
+v3_noheld_top.npz: 67200 battles, removed 528 (|res| > 0.5)
+held 0.4290 (0.4338/0.4242) vs tmpl29 dSSE -1.8 (-0.5/-1.3)
+v3_top.npz: 79200 battles, removed 600 (|res| > 0.5)
+/home/user/Pokewars/src/../submissions/tgap_tmpl30.csv rows 80000 mean 4.9845; rms diff vs tmpl29 0.02545 max 4.022, rows changed > 0.01: 61
