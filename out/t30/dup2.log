@@ -1,0 +1,41 @@
+prior conf>0.9: rows 73235, pa<pb 0.9953, pair is labeled: 239 (with-replacement expect ~25789); result agrees with labeled result (|d|<0.4): 83; |res vs ML|<0.5 among all ok 0.9848
+    y 2.39 lab y 0.00 ML 0.00 conf 0.9854/0.9999
+    y 9.52 lab y 0.76 ML 0.73 conf 1.0000/0.9198
+    y 10.00 lab y 1.97 ML 1.96 conf 0.9603/1.0000
+    y 0.00 lab y 0.02 ML 0.02 conf 1.0000/0.9587
+    y 9.93 lab y 9.83 ML 9.79 conf 0.9991/0.9147
+    y 10.00 lab y 10.00 ML 10.00 conf 0.9466/1.0000
+    y 0.32 lab y 0.00 ML 0.00 conf 0.9997/0.9168
+    y 6.01 lab y 0.40 ML 0.40 conf 1.0000/0.9453
+    y 0.78 lab y 5.81 ML 5.80 conf 1.0000/0.9904
+    y 9.51 lab y 0.22 ML 0.27 conf 0.9975/1.0000
+    y 5.64 lab y 0.32 ML 0.38 conf 1.0000/0.9401
+    y 10.00 lab y 1.12 ML 1.13 conf 0.9597/1.0000
+prior conf>0.99: rows 68899, pa<pb 0.9986, pair is labeled: 72 (with-replacement expect ~24262); result agrees with labeled result (|d|<0.4): 27; |res vs ML|<0.5 among all ok 0.9913
+    y 0.78 lab y 5.81 ML 5.80 conf 1.0000/0.9904
+    y 9.51 lab y 0.22 ML 0.27 conf 0.9975/1.0000
+    y 0.00 lab y 0.02 ML 0.01 conf 1.0000/0.9967
+    y 0.00 lab y 0.00 ML 0.00 conf 0.9998/1.0000
+    y 10.00 lab y 0.39 ML 0.41 conf 1.0000/0.9959
+    y 10.00 lab y 10.00 ML 10.00 conf 0.9940/1.0000
+    y 0.05 lab y 0.00 ML 0.00 conf 0.9980/1.0000
+    y 0.00 lab y 8.83 ML 8.87 conf 0.9921/1.0000
+    y 0.00 lab y 5.53 ML 5.57 conf 0.9961/1.0000
+    y 1.14 lab y 8.58 ML 8.54 conf 0.9925/1.0000
+    y 0.01 lab y 0.00 ML 0.00 conf 1.0000/0.9991
+    y 3.75 lab y 0.00 ML 0.00 conf 1.0000/0.9937
+prior conf>0.999: rows 63461, pa<pb 0.9994, pair is labeled: 20 (with-replacement expect ~22347); result agrees with labeled result (|d|<0.4): 11; |res vs ML|<0.5 among all ok 0.9933
+    y 0.00 lab y 0.00 ML 0.00 conf 0.9998/1.0000
+    y 0.01 lab y 0.00 ML 0.00 conf 1.0000/0.9991
+    y 6.23 lab y 9.80 ML 9.77 conf 0.9998/1.0000
+    y 10.00 lab y 4.99 ML 4.81 conf 0.9996/1.0000
+    y 1.88 lab y 0.27 ML 0.25 conf 1.0000/0.9997
+    y 10.00 lab y 9.98 ML 9.97 conf 1.0000/1.0000
+    y 0.00 lab y 0.27 ML 0.26 conf 1.0000/0.9995
+    y 0.01 lab y 8.56 ML 8.52 conf 1.0000/0.9999
+    y 1.84 lab y 3.26 ML 3.17 conf 0.9998/1.0000
+    y 9.33 lab y 0.00 ML 0.00 conf 0.9991/0.9998
+    y 10.00 lab y 9.99 ML 9.99 conf 0.9997/0.9999
+    y 0.07 lab y 0.02 ML 0.02 conf 1.0000/1.0000
+unl-unl prior conf>0.99 (pa<pb): rows 68802, dup pairs 37, result-consistent 11; with-replacement expect ~4510 pairs
+unl-unl prior conf>0.999 (pa<pb): rows 63423, dup pairs 11, result-consistent 4; with-replacement expect ~3832 pairs

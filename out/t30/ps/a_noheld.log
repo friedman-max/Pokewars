@@ -1,0 +1,9 @@
+CNN prior pool ['cnn1', 'cnn2a', 'cnn2b'] w=0.281,1.01,1.18 delta=4.47,6.51,0.00152
+round 0: argmax changed nan
+round 1: argmax changed 0.00082
+round 2: argmax changed 0.00025
+round 3: argmax changed 0.00009
+round 4: argmax changed 0.00003
+round 5: argmax changed 0.00001
+held imgs: agree(all) 0.9677 agree(committee>0.99) 0.9995 | prior agree(all) 0.9586 (c>0.99) 0.9989 | own conf>0.99 frac 0.904 agree 0.9885
+saved ../out/t30/ps/a_noheld.npz conf>0.99 frac (all imgs) 0.9570731707317073

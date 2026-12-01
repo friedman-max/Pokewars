@@ -1,0 +1,20 @@
+unl rows 79200 held 12000 used (cc min conf > .99) 71063 used non-held 59493
+order pa>=pb          : all     51  used      4
+labeled dup           : all     58  used      5
+dup among used unl    : all     78  used     78
+cc != v3 pair         : all    984  used     99
+sim tf_nsF |res| q50/90/99/99.9 labeled 0.03 0.71 1.69 2.55 | used unl 0.04 0.74 1.73 2.67 | used nonheld 0.04 0.74 1.73 2.68 | rmse lab 0.432 unl 0.457
+   |res|>1: labeled 5.519%  used unl 5.895% (n 4189), of those cc!=v3 0.7%, order-viol 4, v3 conf<.99 0.5%
+   |res|>2: labeled 0.431%  used unl 0.493% (n 350), of those cc!=v3 2.9%, order-viol 3, v3 conf<.99 2.0%
+   |res|>3: labeled 0.030%  used unl 0.046% (n 33), of those cc!=v3 27.3%, order-viol 3, v3 conf<.99 15.2%
+   |res|>5: labeled 0.000%  used unl 0.013% (n 9), of those cc!=v3 77.8%, order-viol 2, v3 conf<.99 44.4%
+all_h10    |res| q50/90/99/99.9 labeled 0.01 0.09 0.22 0.32 | used unl 0.01 0.10 0.23 0.39 | used nonheld 0.01 0.10 0.23 0.40 | rmse lab 0.059 unl 0.070
+   |res|>1: labeled 0.002%  used unl 0.014% (n 10), of those cc!=v3 70.0%, order-viol 4, v3 conf<.99 50.0%
+   |res|>2: labeled 0.002%  used unl 0.010% (n 7), of those cc!=v3 71.4%, order-viol 3, v3 conf<.99 42.9%
+   |res|>3: labeled 0.001%  used unl 0.006% (n 4), of those cc!=v3 75.0%, order-viol 2, v3 conf<.99 50.0%
+   |res|>5: labeled 0.000%  used unl 0.001% (n 1), of those cc!=v3 100.0%, order-viol 0, v3 conf<.99 100.0%
+nh_h10     |res| q50/90/99/99.9 labeled 0.01 0.09 0.22 0.32 | used unl 0.01 0.10 0.26 0.62 | used nonheld 0.01 0.10 0.23 0.43 | rmse lab 0.057 unl 0.097
+   |res|>1: labeled 0.001%  used unl 0.037% (n 26), of those cc!=v3 42.3%, order-viol 4, v3 conf<.99 30.8%
+   |res|>2: labeled 0.001%  used unl 0.014% (n 10), of those cc!=v3 60.0%, order-viol 3, v3 conf<.99 50.0%
+   |res|>3: labeled 0.000%  used unl 0.008% (n 6), of those cc!=v3 83.3%, order-viol 3, v3 conf<.99 50.0%
+   |res|>5: labeled 0.000%  used unl 0.004% (n 3), of those cc!=v3 100.0%, order-viol 1, v3 conf<.99 66.7%

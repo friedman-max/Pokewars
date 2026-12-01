@@ -29,7 +29,7 @@ ap.add_argument('--pw',type=float,default=1.0); ap.add_argument('--wconf',type=i
 ap.add_argument('--drop',type=float,default=0.0); ap.add_argument('--rank',type=int,default=0)
 ap.add_argument('--layers',type=int,default=2); ap.add_argument('--savev',default=''); ap.add_argument('--clip',type=float,default=0); ap.add_argument('--ls',type=int,default=0)
 ap.add_argument('--effv',type=int,default=0); ap.add_argument('--hid',default=''); ap.add_argument('--simf',type=int,default=0); ap.add_argument('--hsf',type=int,default=1); ap.add_argument('--dev',default='cpu')
-ap.add_argument('--simM',default=''); ap.add_argument('--simf2',type=int,default=1); ap.add_argument('--simres',type=float,default=0)
+ap.add_argument('--pdrop',default='',help='t30: npy of train.csv row indices of pseudo rows to drop'); ap.add_argument('--simM',default=''); ap.add_argument('--simf2',type=int,default=1); ap.add_argument('--simres',type=float,default=0)
 g=ap.parse_args(); torch.set_num_threads(g.threads)
 SIM=None
 if g.simM:
@@ -76,6 +76,7 @@ if g.pseudo:
     z=np.load(g.pseudo,allow_pickle=True); pos={n:i for i,n in enumerate(z['names'])}
     ia=np.array([pos[x] for x in u.noisy_image1]); ib=np.array([pos[x] for x in u.noisy_image2])
     c=np.minimum(z['conf'][ia],z['conf'][ib]); ok=c>g.pconf
+    if g.pdrop: dr=np.isin(u.index.values,np.load(g.pdrop)); print('pdrop: dropping',(ok&dr).sum(),'of',ok.sum(),flush=True); ok&=~dr
     pa,pb=z['label'][ia][ok],z['label'][ib][ok]; n0=len(a)
     a=np.r_[a,pa]; b=np.r_[b,pb]; y=np.r_[y,u.result.values[ok]/10]
     w=np.r_[w,g.pw*(c[ok] if g.wconf else np.ones(ok.sum()))]

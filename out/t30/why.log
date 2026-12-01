@@ -1,0 +1,20 @@
+row 10684 gain +18.2 y 0.03 p26 5.07 p29 2.71 top pair (546,701) p1 0.9999/0.6671 M 2.22 ML 2.27 tc 1.0000/0.9920 tl==top True/False
+    unl r36575 y 2.15 conf 1.000000/0.999999 2nd 652:7.68e-08/940:1.03e-06 ML at 2nd-alts 10.00/2.47
+row 11169 gain +14.1 y 10.00 p26 4.34 p29 5.76 top pair (623,233) p1 0.2325/0.9956 M 1.61 ML 1.73 tc 1.0000/0.9997 tl==top False/True
+row 1051 gain +12.2 y 10.00 p26 6.47 p29 9.56 top pair (834,942) p1 0.9967/0.9647 M 10.00 ML 10.00 tc 0.9247/1.0000 tl==top True/True
+    unl r49227 y 10.00 conf 0.999995/1.000000 2nd 648:5.11e-06/960:1.21e-10 ML at 2nd-alts 10.00/0.00
+row 4636 gain +8.3 y 0.36 p26 3.25 p29 0.30 top pair (183,801) p1 0.9999/0.9997 M 0.26 ML 0.32 tc 0.9992/1.0000 tl==top True/True
+    unl r39992 y 0.04 conf 0.999977/0.999928 2nd 430:8.63e-06/725:7.13e-05 ML at 2nd-alts 0.00/0.36
+row 1479 gain +7.5 y 1.44 p26 4.18 p29 1.51 top pair (11,655) p1 0.9997/0.9994 M 1.44 ML 1.42 tc 0.9999/1.0000 tl==top True/True
+    unl r46444 y 1.50 conf 1.000000/0.999926 2nd 122:2.19e-07/1024:6.48e-05 ML at 2nd-alts 7.26/7.93
+row 11283 gain -2.6 y 2.97 p26 3.12 p29 4.60 top pair (268,480) p1 0.9998/0.9172 M 8.22 ML 8.29 tc 1.0000/1.0000 tl==top True/False
+    unl r49435 y 8.06 conf 1.000000/0.999996 2nd 350:5.56e-10/860:1.13e-06 ML at 2nd-alts 9.99/0.11
+row 122 gain -1.8 y 0.04 p26 3.80 p29 4.03 top pair (966,639) p1 0.3242/0.9598 M 9.97 ML 9.97 tc 0.5798/0.9787 tl==top False/True
+row 1984 gain -1.1 y 9.38 p26 2.93 p29 2.85 top pair (488,972) p1 0.9995/0.3549 M 10.00 ML 10.00 tc 0.9523/0.9087 tl==top True/False
+row 1378 gain -1.0 y 10.00 p26 7.36 p29 7.17 top pair (252,177) p1 0.9999/0.4454 M 9.99 ML 9.99 tc 1.0000/0.9997 tl==top True/False
+row 6328 gain +1.0 y 10.00 p26 3.79 p29 3.87 top pair (469,445) p1 0.9959/0.5730 M 9.59 ML 9.57 tc 0.9778/0.7768 tl==top True/False
+row 6550 gain +1.0 y 9.84 p26 7.76 p29 8.01 top pair (904,656) p1 0.8318/0.9999 M 0.00 ML 0.00 tc 0.7021/0.9998 tl==top False/True
+row 8419 gain +1.0 y 0.00 p26 5.72 p29 5.63 top pair (124,769) p1 0.9996/0.8658 M 6.53 ML 6.47 tc 1.0000/0.9999 tl==top True/False
+row 3701 gain -0.7 y 10.00 p26 9.30 p29 8.89 top pair (577,737) p1 0.9996/0.9396 M 0.66 ML 0.63 tc 1.0000/1.0000 tl==top True/False
+row 4511 gain -0.7 y 3.00 p26 3.03 p29 2.19 top pair (69,95) p1 0.4421/0.9999 M 0.00 ML 0.00 tc 1.0000/1.0000 tl==top False/True
+    unl r9018 y 0.00 conf 0.998854/1.000000 2nd 84:1.14e-03/129:1.22e-08 ML at 2nd-alts 0.00/0.01

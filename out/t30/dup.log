@@ -1,0 +1,29 @@
+lab rows 184800 unique ordered 184800 unique unordered 184800
+conf>0.99 & |res|<0.5: rows 75976, dup rows (ordered) 40 in 20 pairs; unordered dups 20; held among dup rows 7; expected with replacement ~5500
+   within-dup |y diff|: q50 0.073 q90 0.188 max 0.317, n 20
+   pa>pb among them 0
+conf>0.9999 & |res|<0.5: rows 58396, dup rows (ordered) 8 in 4 pairs; unordered dups 4; held among dup rows 1; expected with replacement ~3249
+   within-dup |y diff|: q50 0.029 q90 0.053 max 0.059, n 4
+   pa>pb among them 0
+confident consistent unl rows whose pair is a labeled pair: 0
+--- dup pair details (conf>0.99, |res|<0.5)
+pair (10,233) M 9.99: row 16835 y 10.000 held True imgs 78e8e073,55e8bf0c conf 0.99998/0.99972 | row 254395 y 9.980 held False imgs 326e939c,c58c1c41 conf 1.00000/1.00000
+pair (11,655) M 1.42: row 182567 y 1.499 held False imgs 92f210df,f97aa666 conf 1.00000/0.99993 | row 207491 y 1.440 held True imgs 3c763e59,322ce494 conf 0.99993/0.99999
+pair (32,296) M 1.03: row 32339 y 0.918 held False imgs 43c98702,613a4582 conf 1.00000/1.00000 | row 226976 y 0.869 held False imgs bde95ce6,e96c6035 conf 0.99999/0.99485
+pair (83,185) M 0.19: row 32151 y 0.020 held False imgs e9d002a1,f2486a93 conf 0.99999/0.99257 | row 99189 y 0.176 held False imgs 276f07e8,6ec65460 conf 1.00000/1.00000
+pair (94,183) M 0.10: row 132323 y 0.137 held False imgs 463d376a,68b2b75c conf 1.00000/0.99997 | row 214950 y 0.117 held False imgs 187c5dda,aea222fd conf 1.00000/1.00000
+pair (103,118) M 10.00: row 46873 y 10.000 held True imgs 2dabe719,db713c45 conf 0.99962/0.99965 | row 99395 y 10.000 held False imgs 742f9440,32206bca conf 1.00000/0.99843
+pair (120,681) M 0.00: row 70258 y 0.000 held False imgs 75bac340,24fd3593 conf 1.00000/1.00000 | row 136289 y 0.000 held False imgs b4340c4f,a5de6bf1 conf 1.00000/0.99997
+pair (151,697) M 9.89: row 179875 y 9.775 held False imgs 1c776a35,7d0e997a conf 0.99815/1.00000 | row 263083 y 9.863 held False imgs affb60ba,feca6877 conf 1.00000/1.00000
+pair (164,964) M 0.02: row 15114 y 0.010 held False imgs 361e7d00,ce36eef2 conf 0.99989/1.00000 | row 172645 y 0.024 held False imgs a7aa557d,3a9846cd conf 1.00000/0.99807
+pair (165,274) M 9.84: row 119973 y 9.844 held True imgs 151fab06,c96dd28e conf 1.00000/0.99746 | row 210344 y 10.000 held False imgs 2066b549,c96dd28e conf 0.99681/0.99746
+pair (183,801) M 0.32: row 2767 y 0.361 held True imgs a9855139,c623a1c7 conf 0.99920/1.00000 | row 156825 y 0.044 held False imgs 68b2b75c,8110775a conf 0.99997/0.99993
+pair (215,647) M 9.96: row 169732 y 9.951 held True imgs 87d15a15,e5274fc9 conf 1.00000/0.99953 | row 258835 y 9.736 held False imgs 00b7ee5c,3b10edd6 conf 1.00000/0.99971
+pair (216,662) M 9.91: row 10966 y 9.902 held False imgs ad0c4e79,f9050302 conf 1.00000/1.00000 | row 130872 y 10.000 held False imgs ed471c87,7b673f2a conf 0.99818/0.99985
+pair (219,412) M 0.02: row 13054 y 0.020 held False imgs 2341a630,792c1f46 conf 1.00000/0.99326 | row 125063 y 0.010 held True imgs ee2458a6,847a42c6 conf 0.99960/1.00000
+pair (225,253) M 9.84: row 34824 y 9.814 held False imgs 0c3a1e7c,317ca9a6 conf 0.99998/1.00000 | row 240976 y 9.922 held False imgs 552d5edc,e123790b conf 0.99989/1.00000
+pair (351,469) M 9.81: row 206958 y 9.814 held False imgs 7937378c,78b6cb5b conf 0.99999/1.00000 | row 230373 y 10.000 held False imgs e292172e,1fa78b61 conf 0.99635/1.00000
+pair (401,412) M 9.84: row 148100 y 10.000 held False imgs 415d6a6b,792c1f46 conf 0.99999/0.99326 | row 200294 y 9.834 held False imgs fb233283,1ad9b394 conf 1.00000/1.00000
+pair (503,744) M 0.00: row 39623 y 0.000 held False imgs f18d222b,54eae5fd conf 1.00000/1.00000 | row 98679 y 0.000 held False imgs 9f9e9ab9,5c3713e3 conf 0.99992/0.99935
+pair (511,806) M 1.44: row 7088 y 1.309 held False imgs ba73b56b,c34f2737 conf 0.99908/1.00000 | row 168567 y 1.465 held False imgs 1f15abd6,02cfcf3c conf 1.00000/1.00000
+pair (781,855) M 9.94: row 69213 y 9.902 held False imgs aa6436e5,e2a202c6 conf 1.00000/1.00000 | row 192462 y 9.863 held False imgs e266812b,39815cee conf 0.99992/1.00000

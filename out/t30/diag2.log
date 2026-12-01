@@ -1,0 +1,21 @@
+lab-only matrices ['lab_h5_s1_M.npy', 'lab_h5_s2_M.npy']
+seed-to-seed rms over all pairs 0.048
+pseudo_cc: used 71063 |res| q50/90/99/99.9 0.01 0.16 0.43 1.18
+   |res|>0.5: used   455 (0.640%)  non-held   383  not-used 305 of 8137
+   |res|>0.75: used   171 (0.241%)  non-held   143  not-used 235 of 8137
+   |res|>1: used   101 (0.142%)  non-held    84  not-used 193 of 8137
+   |res|>1.5: used    43 (0.061%)  non-held    34  not-used 144 of 8137
+   |res|>2: used    19 (0.027%)  non-held    18  not-used 131 of 8137
+   |res|>3: used    11 (0.015%)  non-held    11  not-used 113 of 8137
+   |res|>5: used     9 (0.013%)  non-held     9  not-used 74 of 8137
+v3: used 76428 |res| q50/90/99/99.9 0.01 0.16 0.42 1.14
+   |res|>0.5: used   452 (0.591%)  non-held   380  not-used 148 of 2772
+   |res|>0.75: used   164 (0.215%)  non-held   134  not-used 136 of 2772
+   |res|>1: used   101 (0.132%)  non-held    82  not-used 126 of 2772
+   |res|>1.5: used    47 (0.061%)  non-held    36  not-used 110 of 2772
+   |res|>2: used    22 (0.029%)  non-held    20  not-used 106 of 2772
+   |res|>3: used    16 (0.021%)  non-held    14  not-used 96 of 2772
+   |res|>5: used    11 (0.014%)  non-held     9  not-used 66 of 2772
+v3 top pair |res|>1 (incl. invalid=99): 229; an alternative in top-8x8 fits within 0.5: 191, rank of alt (a,b) median 3.0/3.0
+v3 top pair |res|>2 (incl. invalid=99): 130; an alternative in top-8x8 fits within 0.5: 113, rank of alt (a,b) median 3.0/3.0
+v3 top pair |res|>3 (incl. invalid=99): 114; an alternative in top-8x8 fits within 0.5: 99, rank of alt (a,b) median 3.0/3.0

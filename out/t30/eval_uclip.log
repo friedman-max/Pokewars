@@ -1,0 +1,10 @@
+tmpl29 reference: held 0.4292 (0.4339/0.4244)
+uclip0.0183: held 0.4292 (0.4339/0.4244) vs tmpl29 dSSE +0.0 (+0.0/-0.0) [2s]
+uclip0.01: held 0.4296 (0.4343/0.4248) vs tmpl29 dSSE +4.2 (+2.1/+2.0) [2s]
+uclip0.0067: held 0.4300 (0.4347/0.4252) vs tmpl29 dSSE +8.3 (+4.2/+4.1) [2s]
+uclip0.0025: held 0.4311 (0.4358/0.4264) vs tmpl29 dSSE +20.1 (+9.9/+10.2) [2s]
+usoft3.5: held 0.4292 (0.4338/0.4245) vs tmpl29 dSSE +0.3 (-0.2/+0.4) [2s]
+usoft4: held 0.4292 (0.4339/0.4245) vs tmpl29 dSSE +0.4 (+0.2/+0.2) [1s]
+usoft4.5: held 0.4295 (0.4342/0.4248) vs tmpl29 dSSE +3.4 (+1.7/+1.7) [1s]
+usoft5: held 0.4300 (0.4347/0.4253) vs tmpl29 dSSE +8.3 (+4.1/+4.2) [1s]
+T30_DONE
