@@ -3,8 +3,8 @@
 Kaggle: [CS 3780/5780 Fa26 Pokéwars](https://www.kaggle.com/competitions/cs-3780-5780-fa-26-the-pokewar).
 Metric: `score = 100 * (1 - RMSE / 4.3829)`. Score 90 needs RMSE < 0.438.
 
-## Current best: public 90.544 (`submissions/tgap_tmpl25.csv`)
-Held-out RMSE 0.4358. Other submissions: tmpl23 90.537, tmpl22 90.523, tmpl21 90.47, tmpl30 90.446 and tmpl29 90.427.
+## Current best: public 90.545 (`submissions/tgap_t32.csv`)
+Held-out RMSE 0.4357. It is the tmpl25 recipe with an 18-seed matrix that includes the weather simulator. Other submissions: tmpl25 90.544, tmpl23 90.537, tmpl22 90.523, tmpl21 90.47, tmpl30 90.446 and tmpl29 90.427.
 
 ## Where to read
 - **[`POKEWARS_REPLICATION_PROMPT.md`](POKEWARS_REPLICATION_PROMPT.md)**: a self-contained write-up of the full method. It covers the data, the hidden structure of the game, every pipeline stage with measured gains, what failed, and the traps. It is written so it can be handed to a fresh agent as a prompt.
