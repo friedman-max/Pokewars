@@ -29,7 +29,7 @@ ap.add_argument('--pw',type=float,default=1.0); ap.add_argument('--wconf',type=i
 ap.add_argument('--drop',type=float,default=0.0); ap.add_argument('--rank',type=int,default=0)
 ap.add_argument('--layers',type=int,default=2); ap.add_argument('--savev',default=''); ap.add_argument('--clip',type=float,default=0); ap.add_argument('--ls',type=int,default=0)
 ap.add_argument('--effv',type=int,default=0); ap.add_argument('--hid',default=''); ap.add_argument('--simf',type=int,default=0); ap.add_argument('--hsf',type=int,default=1); ap.add_argument('--dev',default='cpu')
-ap.add_argument('--pdrop',default='',help='t30: npy of train.csv row indices of pseudo rows to drop'); ap.add_argument('--simM',default=''); ap.add_argument('--simf2',type=int,default=1); ap.add_argument('--simres',type=float,default=0)
+ap.add_argument('--pdrop',default='',help='t30: npy of train.csv row indices of pseudo rows to drop'); ap.add_argument('--hid3',default='',help='t32: hidden 3-tier label file'); ap.add_argument('--simM',default=''); ap.add_argument('--simf2',type=int,default=1); ap.add_argument('--simres',type=float,default=0)
 g=ap.parse_args(); torch.set_num_threads(g.threads)
 SIM=None
 if g.simM:
@@ -40,6 +40,8 @@ oh=np.zeros((N,19)); oh[np.arange(N),t1]=1; oh[np.arange(N),t2]=1; oh=oh[:,1:]
 sf=np.hstack([S/100,S.sum(1,keepdims=1)/500,np.log1p(hw),oh]).astype(np.float32)
 HID=np.load(g.hid) if g.hid else None
 if HID is not None and g.hsf: sf=np.hstack([sf,np.eye(5)[HID]]).astype(np.float32)
+H3L=np.load(g.hid3) if g.hid3 else None
+if H3L is not None: sf=np.hstack([sf,np.eye(3)[H3L]]).astype(np.float32)
 sf=(sf-sf.mean(0))/(sf.std(0)+1e-6)
 HP3=np.floor((2*S[:,0]+31))+110; St3=[np.floor(2*S[:,k]+31)+5 for k in range(1,6)]
 L=100; HP=2*S[:,0]+110; At,De,Sa,Sd,Sp=[2*S[:,k]+5 for k in range(1,6)]
@@ -60,9 +62,10 @@ def pairf(x,z):
             dm=np.maximum(42*30*A3[x]/D3[z]/50+2,42*30*SA3[x]/SD3[z]/50+2)*e*hm*0.925
             fr=np.maximum(dm/HP3[z],1e-4); n=np.ceil(1/fr)
             o+=[np.log(fr),np.log(n),np.log(hm)]
+    if H3L is not None: o+=list(np.eye(5)[H3L[x]-H3L[z]+2].T)
     if SIM is not None and g.simf2: o+=[SIM[x,z]/4]
     return np.stack(o,1).astype(np.float32)
-NPF=8+18*g.effv+(5+3*g.simf if g.hid else 0)+(1 if (g.simM and g.simf2) else 0)
+NPF=(5 if g.hid3 else 0)+8+18*g.effv+(5+3*g.simf if g.hid else 0)+(1 if (g.simM and g.simf2) else 0)
 tr=pd.read_csv(os.path.join(ROOT,'data','train.csv')).dropna(subset=['pokemon_id1'])
 a=tr.pokemon_id1.values.astype(int)-1; b=tr.pokemon_id2.values.astype(int)-1; y=tr.result.values/10
 idx=np.random.permutation(len(a)); va,trn=idx[:15000],idx[15000:]

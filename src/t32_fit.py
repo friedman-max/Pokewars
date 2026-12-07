@@ -15,7 +15,7 @@ ap.add_argument('--dtype', type=int, default=0); ap.add_argument('--im', type=in
 ap.add_argument('--bkcat', default='max'); ap.add_argument('--h4', type=int, default=0); ap.add_argument('--pfirst', type=int, default=0)
 ap.add_argument('--catk', type=int, default=0); ap.add_argument('--sel', default='max'); ap.add_argument('--tau', type=float, default=0.0)
 ap.add_argument('--pst', type=float, default=0); ap.add_argument('--sptau', type=float, default=1.0); ap.add_argument('--plev', type=float, default=0); ap.add_argument('--L0', type=float, default=100); ap.add_argument('--xg', default=''); ap.add_argument('--atb', type=float, default=-1); ap.add_argument('--atau', type=float, default=0.05); ap.add_argument('--fsm', type=float, default=0); ap.add_argument('--matout', default=''); ap.add_argument('--pmv', type=float, default=0); ap.add_argument('--corr', type=int, default=0); ap.add_argument('--creg', type=float, default=1e-4); ap.add_argument('--chart', type=int, default=0); ap.add_argument('--stp', type=int, default=0)
-ap.add_argument('--acat', type=int, default=0); ap.add_argument('--tcat', type=int, default=0); ap.add_argument('--tcatb', type=int, default=0); ap.add_argument('--psm2', type=int, default=0); ap.add_argument('--reassign', type=int, default=0); ap.add_argument('--h3out', default=''); ap.add_argument('--h3', default=''); ap.add_argument('--h3k', type=int, default=3); ap.add_argument('--wx', type=int, default=0); ap.add_argument('--spo', type=int, default=0); ap.add_argument('--wk', type=int, default=0); ap.add_argument('--wfree', type=int, default=1); ap.add_argument('--psm', type=float, default=-1); ap.add_argument('--slr', type=float, default=0.01); ap.add_argument('--skip', default=''); ap.add_argument('--fold', type=int, default=-1); ap.add_argument('--K', type=int, default=5)   # t25: drop fold k of the training rows (OOF fits)
+ap.add_argument('--hspd', type=int, default=0); ap.add_argument('--acat', type=int, default=0); ap.add_argument('--tcat', type=int, default=0); ap.add_argument('--tcatb', type=int, default=0); ap.add_argument('--psm2', type=int, default=0); ap.add_argument('--reassign', type=int, default=0); ap.add_argument('--h3out', default=''); ap.add_argument('--h3', default=''); ap.add_argument('--h3k', type=int, default=3); ap.add_argument('--wx', type=int, default=0); ap.add_argument('--spo', type=int, default=0); ap.add_argument('--wk', type=int, default=0); ap.add_argument('--wfree', type=int, default=1); ap.add_argument('--psm', type=float, default=-1); ap.add_argument('--slr', type=float, default=0.01); ap.add_argument('--skip', default=''); ap.add_argument('--fold', type=int, default=-1); ap.add_argument('--K', type=int, default=5)   # t25: drop fold k of the training rows (OOF fits)
 g = ap.parse_args(); torch.set_num_threads(g.threads)
 T = lambda v, dt=torch.float64: torch.tensor(np.asarray(v), dtype=dt)
 STEP = 1 / 32; HMAX = 128; NG = int(HMAX / STEP) + 1; NMAX = 160; LF = 1 << int(np.ceil(np.log2(NG + g.NX + 2)))
@@ -45,6 +45,7 @@ if g.plev: par('dlev', 0., (N,))   # per-species level offset (levels), L2 weigh
 if g.pst: par('dst', 0., (N, 6))
 if g.psm >= 0: par('lsm', 0., (N, 6))
 if g.spo: par('lspo', 0.)
+if g.hspd: par('hsp1', 0.); par('hsp2', 0.)
 SPEC_T = torch.zeros(19, dtype=torch.long); SPEC_T[[10, 11, 12, 13, 14, 15, 16, 17]] = 1   # gen1-3 special types
 DMUL = None; CHIP = None; DRAW = None
 if g.h3:   # t32: hidden tier factor (K classes): per-class log multipliers on damage dealt, damage taken, HP, speed
@@ -200,6 +201,7 @@ def forward1(ii, G):
         fi = T(np.where(sa > sb, 1., np.where(sa < sb, 0., .5)))
     if g.fsm and not (g.pst or g.plev): fi = torch.sigmoid(torch.exp(P['lsk']) * ((torch.log((2 * St[x, 5] + 36 * torch.exp(P['lspo'])).clamp_min(1) / (2 * St[z, 5] + 36 * torch.exp(P['lspo'])).clamp_min(1)) if g.spo else T(np.log(Sp[a[ii]] / Sp[b[ii]]))) + ((P['lsm'][x, 5] - P['lsm'][z, 5]) if g.psm >= 0 else 0)))
     if g.h3: fi = torch.sigmoid(torch.logit(fi.clamp(1e-6, 1 - 1e-6)) + torch.exp(P['lsk']) * (P['h3s'][H3[x]] - P['h3s'][H3[z]]))
+    if g.hspd: fi = torch.sigmoid(torch.logit(fi.clamp(1e-6, 1 - 1e-6)) + torch.stack([torch.zeros((), dtype=torch.float64), P['hsp1'], P['hsp2'], -P['hsp2'], -P['hsp1']])[dd])
     if g.pfirst:
         pf = torch.sigmoid(P['pf']); fi = torch.where(fi == 1, pf, torch.where(fi == 0, 1 - pf, fi))
     def cdfN(h, gr):
