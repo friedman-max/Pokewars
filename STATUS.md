@@ -1,3 +1,5 @@
+**Public 2026-12-07 (exclusion-strength probes, all vs tmpl25 90.544): t31_a15 (alpha_s 1.5) 90.542, t31_a20 (2.0) 90.500, t31_u20 (unlabeled term x2) 90.318, tmpl26 (alpha_s 0.8) 90.527. Exclusion at alpha_s 1 / a_u 1 / no floor is the public optimum; held is biased for exclusion settings. Course repo history: generator used exactly 3,172 silhouettes (labeled truth fits use 3,282 distinct variants); a cross-validated per-species variant whitelist gains only +0.03-0.07% lab top-1 (out/t31/wl*.py). PokeLearn leads at 91.20.**
+
 **Public 2026-12-01: tmpl29 90.427, tmpl30 90.446, both below tmpl25 90.544 (best). The --ufloor held gain does not transfer: repeated pairs exist within the unlabeled-train/held split but apparently not between test and train, so the cap is held-specific. tmpl26 (alpha_s 0.8 only) is untested on public.**
 
 # Working status (handoff)

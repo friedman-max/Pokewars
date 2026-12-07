@@ -1,0 +1,10 @@
+import sys, os; sys.path.insert(0, os.getcwd())
+import numpy as np, pandas as pd, t14_score as ts, tmpl7_eval as t7
+z = np.load('../out/t24/k/vlab_lab_a2_R16_N6_P4.npz'); R = pd.read_pickle('../out/t24/labrows.pkl')
+print(R.columns.tolist()[:20], len(R))
+vpv = ts.vpen('old'); o = t7.parse_pen('as_=200')
+s = z['ll'] + 1.2 * z['erase'] - vpv[z['S'][:, 0].astype(np.int64)] - t7.penfun(z, o)
+v = z['S'][:, 0].astype(np.int64)
+D = pd.DataFrame(dict(img=z['img'], cls=z['cls'], v=v, s=s))
+print('img range', D.img.min(), D.img.max(), 'R li range', R.li.min(), R.li.max())
+D.to_pickle('../out/t31/labfits.pkl')
