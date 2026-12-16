@@ -1,0 +1,16 @@
+{
+  "quarter_view_source": [
+    {
+      "name": "round4_tta_neutral_swin",
+      "folder": "artifacts\\round4_tta_neutral\\model0",
+      "worker": 0,
+      "mode": "quarter",
+      "view_weight": 0.25,
+      "development_rmse": 1.2525238408208792,
+      "selection_reason": "One nearest view within 0.0005 development RMSE of the fixed neural baseline, for final ensemble testing."
+    }
+  ],
+  "actual_base_checkpoint": "artifacts/round3_gpu/model0/ssl_best.pt",
+  "focus_checkpoint": "artifacts/round5_focus_gpu/model1/focus_best.pt",
+  "scope": "Only selected official winner input view; losing TTA trials discarded."
+}

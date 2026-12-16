@@ -1,0 +1,14 @@
+{
+  "mechanism": "Match the observed solid-silhouette training images by replacing external RGB artwork with255*(1-alpha). Clean RGB references preserved internal shading absent from the supplied images; this is a fixed source-rendering correction based on TRAIN-only image QA.",
+  "source": "PokeAPI/sprites official-artwork PNGs1..1025, pinned commit1b3b7c0a538dd2226ae08d0d2f8955125075bbd4. Cache source bytes and hashes. No external competition labels.",
+  "preprocessing": "Same full-canvas and alpha-cropped square views, but render only the PNG transparency mask as black foreground over white. Require nonconstant alpha for every source. Crop square padding stays transparent before silhouette conversion.",
+  "assignment": "One-to-one Hungarian assignment of1025clean species to1025supplied classes. Joint log affinity:0.8times the mean of DINO/Tiny log-softmax classifier probabilities, plus0.2times TRAIN-anchor dual-density log probability. Average both views. Density uses frozen0.25DINO/0.75Tiny cosine and0.015temperature,149TRAINanchors/class.",
+  "matched_controls": "Previously saved RGB-artwork assignments, and separate DINO-only, Tiny-only and retrieval-only assignments with the new silhouette pixels. Identical frozen backbones,149TRAIN anchors, affinities and Hungarian solver.",
+  "budget": "Download600wall seconds, at most4network workers and2attempts/file; inference600wall/1000CPU seconds under existing CPU OS lock, two CPU threads; density/assignment300wall seconds. No GPU, paid resources, subagents or additional automation.",
+  "rejection": "Require all1025alpha sources valid and assignment bijective. Report source-control agreement without calling it mapping accuracy. Fix mapping before any new stats outcomes; predeclared direct held-battle evaluation and independent verification still required.",
+  "direct_battle_evaluation": "Use the external_pokemon protocol with the vision-derived permutation fixed before fitting outcome models; identical identified-pair partitions and image-group DEV/AUD evaluation. Report RMSE, errors>=2/3/4/5, worst1%, corrected AND introduced errors and inherited validation reuse. No sealed audit and no official gain claim.",
+  "competition_export": false,
+  "official_submission": false,
+  "sealed_audit_opened": false,
+  "limitations": "Adaptive follow-up based on TRAIN-only image inspection. Legacy model/known-benchmark reuse; assignment consensus does not establish true labels or an official gain."
+}
